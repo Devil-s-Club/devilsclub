@@ -32,6 +32,8 @@ window.I18N_LOCALES_EXTRA = {
     "game.pbs.desc":
       "Ein niedlicher, rasanter 3D-Plattformer über einen Pinguin, der das Herz seiner Liebsten erobern will. Rutsche, tauche und springe die antarktische Küste entlang auf der Suche nach den perfekten Kieseln. Meistere jedes Level und schenke ihr den besondersten Kiesel der Küste.",
     "game.pbs.release": "Veröffentlichung für 2027 geplant.",
+    "game.pbs.trailer": "Trailer",
+    "game.pbs.trailerAria": "Den Trailer zu Pebbleshore ansehen",
     "about.foundation": "Gründung",
     "about.tag": "Wer wir sind",
     "about.title": "Devil's Club",
@@ -94,6 +96,8 @@ window.I18N_LOCALES_EXTRA = {
     "game.pbs.desc":
       "Un platform 3D tenero e veloce su un pinguino che cerca di conquistare la sua amata. Scivola, tuffati e salta lungo la costa antartica alla ricerca dei sassolini perfetti. Supera ogni livello e regalale il sassolino più speciale della costa.",
     "game.pbs.release": "Uscita prevista nel 2027.",
+    "game.pbs.trailer": "Trailer",
+    "game.pbs.trailerAria": "Guarda il trailer di Pebbleshore",
     "about.foundation": "Fondazione",
     "about.tag": "Chi siamo",
     "about.title": "Devil's Club",
@@ -156,6 +160,8 @@ window.I18N_LOCALES_EXTRA = {
     "game.pbs.desc":
       "Urocza, dynamiczna platformówka 3D o pingwinie, który chce zdobyć serce ukochanej. Ślizgaj się, nurkuj i skacz wzdłuż wybrzeża Antarktydy w poszukiwaniu idealnych kamyków. Pokonaj każdy poziom i podaruj jej najbardziej wyjątkowy kamyk na wybrzeżu.",
     "game.pbs.release": "Premiera planowana na 2027 rok.",
+    "game.pbs.trailer": "Zwiastun",
+    "game.pbs.trailerAria": "Obejrzyj zwiastun Pebbleshore",
     "about.foundation": "Założenie",
     "about.tag": "Kim jesteśmy",
     "about.title": "Devil's Club",
@@ -218,6 +224,8 @@ window.I18N_LOCALES_EXTRA = {
     "game.pbs.desc":
       "Милый и быстрый 3D-платформер о пингвине, который пытается покорить свою возлюбленную. Скользите, ныряйте и прыгайте вдоль побережья Антарктиды в поисках идеальных камешков. Пройдите каждый уровень и подарите ей самый особенный камешек на берегу.",
     "game.pbs.release": "Выход запланирован на 2027 год.",
+    "game.pbs.trailer": "Трейлер",
+    "game.pbs.trailerAria": "Смотреть трейлер Pebbleshore",
     "about.foundation": "Основание",
     "about.tag": "О нас",
     "about.title": "Devil's Club",
@@ -280,6 +288,8 @@ window.I18N_LOCALES_EXTRA = {
     "game.pbs.desc":
       "Sevdiğinin kalbini kazanmaya çalışan bir penguen hakkında sevimli ve hızlı bir 3D platform oyunu. Mükemmel çakıl taşlarının peşinde Antarktika kıyısında kay, dal ve zıpla. Her bölümü fethet ve ona kıyının en özel çakıl taşını sun.",
     "game.pbs.release": "2027'de çıkması planlanıyor.",
+    "game.pbs.trailer": "Fragman",
+    "game.pbs.trailerAria": "Pebbleshore fragmanını izle",
     "about.foundation": "Kuruluş",
     "about.tag": "Biz kimiz",
     "about.title": "Devil's Club",
@@ -341,6 +351,8 @@ window.I18N_LOCALES_EXTRA = {
     "game.pbs.desc":
       "一款可愛又快節奏的 3D 平台跳躍遊戲，講述一隻企鵝努力贏得心上人的故事。沿著南極海岸滑行、潛水、跳躍，尋找最完美的石子。征服每一關，把海岸上最特別的那顆石子送給她。",
     "game.pbs.release": "預計 2027 年推出。",
+    "game.pbs.trailer": "預告片",
+    "game.pbs.trailerAria": "觀看 Pebbleshore 預告片",
     "about.foundation": "成立",
     "about.tag": "關於我們",
     "about.title": "Devil's Club",
@@ -401,6 +413,8 @@ window.I18N_LOCALES_EXTRA = {
     "game.pbs.desc":
       "사랑하는 상대의 마음을 얻으려는 펭귄의 귀엽고 빠른 3D 플랫포머. 남극 해안을 따라 미끄러지고, 잠수하고, 점프하며 완벽한 조약돌을 찾아보세요. 모든 레벨을 정복하고 해안에서 가장 특별한 조약돌을 그녀에게 선물하세요.",
     "game.pbs.release": "2027년 출시 예정.",
+    "game.pbs.trailer": "트레일러",
+    "game.pbs.trailerAria": "Pebbleshore 트레일러 보기",
     "about.foundation": "설립",
     "about.tag": "우리는 누구인가",
     "about.title": "Devil's Club",
@@ -462,6 +476,8 @@ window.I18N_LOCALES_EXTRA = {
     "game.pbs.desc":
       "เกมแพลตฟอร์ม 3D สุดน่ารักและรวดเร็ว เกี่ยวกับเพนกวินที่พยายามพิชิตใจคนรัก ไถล ดำน้ำ และกระโดดไปตามชายฝั่งแอนตาร์กติกาเพื่อตามหาก้อนกรวดที่สมบูรณ์แบบ พิชิตทุกด่าน แล้วมอบก้อนกรวดที่พิเศษที่สุดบนชายฝั่งให้เธอ",
     "game.pbs.release": "มีกำหนดวางจำหน่ายในปี 2027",
+    "game.pbs.trailer": "ตัวอย่าง",
+    "game.pbs.trailerAria": "ดูตัวอย่าง Pebbleshore",
     "about.foundation": "ก่อตั้ง",
     "about.tag": "เราคือใคร",
     "about.title": "Devil's Club",
