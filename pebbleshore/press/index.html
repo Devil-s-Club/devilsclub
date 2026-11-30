@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pebbleshore · Press Kit</title>
+<meta name="description" content="Press kit for Pebbleshore, a cute and fast 3D platformer about a gentoo penguin searching for the perfect pebble. By Devil's Club.">
+<link rel="canonical" href="https://devilsclub.com.br/pebbleshore/press/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Devil's Club">
+<meta property="og:url" content="https://devilsclub.com.br/pebbleshore/press/">
+<meta property="og:title" content="Pebbleshore · Press Kit">
+<meta property="og:description" content="A cute, fast 3D platformer about a gentoo penguin searching the whole shore for the perfect pebble.">
+<meta property="og:image" content="https://devilsclub.com.br/pebbleshore/press/web/og_1200x630.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pebbleshore key art: Pebbles the penguin leaping over icy water, with the Pebbleshore logo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pebbleshore · Press Kit">
+<meta name="twitter:description" content="A cute, fast 3D platformer about a gentoo penguin searching the whole shore for the perfect pebble.">
+<meta name="twitter:image" content="https://devilsclub.com.br/pebbleshore/press/web/og_1200x630.jpg">
+<meta name="theme-color" content="#1a2050">
+<link rel="icon" href="web/char_pebbles_standing_front.png">
+<link rel="preload" href="web/font/LuckiestGuy-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+/* Language before first paint: same key as devilsclub.com.br, so a choice made on either page carries over. */
+(function () {
+  var d = document.documentElement, l = null;
+  var ok = ["en", "pt-BR", "es", "fr", "de", "it", "pl", "ru", "tr", "zh", "zh-TW", "ko", "ja", "th"];
+  d.classList.add("js");
+  try { l = localStorage.getItem("devilsclub-lang"); } catch (e) {}
+  if (ok.indexOf(l) < 0) {
+    var n = (navigator.language || "en").toLowerCase();
+    l = /^zh-(tw|hk|mo|hant)/.test(n) ? "zh-TW" : /^pt/.test(n) ? "pt-BR" : n.slice(0, 2);
+    if (ok.indexOf(l) < 0) l = "en";
+  }
+  d.setAttribute("data-lang", l);
+  if (l !== "en") {
+    d.classList.add("i18n-wait");
+    setTimeout(function () { d.classList.remove("i18n-wait"); }, 2500);
+    var p = document.createElement("link");
+    p.rel = "preload"; p.as = "fetch"; p.crossOrigin = "anonymous"; p.href = "web/i18n/" + l + ".json";
+    document.head.appendChild(p);
+  }
+})();
+</script>
+<style>
+@font-face { font-family: "Luckiest Guy"; src: url("web/font/LuckiestGuy-Regular.woff2") format("woff2"); font-display: swap; }
+/* Fallbacks for scripts Luckiest Guy lacks, the same pairing the game uses. Subsets cover only this page's text. */
+@font-face { font-family: "PS Rounded"; src: url("web/font/heading-ja.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "PS Rounded RU"; src: url("web/font/heading-ru.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "PS Jua"; src: url("web/font/heading-ko.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "PS KuaiLe"; src: url("web/font/heading-zh.woff2") format("woff2"); font-display: swap; }
+
+:root {
+  --navy: #1a2050;
+  --navy-2: #0f1435;
+  --ink: #232a5c;
+  --ice: #eef5ff;
+  --frost: #d9e8fb;
+  --sky: #8fb4ff;
+  --blue: #3d6fe0;
+  --yellow: #ffcb4d;
+  --orange: #ff9a3c;
+  --pink: #ffb0c4;
+  --muted: #4d5788;
+  --radius: 18px;
+  --line: 3px solid var(--navy);
+  --pop: 0 6px 0 var(--navy);
+  --spring: cubic-bezier(.34, 1.56, .64, 1);
+  --display: "Luckiest Guy", "Segoe UI Black", Impact, sans-serif;
+  --bar-h: 64px;
+}
+html[data-lang="ja"] { --display: "Luckiest Guy", "PS Rounded", sans-serif; }
+html[data-lang="ru"] { --display: "Luckiest Guy", "PS Rounded RU", sans-serif; }
+html[data-lang="ko"] { --display: "Luckiest Guy", "PS Jua", sans-serif; }
+html[data-lang="zh"] { --display: "Luckiest Guy", "PS KuaiLe", sans-serif; }
+html[data-lang="zh-TW"] { --display: "Luckiest Guy", "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif; }
+html[data-lang="th"] { --display: "Luckiest Guy", "Leelawadee UI", "Noto Sans Thai", Tahoma, sans-serif; }
+html[data-lang="zh-TW"] :is(h1, h2, h3, .d), html[data-lang="th"] :is(h1, h2, h3, .d) { font-weight: 800; font-synthesis: none; }
+html[data-lang="ko"] body { word-break: keep-all; }
+html[data-lang="ja"] body, html[data-lang="zh"] body, html[data-lang="zh-TW"] body { line-break: strict; word-break: auto-phrase; }
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--bar-h) + 8px); }
+body {
+  margin: 0;
+  font: 17px/1.65 "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: var(--ink);
+  background: var(--ice);
+  overflow-x: hidden;
+}
+.i18n-wait [data-i18n], .i18n-wait [data-i18n-html] { visibility: hidden; }
+a { color: var(--blue); }
+img, video { max-width: 100%; }
+h1, h2, h3, .d { font-family: var(--display); font-weight: 400; letter-spacing: .02em; line-height: 1.12; }
+h2 { font-size: clamp(32px, 4.4vw, 50px); margin: 0 0 26px; color: var(--navy); }
+h2::after {
+  content: ""; display: block; width: 76px; height: 12px; margin-top: 10px;
+  background: var(--yellow); border: var(--line); border-radius: 99px;
+  transform-origin: left center; transition: transform .7s .25s var(--spring);
+}
+.js h2[data-reveal]:not(.in)::after { transform: scaleX(0); }
+h3 { font-size: 23px; margin: 0 0 8px; color: var(--navy); }
+p { margin: 0 0 14px; }
+.wrap { width: min(1180px, 100% - 40px); margin-inline: auto; }
+section { position: relative; padding: 84px 0; }
+section.alt { background: var(--frost); }
+.hero + section { padding-top: 124px; }
+.skip { position: absolute; left: 12px; top: -60px; z-index: 50; background: var(--yellow); color: var(--navy); padding: 8px 14px; border: var(--line); border-radius: 10px; font-weight: 700; }
+.skip:focus { top: 10px; }
+:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+
+/* Waves with the game's thick navy outline, between bands of color */
+.alt::before, .alt::after, .contact::before, .hero-media::after {
+  content: ""; position: absolute; left: 0; right: 0; height: 26px; z-index: 1; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 26'%3E%3Cpath d='M0 13Q30 2 60 13T120 13V26H0z' fill='%23d9e8fb'/%3E%3Cpath d='M0 13Q30 2 60 13T120 13' fill='none' stroke='%231a2050' stroke-width='3'/%3E%3C/svg%3E") 0 0 / 120px 26px repeat-x;
+}
+.alt::before { top: -25px; }
+.alt::after { bottom: -25px; transform: scaleY(-1); }
+.contact::before { top: -25px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 26'%3E%3Cpath d='M0 13Q30 2 60 13T120 13V26H0z' fill='%231a2050'/%3E%3C/svg%3E"); }
+.hero-media::after { bottom: -1px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 26'%3E%3Cpath d='M0 13Q30 2 60 13T120 13V26H0z' fill='%23eef5ff'/%3E%3Cpath d='M0 13Q30 2 60 13T120 13' fill='none' stroke='%231a2050' stroke-width='3'/%3E%3C/svg%3E"); }
+
+/* ---------- top bar ---------- */
+.bar { position: sticky; top: 0; z-index: 20; background: var(--navy); color: #fff; border-bottom: 3px solid var(--navy-2); }
+.bar .wrap { display: flex; align-items: center; gap: 20px; height: var(--bar-h); }
+.studio-home { display: flex; align-items: center; flex: none; padding-right: 18px; border-right: 2px solid #4a538f; }
+.studio-home img { display: block; height: 42px; width: auto; transition: transform .2s var(--spring); }
+.studio-home:hover img { transform: scale(1.08) rotate(-3deg); }
+.brand { font-size: 24px; color: var(--yellow); text-decoration: none; white-space: nowrap; transition: transform .2s var(--spring); }
+.brand:hover { transform: rotate(-2deg) scale(1.04); }
+.bar nav { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; flex: 1; }
+.bar nav::-webkit-scrollbar { display: none; }
+.bar nav a { color: #d3dbff; text-decoration: none; font-weight: 600; font-size: 15px; white-space: nowrap; padding: 6px 11px; border-radius: 99px; transition: background .2s, color .2s; }
+.bar nav a:hover { color: #fff; background: #2a3270; }
+.bar nav a[aria-current] { background: var(--yellow); color: var(--navy); }
+.progress { position: absolute; left: 0; bottom: -3px; height: 3px; width: 100%; background: var(--yellow); transform-origin: left; transform: scaleX(0); }
+
+.lang { position: relative; flex: none; }
+.lang-btn {
+  display: flex; align-items: center; gap: 7px; background: none; color: #fff; cursor: pointer;
+  border: 2px solid #4a538f; border-radius: 99px; padding: 6px 12px 6px 10px; font: 700 14px/1 "Segoe UI", system-ui, sans-serif;
+  transition: border-color .2s, background .2s;
+}
+.lang-btn:hover, .lang-btn[aria-expanded="true"] { border-color: var(--yellow); background: #2a3270; }
+.lang-btn svg { width: 18px; height: 18px; }
+.lang-btn .caret { width: 12px; height: 12px; transition: transform .2s; }
+.lang-btn[aria-expanded="true"] .caret { transform: rotate(180deg); }
+.lang-menu {
+  position: absolute; right: 0; top: calc(100% + 12px); margin: 0; padding: 8px; list-style: none; z-index: 30;
+  width: 230px; max-height: min(70vh, 560px); overflow-y: auto;
+  background: #fff; color: var(--ink); border: var(--line); border-radius: 16px; box-shadow: var(--pop);
+  transform-origin: top right; animation: menuIn .22s var(--spring);
+}
+.lang-menu[hidden] { display: none; }
+.lang-menu button {
+  width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  background: none; border: 0; border-radius: 10px; padding: 9px 12px; cursor: pointer;
+  font: 600 15px/1.2 "Segoe UI", system-ui, sans-serif; color: var(--ink); text-align: left;
+}
+.lang-menu button span { font-size: 12px; font-weight: 800; color: var(--muted); }
+.lang-menu button:hover, .lang-menu button:focus-visible { background: var(--frost); outline: none; }
+.lang-menu button[aria-checked="true"] { background: var(--yellow); color: var(--navy); }
+@keyframes menuIn { from { opacity: 0; transform: scale(.85) translateY(-6px); } }
+
+/* ---------- hero ---------- */
+.hero { position: relative; background: var(--ice); }
+.hero-media { position: relative; overflow: hidden; background: #a9b9ff; }
+.hero-art {
+  display: block; width: 100%; height: min(calc(100svh - var(--bar-h)), 56.25vw); min-height: 320px;
+  object-fit: cover; object-position: center 40%;
+  animation: heroZoom 2.2s cubic-bezier(.2, .8, .2, 1) both;
+}
+@keyframes heroZoom { from { transform: scale(1.12); } }
+.snow, .snow::before { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.snow::before, .snow::after {
+  content: ""; position: absolute; left: 0; right: 0; top: -300px; height: calc(100% + 300px);
+  background-image:
+    radial-gradient(circle at 30px 40px, #fff 0 3px, transparent 4px),
+    radial-gradient(circle at 170px 120px, #fff 0 2px, transparent 3px),
+    radial-gradient(circle at 95px 230px, rgba(255,255,255,.9) 0 2.5px, transparent 3.5px),
+    radial-gradient(circle at 250px 260px, rgba(255,255,255,.8) 0 2px, transparent 3px);
+  background-size: 300px 300px;
+  animation: snow 14s linear infinite;
+}
+.snow::after { background-size: 300px 300px; opacity: .7; animation-duration: 22s; filter: blur(1px); background-position: 140px 60px; }
+@keyframes snow { to { transform: translate3d(-40px, 300px, 0); } }
+.hero-logo { position: absolute; left: 4.5%; bottom: 12%; width: 31%; max-width: 600px; z-index: 2; }
+.hero-logo .bob { animation: bob 4.5s 1.4s ease-in-out infinite; }
+.hero-logo img { display: block; width: 100%; height: auto; filter: drop-shadow(0 8px 0 rgba(15, 20, 53, .28)); animation: logoDrop 1s .2s var(--spring) both; }
+@keyframes logoDrop { from { opacity: 0; transform: translateY(-80px) scale(.55) rotate(-10deg); } }
+@keyframes bob { 50% { transform: translateY(-10px) rotate(-1.5deg); } }
+.tag {
+  position: absolute; right: max(20px, 4vw); bottom: -44px; z-index: 3;
+  max-width: min(470px, 46vw); background: #fff; border: var(--line); border-radius: var(--radius); box-shadow: var(--pop);
+  padding: 26px 26px 22px; animation: pop .75s .6s var(--spring) both;
+}
+@keyframes pop { from { opacity: 0; transform: translateY(40px) scale(.9); } }
+.tag p { margin: 0 0 18px; font-size: 18px; }
+.sticker {
+  position: absolute; top: -19px; left: 20px; transform: rotate(-4deg);
+  background: var(--pink); color: var(--navy); border: var(--line); border-radius: 10px; box-shadow: 0 3px 0 var(--navy);
+  padding: 6px 12px 3px; font-size: 16px; white-space: nowrap;
+}
+h1.sticker { margin: 0; letter-spacing: .04em; }
+
+.btns { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
+  font-family: var(--display); font-size: 18px; letter-spacing: .03em; text-decoration: none; line-height: 1.1;
+  color: var(--navy); background: var(--yellow); border: var(--line); border-radius: 14px; box-shadow: 0 4px 0 var(--navy);
+  padding: 11px 18px 8px; transition: transform .12s var(--spring), box-shadow .12s;
+}
+.btn:hover { transform: translateY(-3px) rotate(-1deg); box-shadow: 0 7px 0 var(--navy); }
+.btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--navy); }
+.btn.blue { background: var(--sky); }
+.btn.white { background: #fff; }
+.btn small { font-family: "Segoe UI", system-ui, sans-serif; font-weight: 700; font-size: 12px; opacity: .75; white-space: nowrap; }
+.btn svg { width: 18px; height: 18px; flex: none; }
+
+/* ---------- reveal on scroll ---------- */
+[data-reveal] { transition: opacity .55s ease, transform .7s var(--spring); transition-delay: calc(var(--i, 0) * 70ms); }
+.js [data-reveal]:not(.in) { opacity: 0; transform: translateY(34px) scale(.96); }
+[data-reveal].settled { transition: transform .18s var(--spring), box-shadow .18s; transition-delay: 0s; }
+
+/* ---------- about ---------- */
+.cols { display: grid; grid-template-columns: 360px 1fr; gap: 44px; align-items: start; }
+.card { background: #fff; border: var(--line); border-radius: var(--radius); box-shadow: var(--pop); padding: 26px; }
+.facts { position: relative; }
+.facts dl { margin: 0; }
+.facts dt { font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-top: 14px; }
+.facts dt:first-child { margin-top: 0; }
+.facts dd { margin: 2px 0 0; font-weight: 600; }
+.lead { font-size: 22px; line-height: 1.5; color: var(--navy); font-weight: 600; }
+.copy {
+  display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
+  font: 700 13px/1 "Segoe UI", system-ui, sans-serif; color: var(--navy);
+  background: var(--ice); border: 2px solid var(--navy); border-radius: 99px; padding: 7px 12px;
+  transition: background .2s, transform .15s var(--spring);
+}
+.copy:hover { background: var(--yellow); transform: translateY(-2px); }
+.copy svg { width: 14px; height: 14px; }
+.copy .ok, .copy.copied .idle { display: none; }
+.copy.copied .ok { display: inline; }
+.copy.copied { background: #c9f2c7; }
+.facts .copy { position: absolute; top: 18px; right: 18px; }
+.about-text .copy { margin-top: 6px; }
+
+/* ---------- trailer ---------- */
+.section-head { display: flex; justify-content: space-between; align-items: end; gap: 20px; flex-wrap: wrap; margin-bottom: 26px; }
+.section-head h2 { margin: 0; }
+.hint { color: var(--muted); font-size: 15px; margin: 12px 0 0; }
+.video { border: var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: var(--pop); background: #000; }
+.video iframe, .video .play { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; border: 0; }
+.video .play { position: relative; padding: 0; background: #000; cursor: pointer; overflow: hidden; }
+.video .play img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease, filter .3s; }
+.video .play:hover img { transform: scale(1.04); filter: brightness(.9); }
+.play-icon {
+  position: absolute; inset: 0; margin: auto; width: 104px; height: 104px; display: grid; place-items: center;
+  border-radius: 50%; background: var(--yellow); color: var(--navy); border: var(--line); box-shadow: var(--pop);
+  transition: transform .2s var(--spring);
+}
+.play-icon::before { content: ""; position: absolute; inset: -14px; border-radius: 50%; border: 4px solid #fff; opacity: .7; animation: ping 2s ease-out infinite; }
+@keyframes ping { from { transform: scale(.8); opacity: .8; } to { transform: scale(1.35); opacity: 0; } }
+.play-icon svg { width: 48px; height: 48px; margin-left: 7px; }
+.video .play:hover .play-icon, .video .play:focus-visible .play-icon { transform: scale(1.1) rotate(-4deg); }
+
+/* ---------- features ---------- */
+.features { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 22px; }
+.feature { display: grid; grid-template-columns: 64px 1fr; gap: 18px; align-items: start; }
+.feature:hover { transform: translateY(-4px) rotate(-.5deg); box-shadow: 0 10px 0 var(--navy); }
+.feature .icon { width: 64px; height: 64px; border-radius: 18px; border: var(--line); background: var(--yellow); display: grid; place-items: center; font-size: 30px; box-shadow: 0 4px 0 var(--navy); }
+.feature:nth-child(3n+2) .icon { background: var(--sky); }
+.feature:nth-child(3n) .icon { background: var(--pink); }
+.feature:hover .icon { animation: wobble .6s ease; }
+@keyframes wobble { 25% { transform: rotate(-12deg) scale(1.1); } 60% { transform: rotate(8deg); } }
+.feature p { margin: 0; }
+
+/* ---------- media grids ---------- */
+.grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); grid-auto-flow: dense; }
+.tile { display: block; text-decoration: none; color: inherit; }
+.tile figure { margin: 0; background: #fff; border: var(--line); border-radius: 16px; overflow: hidden; box-shadow: 0 5px 0 var(--navy); transition: transform .18s var(--spring), box-shadow .18s; }
+.tile:hover figure, .tile:focus-visible figure { transform: translateY(-4px) rotate(-.6deg); box-shadow: 0 9px 0 var(--navy); }
+.tile .media { position: relative; overflow: hidden; aspect-ratio: 16 / 9; background: var(--frost); }
+.tile img, .tile video { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+.tile:hover img { transform: scale(1.05); }
+.tile figcaption { padding: 10px 13px; font-size: 14px; font-weight: 600; display: flex; justify-content: space-between; gap: 10px; }
+.tile figcaption span:last-child { color: var(--muted); font-weight: 600; white-space: nowrap; }
+.zoom { position: absolute; right: 10px; top: 10px; width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%; background: #fff; border: 2px solid var(--navy); color: var(--navy); opacity: 0; transform: scale(.6); transition: .2s var(--spring); }
+.zoom svg { width: 18px; height: 18px; }
+.tile:hover .zoom, .tile:focus-visible .zoom { opacity: 1; transform: none; }
+@media (min-width: 1000px) { #shot-grid .tile:first-child { grid-column: span 2; grid-row: span 2; } #shot-grid .tile:first-child .media { aspect-ratio: auto; height: calc(100% - 41px); min-height: 380px; } #shot-grid .tile:first-child figure { height: 100%; } }
+
+/* ---------- logos & character ---------- */
+.assets { display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+.asset { text-decoration: none; color: inherit; display: block; }
+.asset > div { height: 100%; border: var(--line); border-radius: 16px; overflow: hidden; background: #fff; box-shadow: 0 5px 0 var(--navy); display: flex; flex-direction: column; transition: transform .18s var(--spring), box-shadow .18s; }
+.asset:hover > div { transform: translateY(-4px) rotate(.6deg); box-shadow: 0 9px 0 var(--navy); }
+.asset .pic { aspect-ratio: 4 / 3; display: grid; place-items: center; padding: 18px; background: repeating-conic-gradient(#eef3fb 0 25%, #fff 0 50%) 0 0 / 22px 22px; }
+.asset .pic.dark { background: var(--navy); }
+.asset .pic.art { padding: 0; }
+.asset .pic img { max-width: 100%; max-height: 100%; object-fit: contain; transition: transform .3s var(--spring); }
+.asset:hover .pic img { transform: scale(1.06) rotate(-2deg); }
+.asset .pic.art img { width: 100%; height: 100%; object-fit: cover; }
+.asset:hover .pic.art img { transform: scale(1.04); }
+.asset > div > span { padding: 10px 13px; font-size: 14px; font-weight: 600; border-top: 2px solid var(--frost); display: flex; justify-content: space-between; gap: 8px; }
+.dl-ico { width: 16px; height: 16px; color: var(--muted); flex: none; margin-top: 3px; }
+
+/* ---------- history timeline ---------- */
+.story { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+.timeline { list-style: none; margin: 0; padding: 0; position: relative; }
+.timeline::before { content: ""; position: absolute; left: 21px; top: 10px; bottom: 10px; border-left: 4px dashed #a8bde6; }
+.timeline li { position: relative; display: grid; grid-template-columns: 46px 1fr; gap: 14px; align-items: center; padding: 8px 0; }
+.dot {
+  width: 46px; height: 40px; display: grid; place-items: center; position: relative; z-index: 1;
+  border: var(--line); background: #fff; border-radius: 50% 50% 46% 54% / 60% 56% 44% 40%; box-shadow: 0 3px 0 var(--navy);
+}
+.dot svg { width: 20px; height: 20px; color: var(--navy); opacity: 0; }
+.timeline li.done .dot { background: var(--yellow); }
+.timeline li.done .dot svg { opacity: 1; }
+.timeline li.now .dot { background: var(--pink); animation: nowPulse 1.6s ease-in-out infinite; }
+@keyframes nowPulse { 50% { transform: scale(1.12) rotate(-6deg); } }
+.tl-body { background: #fff; border: 2px solid var(--navy); border-radius: 14px; padding: 9px 14px; }
+.timeline li.next .tl-body { background: transparent; border-style: dashed; }
+.tl-date { display: block; font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.tl-text { font-weight: 600; }
+.now-badge { display: none; margin-left: 8px; font-size: 11px; font-weight: 800; background: var(--pink); border: 2px solid var(--navy); border-radius: 99px; padding: 1px 8px; vertical-align: 2px; text-transform: uppercase; color: var(--navy); }
+.timeline li.now .now-badge { display: inline-block; }
+
+/* ---------- team ---------- */
+.team { display: grid; grid-template-columns: 200px 1fr; gap: 32px; align-items: center; }
+.team-photo { display: block; width: 200px; height: 200px; border-radius: 50%; border: var(--line); box-shadow: var(--pop); overflow: hidden; transition: transform .25s var(--spring); }
+.team-photo:hover { transform: rotate(-4deg) scale(1.04); }
+.team-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.studio { display: flex; gap: 24px; align-items: center; margin-top: 32px; padding: 20px 24px; background: var(--navy); color: #dfe5ff; border-radius: var(--radius); border: 3px solid var(--navy-2); box-shadow: 0 6px 0 var(--navy-2); }
+.studio img { width: 150px; flex: none; }
+.studio p { margin: 0; font-size: 14px; color: #d3dbff; }
+
+/* ---------- contact ---------- */
+.contact { background: var(--navy); color: #fff; text-align: center; padding-bottom: 190px; overflow: hidden; }
+#team::after { display: none; } /* the navy wave of Contact sits right on it */
+.contact h2 { color: var(--yellow); }
+.contact h2::after { margin-inline: auto; transform-origin: center; }
+.contact p { color: #d3dbff; max-width: 720px; margin-inline: auto; }
+.mail-row { display: flex; justify-content: center; align-items: center; gap: 12px; flex-wrap: wrap; margin: 6px 0 22px; }
+.mail { font-family: var(--display); font-size: clamp(24px, 4vw, 38px); color: var(--yellow); text-decoration: none; letter-spacing: .02em; }
+.mail:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
+.contact .copy { background: #2a3270; color: #fff; border-color: #6b74b5; }
+.contact .copy:hover { background: var(--yellow); color: var(--navy); }
+.contact .links { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-top: 28px; }
+.pebbles { position: absolute; width: 140px; left: 50%; margin-left: -70px; bottom: -6px; cursor: pointer; }
+.pebbles img { display: block; width: 100%; height: auto; transform-origin: bottom center; animation: sway 3.2s ease-in-out infinite; }
+.pebbles.hop img { animation: hop .7s var(--spring); }
+@keyframes sway { 50% { transform: rotate(-4deg); } }
+@keyframes hop { 30% { transform: translateY(-36px) scaleY(1.08) scaleX(.94); } 60% { transform: translateY(0) scaleY(.88) scaleX(1.1); } }
+.heart { position: absolute; left: 10%; top: 0; font-size: 30px; opacity: 0; pointer-events: none; }
+.pebbles.hop .heart { animation: heart .9s ease-out; }
+@keyframes heart { 10% { opacity: 1; } to { opacity: 0; transform: translate(-20px, -70px) scale(1.4) rotate(-15deg); } }
+footer { padding: 22px 0 34px; text-align: center; color: #9aa3d4; font-size: 13px; background: var(--navy-2); }
+footer a { color: #d3dbff; }
+
+/* ---------- lightbox ---------- */
+.lb { width: 100vw; height: 100vh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: transparent; color: #fff; overflow: hidden; }
+.lb::backdrop { background: rgba(10, 14, 40, .88); backdrop-filter: blur(4px); }
+.lb[open] { display: grid; grid-template-columns: 72px 1fr 72px; align-items: center; }
+.lb figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 14px; max-height: 100vh; padding: 64px 0 24px; }
+.lb img { max-width: 100%; max-height: calc(100vh - 170px); border: var(--line); border-color: #fff; border-radius: 14px; box-shadow: 0 8px 0 var(--navy-2); background: var(--frost); animation: lbIn .35s var(--spring); }
+@keyframes lbIn { from { opacity: 0; transform: scale(.94); } }
+.lb figcaption { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; justify-content: center; font-weight: 600; }
+.lb-count { color: #aab3e6; font-size: 14px; }
+.lb-nav, .lb-close {
+  width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; cursor: pointer; justify-self: center;
+  background: var(--yellow); color: var(--navy); border: var(--line); box-shadow: 0 4px 0 var(--navy-2); transition: transform .15s var(--spring);
+}
+.lb-nav:hover, .lb-close:hover { transform: scale(1.1); }
+.lb-nav svg, .lb-close svg { width: 24px; height: 24px; }
+.lb-close { position: absolute; top: 14px; right: 14px; background: #fff; }
+
+/* ---------- small screens ---------- */
+/* The section menu moves to its own scrollable row before it would get cut off. */
+@media (max-width: 1100px) {
+  :root { --bar-h: 104px; }
+  .bar .wrap { flex-wrap: wrap; height: auto; gap: 0 12px; padding-top: 8px; }
+  .studio-home { padding-right: 12px; }
+  .studio-home img { height: 36px; }
+  .brand { flex: 1; font-size: 22px; }
+  .bar nav { order: 3; flex-basis: 100%; padding: 8px 0 8px; margin-inline: -4px; }
+  .bar nav a { font-size: 14px; padding: 5px 10px; background: #252d68; }
+}
+@media (max-width: 900px) {
+  .hero + section { padding-top: 68px; }
+  .cols, .team, .story { grid-template-columns: 1fr; }
+  .hero-art { height: auto; aspect-ratio: 16 / 9; min-height: 0; }
+  .hero-logo { width: 46%; bottom: 14%; }
+  .tag { position: relative; right: auto; bottom: auto; max-width: none; margin: -6px 16px 0; }
+  .grid { grid-template-columns: 1fr; }
+  section { padding: 68px 0; }
+  .team { justify-items: start; }
+  .studio { flex-direction: column; align-items: flex-start; }
+  .lb[open] { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr auto; }
+  .lb figure { grid-column: 1 / -1; grid-row: 1; padding: 64px 10px 0; }
+  .lb img { max-height: calc(100vh - 220px); }
+  .lb-nav { grid-row: 2; margin: 10px 0 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .js [data-reveal]:not(.in) { opacity: 1; transform: none; }
+  .snow { display: none; }
+}
+</style>
+</head>
+<body>
+<a class="skip d" href="#about" data-i18n="ui.skip">Skip to content</a>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="studio-home" href="/" title="devilsclub.com.br" data-i18n-attr="aria-label:ui.home" aria-label="Devil's Club website"><img src="web/studio_logo_bar.png" width="153" height="96" alt=""></a>
+    <a class="brand d" href="#top">Pebbleshore</a>
+    <nav data-i18n-attr="aria-label:ui.sections" aria-label="Sections">
+      <a href="#about" data-i18n="nav.about">Factsheet</a>
+      <a href="#trailer" data-i18n="nav.trailer">Trailer</a>
+      <a href="#features" data-i18n="nav.features">Features</a>
+      <a href="#gifs" data-i18n="nav.gifs">GIFs</a>
+      <a href="#screenshots" data-i18n="nav.shots">Screenshots</a>
+      <a href="#art" data-i18n="nav.art">Art &amp; logos</a>
+      <a href="#history" data-i18n="nav.history">History</a>
+      <a href="#team" data-i18n="nav.team">Team</a>
+      <a href="#contact" data-i18n="nav.contact">Contact</a>
+    </nav>
+    <div class="lang">
+      <button type="button" class="lang-btn" id="lang-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="lang-menu" data-i18n-attr="aria-label:ui.lang" aria-label="Language">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.8 3.9 6 3.9 9.5s-1.3 6.7-3.9 9.5c-2.6-2.8-3.9-6-3.9-9.5S9.4 5.3 12 2.5z"/></svg>
+        <span id="lang-code">EN</span>
+        <svg class="caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      </button>
+      <ul class="lang-menu" id="lang-menu" role="menu" hidden></ul>
+    </div>
+  </div>
+  <div class="progress" aria-hidden="true"></div>
+</header>
+
+<main>
+<div class="hero" id="top">
+  <div class="hero-media">
+    <img class="hero-art" src="web/hero_1600.jpg" srcset="web/hero_960.jpg 960w, web/hero_1600.jpg 1600w" sizes="100vw" width="1600" height="900" fetchpriority="high" data-i18n-attr="alt:alt.hero" alt="Pebbleshore key art: Pebbles the penguin leaping over icy water">
+    <div class="snow" aria-hidden="true"></div>
+    <div class="hero-logo"><div class="bob"><img src="web/logo_hero.webp" width="640" height="391" alt="Pebbleshore"></div></div>
+  </div>
+  <div class="tag">
+    <h1 class="sticker d" data-i18n="hero.badge">Press kit</h1>
+    <p data-i18n="hero.tagline">A cute, fast 3D platformer about a gentoo penguin searching the whole shore for the perfect pebble to win his crush's heart.</p>
+    <div class="btns">
+      <a class="btn" href="download/Pebbleshore_PressKit.zip" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6.5 10l5.5 5.5 5.5-5.5M4 20h16"/></svg>
+        <span data-i18n="btn.download">Download everything</span> <small>.zip · 82 MB</small>
+      </a>
+      <a class="btn blue" href="#trailer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.14v13.72L19 12z" fill="currentColor"/></svg>
+        <span data-i18n="btn.watch">Watch trailer</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<section id="about">
+  <div class="wrap cols">
+    <aside class="card facts" data-reveal>
+      <button type="button" class="copy" data-copy="#facts-list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M4 16V5a1 1 0 0 1 1-1h11"/></svg><span class="idle" data-i18n="ui.copy">Copy</span><span class="ok" data-i18n="ui.copied">Copied!</span></button>
+      <dl id="facts-list">
+        <dt data-i18n="fact.dev">Developer</dt>
+        <dd>Devil's Club</dd>
+        <dt data-i18n="fact.based">Based in</dt>
+        <dd data-i18n="fact.based.v">Brazil</dd>
+        <dt data-i18n="fact.release">Release date</dt>
+        <dd data-i18n="fact.release.v">March 2027 (planned)</dd>
+        <dt>Demo</dt>
+        <dd data-i18n="fact.demo.v">Steam Next Fest, Feb 22 – Mar 1, 2027</dd>
+        <dt data-i18n="fact.platform">Platform</dt>
+        <dd>PC (Steam)</dd>
+        <dt data-i18n="fact.price">Price</dt>
+        <dd data-i18n="fact.price.v">US$ 14.99 (planned) · one-time purchase, no microtransactions</dd>
+        <dt data-i18n="fact.genre">Genre</dt>
+        <dd data-i18n="fact.genre.v">3D platformer, collect-a-thon · single-player</dd>
+        <dt data-i18n="fact.langs">Languages</dt>
+        <dd data-i18n="fact.langs.v">English, Portuguese (BR), Spanish, French, German, Italian, Russian, Japanese, Korean, Simplified Chinese</dd>
+        <dt data-i18n="fact.controls">Controls</dt>
+        <dd data-i18n="fact.controls.v">Gamepad (Xbox, PlayStation, Switch) and keyboard &amp; mouse</dd>
+        <dt data-i18n="fact.press">Press contact</dt>
+        <dd><a href="mailto:press@devilsclub.com.br">press@devilsclub.com.br</a></dd>
+      </dl>
+    </aside>
+    <div class="about-text">
+      <h2 data-reveal data-i18n="about.h">About the game</h2>
+      <div id="about-copy" data-reveal>
+        <p class="lead" data-i18n="about.lead">Pebbles has tried everything. Flowers, chocolate, even a fresh fish, and Penguina wasn't impressed by any of it. Then he remembers how gentoo penguins really win a partner's heart: with the perfect pebble.</p>
+        <p data-i18n="about.p1">Pebbleshore is a 3D platformer built around speed and charm. Slide on your belly to turn every slope into momentum, hit speed pads, bounce off elephant seals and air-dash over the gaps. Each level is short and packed with pebbles to collect, snowflakes to find and obstacles to dodge, from giant hammers to sinking ice. Just don't fall in the water: the orca is always hungry.</p>
+        <p data-i18n="about.p2">Mistakes never cost much. Checkpoints are everywhere and you are back in the action in a second, so the game stays fast without getting frustrating. It is made for players who grew up with 3D platformers and want the movement and the joy without the friction, in sessions that fit an evening.</p>
+      </div>
+      <button type="button" class="copy" data-copy="#about-copy" data-reveal><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M4 16V5a1 1 0 0 1 1-1h11"/></svg><span class="idle" data-i18n="ui.copyText">Copy text</span><span class="ok" data-i18n="ui.copied">Copied!</span></button>
+    </div>
+  </div>
+</section>
+
+<section id="trailer" class="alt">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 data-reveal>Trailer</h2>
+      <div class="btns" data-reveal>
+        <a class="btn white" href="https://www.youtube.com/watch?v=fBxxvhRlhDc" target="_blank" rel="noopener">YouTube
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+      </div>
+    </div>
+    <div class="video" data-reveal>
+      <button type="button" class="play" data-yt="fBxxvhRlhDc" data-i18n-attr="aria-label:trailer.play" aria-label="Play the Pebbleshore trailer">
+        <img loading="lazy" src="web/shot_14_penguin_colony.jpg" width="960" height="540" alt="">
+        <span class="play-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.14v13.72L19 12z" fill="currentColor"/></svg></span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <h2 data-reveal data-i18n="features.h">Features</h2>
+    <div class="features">
+      <article class="feature card" data-reveal><div class="icon" aria-hidden="true">💨</div><div>
+        <h3 data-i18n="feat.slide.h">Belly-slide momentum</h3>
+        <p data-i18n="feat.slide.p">Slopes turn into speed. Chain slides, jumps, air dashes, speed pads and elephant-seal trampolines.</p>
+      </div></article>
+      <article class="feature card" data-reveal><div class="icon" aria-hidden="true">⭐</div><div>
+        <h3 data-i18n="feat.stars.h">Short levels, three stars</h3>
+        <p data-i18n="feat.stars.p">One for finishing, one for every pebble, one for every snowflake.</p>
+      </div></article>
+      <article class="feature card" data-reveal><div class="icon" aria-hidden="true">🔁</div><div>
+        <h3 data-i18n="feat.retry.h">Mistakes don't punish</h3>
+        <p data-i18n="feat.retry.p">Frequent checkpoints and instant respawns keep you moving.</p>
+      </div></article>
+      <article class="feature card" data-reveal><div class="icon" aria-hidden="true">🐧</div><div>
+        <h3 data-i18n="feat.gentoo.h">Real gentoo behavior</h3>
+        <p data-i18n="feat.gentoo.p">Pebble courtship, stone nests, orcas and elephant seals are part of the species' life, and of the game.</p>
+      </div></article>
+      <article class="feature card" data-reveal><div class="icon" aria-hidden="true">💙</div><div>
+        <h3 data-i18n="feat.love.h">A wordless love story</h3>
+        <p data-i18n="feat.love.p">Told through cinematics, from the first look to the perfect pebble.</p>
+      </div></article>
+      <article class="feature card" data-reveal><div class="icon" aria-hidden="true">🌍</div><div>
+        <h3 data-i18n="feat.lang.h">10 languages</h3>
+        <p data-i18n="feat.lang.p">Full controller support, plus keyboard and mouse.</p>
+      </div></article>
+    </div>
+  </div>
+</section>
+
+<section id="gifs" class="alt">
+  <div class="wrap">
+    <div class="section-head">
+      <div data-reveal>
+        <h2 class="in">GIFs</h2>
+        <p class="hint" data-i18n="gifs.hint">720 px, ready for social posts. Click to open the file.</p>
+      </div>
+    </div>
+    <div class="grid" id="gif-grid"></div>
+  </div>
+</section>
+
+<section id="screenshots">
+  <div class="wrap">
+    <div class="section-head">
+      <div data-reveal>
+        <h2 class="in">Screenshots</h2>
+        <p class="hint" data-i18n="shots.hint">Click to enlarge and download the full-resolution PNG.</p>
+      </div>
+    </div>
+    <div class="grid" id="shot-grid"></div>
+  </div>
+</section>
+
+<section id="art" class="alt">
+  <div class="wrap">
+    <h2 data-reveal data-i18n="art.h">Key art, logos &amp; character</h2>
+    <div class="assets">
+      <a class="asset" data-reveal href="download/key_art/pebbleshore_key_art_4k_logo.png"><div><div class="pic art"><img loading="lazy" src="web/keyart_logo.jpg" width="1600" height="900" alt=""></div><span><span data-i18n="art.keyLogo">Key art 4K · logo</span><svg class="dl-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6.5 10l5.5 5.5 5.5-5.5M4 20h16"/></svg></span></div></a>
+      <a class="asset" data-reveal href="download/key_art/pebbleshore_key_art_4k_no_logo.png"><div><div class="pic art"><img loading="lazy" src="web/keyart_no_logo.jpg" width="960" height="540" alt=""></div><span><span data-i18n="art.keyNoLogo">Key art 4K · no logo</span><svg class="dl-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6.5 10l5.5 5.5 5.5-5.5M4 20h16"/></svg></span></div></a>
+      <a class="asset" data-reveal href="download/key_art/pebbleshore_capsule_1232x706.png"><div><div class="pic art"><img loading="lazy" src="web/capsule.jpg" width="616" height="353" alt=""></div><span><span data-i18n="art.capsule">Steam capsule</span><svg class="dl-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6.5 10l5.5 5.5 5.5-5.5M4 20h16"/></svg></span></div></a>
+      <a class="asset" data-reveal href="download/logos/pebbleshore_logo_transparent.png"><div><div class="pic"><img loading="lazy" src="web/logo.png" alt=""></div><span><span data-i18n="art.logoT">Logo · transparent PNG</span><svg class="dl-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6.5 10l5.5 5.5 5.5-5.5M4 20h16"/></svg></span></div></a>
+      <a class="asset" data-reveal href="download/logos/pebbleshore_logo_on_navy.png"><div><div class="pic dark"><img loading="lazy" src="web/logo.png" alt=""></div><span><span data-i18n="art.logoNavy">Logo · navy background</span><svg class="dl-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6.5 10l5.5 5.5 5.5-5.5M4 20h16"/></svg></span></div></a>
+      <a class="asset" data-reveal href="download/logos/devils_club_logo_white_transparent.png"><div><div class="pic dark"><img loading="lazy" src="web/studio_logo.png" alt=""></div><span><span data-i18n="art.studio">Devil's Club · studio logo</span><svg class="dl-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6.5 10l5.5 5.5 5.5-5.5M4 20h16"/></svg></span></div></a>
+      <a class="asset" data-reveal href="download/character/pebbles_standing_34.png"><div><div class="pic"><img loading="lazy" src="web/char_pebbles_standing_34.png" alt=""></div><span><span>Pebbles · 3/4</span><svg class="dl-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6.5 10l5.5 5.5 5.5-5.5M4 20h16"/></svg></span></div></a>
+      <a class="asset" data-reveal href="download/character/pebbles_quack.png"><div><div class="pic"><img loading="lazy" src="web/char_pebbles_quack.png" alt=""></div><span><span data-i18n="art.quack">Pebbles · quack</span><svg class="dl-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6.5 10l5.5 5.5 5.5-5.5M4 20h16"/></svg></span></div></a>
+      <a class="asset" data-reveal href="download/character/pebbles_flying.png"><div><div class="pic"><img loading="lazy" src="web/char_pebbles_flying.png" alt=""></div><span><span data-i18n="art.fly">Pebbles · flying</span><svg class="dl-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6.5 10l5.5 5.5 5.5-5.5M4 20h16"/></svg></span></div></a>
+      <a class="asset" data-reveal href="download/character/pebbles_standing_front.png"><div><div class="pic"><img loading="lazy" src="web/char_pebbles_standing_front.png" alt=""></div><span><span data-i18n="art.front">Pebbles · front</span><svg class="dl-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6.5 10l5.5 5.5 5.5-5.5M4 20h16"/></svg></span></div></a>
+    </div>
+  </div>
+</section>
+
+<section id="history">
+  <div class="wrap">
+    <h2 data-reveal data-i18n="history.h">History</h2>
+    <div class="story">
+      <div data-reveal>
+        <p class="lead" data-i18n="history.lead">Gentoo penguins really do court their partners with pebbles: the male searches the beach for the best stone and offers it as the first piece of their nest.</p>
+        <p data-i18n="history.p1">Pebbleshore grew out of that one fact. What if collecting pebbles in a platformer actually meant something?</p>
+        <p data-i18n="history.p2">The game started in July 2026 as a grey-box prototype. In August, Pebbles was modeled, rigged and animated; by October there was a playable alpha with a world map; in November came the logo, the Steam art and the first trailer. The Steam page opens in December 2026, a demo is planned for Steam Next Fest in February 2027, and the launch is planned for March 2027.</p>
+      </div>
+      <ol class="timeline" id="timeline">
+        <li data-month="2026-07" data-reveal><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div class="tl-body"><span class="tl-date">Jul 2026</span><span class="tl-text" data-i18n="tl.proto">Grey-box prototype</span></div></li>
+        <li data-month="2026-08" data-reveal><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div class="tl-body"><span class="tl-date">Aug 2026</span><span class="tl-text" data-i18n="tl.pebbles">Pebbles modeled, rigged and animated</span></div></li>
+        <li data-month="2026-10" data-reveal><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div class="tl-body"><span class="tl-date">Oct 2026</span><span class="tl-text" data-i18n="tl.alpha">Playable alpha with a world map</span></div></li>
+        <li data-month="2026-11" data-reveal><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div class="tl-body"><span class="tl-date">Nov 2026</span><span class="tl-text" data-i18n="tl.trailer">Logo, Steam art and first trailer</span></div></li>
+        <li data-month="2026-12" data-reveal><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div class="tl-body"><span class="tl-date">Dec 2026</span><span class="tl-text" data-i18n="tl.steam">Steam page opens</span></div></li>
+        <li data-month="2027-02" data-reveal><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div class="tl-body"><span class="tl-date">Feb 2027</span><span class="tl-text" data-i18n="tl.demo">Demo at Steam Next Fest</span></div></li>
+        <li data-month="2027-03" data-reveal><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div class="tl-body"><span class="tl-date">Mar 2027</span><span class="tl-text" data-i18n="tl.launch">Launch (planned)</span></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="team" class="alt">
+  <div class="wrap">
+    <h2 data-reveal data-i18n="team.h">Team</h2>
+    <div class="team" data-reveal>
+      <a class="team-photo" href="download/team/fabio_ferro.jpg"><img loading="lazy" src="web/team_fabio.jpg" alt="Fabio Ferro"></a>
+      <div>
+        <h3>Fabio Ferro</h3>
+        <p data-i18n-html="team.bio">Creative director and lead programmer at Devil's Club. Software engineer since 2018. Previously developer and game designer on <em>Entrelinhas</em>, shown at BGS 2026. On Pebbleshore: creative direction, design, programming, and Pebbles' modeling and animation.</p>
+      </div>
+    </div>
+    <div class="studio" data-reveal>
+      <img loading="lazy" src="web/studio_logo.png" alt="Devil's Club">
+      <p><strong data-i18n="team.creditsLabel">Additional credits:</strong> <span data-i18n="team.credits">3D environment assets by ithappy · Input prompts by Kenney (CC0) · Fonts: Luckiest Guy (Astigmatic), M PLUS Rounded 1c, Jua, ZCOOL KuaiLe · Sound effects from Pixabay · Made with Unity · Made with FMOD Studio by Firelight Technologies Pty Ltd.</span></p>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <h2 data-reveal data-i18n="contact.h">Contact</h2>
+    <p data-reveal data-i18n="contact.p">Keys, interviews and questions:</p>
+    <div class="mail-row" data-reveal>
+      <a class="mail" id="press-mail" href="mailto:press@devilsclub.com.br">press@devilsclub.com.br</a>
+      <button type="button" class="copy" data-copy="#press-mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M4 16V5a1 1 0 0 1 1-1h11"/></svg><span class="idle" data-i18n="ui.copy">Copy</span><span class="ok" data-i18n="ui.copied">Copied!</span></button>
+    </div>
+    <p data-reveal data-i18n="contact.usage">All images, GIFs, logos and videos here can be used freely in coverage of Pebbleshore. Monetizing videos and streams of the game is allowed.</p>
+    <div class="links" data-reveal>
+      <a class="btn" href="download/Pebbleshore_PressKit.zip" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6.5 10l5.5 5.5 5.5-5.5M4 20h16"/></svg>
+        <span data-i18n="btn.download">Download everything</span> <small>.zip · 82 MB</small>
+      </a>
+      <a class="btn blue" href="https://www.youtube.com/watch?v=fBxxvhRlhDc" target="_blank" rel="noopener">Trailer · YouTube</a>
+      <a class="btn blue" href="/">devilsclub.com.br</a>
+    </div>
+  </div>
+  <div class="pebbles" aria-hidden="true"><span class="heart">💙</span><img loading="lazy" src="web/char_pebbles_quack.png" alt=""></div>
+</section>
+</main>
+
+<footer>© 2026 Devil's Club · Pebbleshore · <a href="/">devilsclub.com.br</a></footer>
+
+<dialog class="lb" id="lightbox" data-i18n-attr="aria-label:nav.shots" aria-label="Screenshots">
+  <button type="button" class="lb-close" data-i18n-attr="aria-label:ui.close" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <button type="button" class="lb-nav" data-step="-1" data-i18n-attr="aria-label:ui.prev" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <figure>
+    <img alt="">
+    <figcaption><span class="lb-cap"></span><span class="lb-count"></span>
+      <a class="btn" href="download/screenshots/pebbleshore_01_hammer_field.png" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6.5 10l5.5 5.5 5.5-5.5M4 20h16"/></svg><span data-i18n="ui.downloadPng">Download PNG</span></a>
+    </figcaption>
+  </figure>
+  <button type="button" class="lb-nav" data-step="1" data-i18n-attr="aria-label:ui.next" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+</dialog>
+
+<script>
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const root = document.documentElement;
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- grids (captions are translated by key) ---------- */
+const SHOTS = [
+  ["01_hammer_field", "Giant hammer field", "4K"],
+  ["02_spinning_platforms", "Spinning platforms", "4K"],
+  ["03_icebreaker", "Racing past the icebreaker", "4K"],
+  ["04_ice_pillars", "Ice pillars", "4K"],
+  ["05_giant_punch", "Giant punch ahead", "4K"],
+  ["06_big_hammer", "Watch the hammer", "4K"],
+  ["07_ice_floe", "Out on the ice floes", "4K"],
+  ["08_course_overview", "A level from above", "4K"],
+  ["09_spinning_planks", "Spinning planks", "4K"],
+  ["10_log_bridges", "Rolling log bridges", "4K"],
+  ["11_speed_pad", "Speed pad", "1080p"],
+  ["12_hungry_orca", "The orca is always hungry", "1080p"],
+  ["13_flying", "Launched into the air", "1080p"],
+  ["14_penguin_colony", "The colony", "2880p"],
+  ["15_love_at_first_sight", "Love at first sight", "2880p"],
+  ["16_flowers_for_penguina", "Flowers for Penguina", "2880p"],
+  ["17_pebble_nest", "The perfect pebble", "2880p"],
+];
+const GIFS = [
+  ["01_belly_slide", "Belly slide", "6.1"],
+  ["02_hammer_field", "Hammer field", "5.4"],
+  ["03_speed_pad", "Speed pad", "3.6"],
+  ["04_ice_floes", "Ice floes", "6.0"],
+  ["05_hungry_orca", "Hungry orca", "6.2"],
+  ["06_flying", "Flying", "5.9"],
+  ["07_flowers_rejected", "Flowers? No, thanks", "2.2"],
+];
+const ZOOM = `<span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20M10.5 7.5v6M7.5 10.5h6"/></svg></span>`;
+const tile = (href, media, key, en, right, extra = "") =>
+  `<a class="tile" href="${href}" data-reveal><figure><div class="media">${media}${extra}</div>` +
+  `<figcaption><span data-i18n="${key}">${en}</span><span>${right}</span></figcaption></figure></a>`;
+$("#shot-grid").innerHTML = SHOTS.map(([id, en, res]) => tile(`download/screenshots/pebbleshore_${id}.png`,
+  `<img loading="lazy" decoding="async" src="web/shot_${id}.jpg" width="960" height="540" alt="">`, "shot." + id.slice(0, 2), en, "PNG · " + res, ZOOM)).join("");
+// The page shows light MP4 loops; the link still downloads the GIF. Loops load only near the viewport.
+$("#gif-grid").innerHTML = GIFS.map(([id, en, mb]) => tile(`download/gifs/pebbleshore_${id}.gif`,
+  `<video muted loop playsinline preload="none" data-src="web/clip_${id}.mp4" aria-hidden="true"></video>`, "gif." + id.slice(0, 2), en, "GIF · " + mb + " MB")).join("");
+
+/* ---------- languages ---------- */
+// [value saved in devilsclub-lang, short code, native name, html lang]
+const LANGS = [
+  ["en", "EN", "English", "en"], ["pt-BR", "PT", "Português", "pt-BR"], ["es", "ES", "Español", "es"],
+  ["fr", "FR", "Français", "fr"], ["de", "DE", "Deutsch", "de"], ["it", "IT", "Italiano", "it"],
+  ["pl", "PL", "Polski", "pl"], ["ru", "RU", "Русский", "ru"], ["tr", "TR", "Türkçe", "tr"],
+  ["zh", "简", "简体中文", "zh-CN"], ["zh-TW", "繁", "繁體中文", "zh-TW"], ["ko", "KO", "한국어", "ko"],
+  ["ja", "JA", "日本語", "ja"], ["th", "TH", "ไทย", "th"],
+];
+const DEFAULTS = new WeakMap();
+const dicts = { en: {} };
+let lang = "en";
+
+function applyDict(dict) {
+  $$("[data-i18n], [data-i18n-html], [data-i18n-attr]").forEach(el => {
+    let d = DEFAULTS.get(el);
+    if (!d) {
+      d = { text: el.hasAttribute("data-i18n-html") ? el.innerHTML : el.textContent, attrs: {} };
+      (el.dataset.i18nAttr || "").split(";").filter(Boolean).forEach(p => { const a = p.split(":")[0]; d.attrs[a] = el.getAttribute(a); });
+      DEFAULTS.set(el, d);
+    }
+    if (el.dataset.i18n) el.textContent = dict[el.dataset.i18n] ?? d.text;
+    if (el.dataset.i18nHtml) el.innerHTML = dict[el.dataset.i18nHtml] ?? d.text;
+    (el.dataset.i18nAttr || "").split(";").filter(Boolean).forEach(p => {
+      const [a, k] = p.split(":");
+      el.setAttribute(a, dict[k] ?? d.attrs[a]);
+    });
+  });
+}
+
+function setLang(next) {
+  const meta = LANGS.find(l => l[0] === next) || LANGS[0];
+  const load = dicts[meta[0]] ? Promise.resolve(dicts[meta[0]])
+    : fetch(`web/i18n/${meta[0]}.json`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(d => (dicts[meta[0]] = d));
+  return load.catch(() => { meta[0] !== "en" && console.warn("i18n: missing", meta[0]); return null; }).then(dict => {
+    const m = dict ? meta : LANGS[0];
+    lang = m[0];
+    applyDict(dict || {});
+    root.lang = m[3];
+    root.dataset.lang = m[0];
+    $("#lang-code").textContent = m[1];
+    $$("#lang-menu button").forEach(b => b.setAttribute("aria-checked", String(b.dataset.set === m[0])));
+    timelineDates(m[3]);
+    try { localStorage.setItem("devilsclub-lang", m[0]); } catch (e) {}
+    root.classList.remove("i18n-wait");
+  });
+}
+
+const langBtn = $("#lang-btn"), langMenu = $("#lang-menu");
+langMenu.innerHTML = LANGS.map(([v, code, name, hl]) =>
+  `<li role="none"><button type="button" role="menuitemradio" aria-checked="false" data-set="${v}" lang="${hl}">${name}<span>${code}</span></button></li>`).join("");
+function toggleMenu(open) {
+  langMenu.hidden = !open;
+  langBtn.setAttribute("aria-expanded", String(open));
+  if (open) ($("[aria-checked=true]", langMenu) || $("button", langMenu)).focus();
+}
+langBtn.addEventListener("click", () => toggleMenu(langMenu.hidden));
+langMenu.addEventListener("click", e => {
+  const b = e.target.closest("button[data-set]");
+  if (!b) return;
+  setLang(b.dataset.set);
+  toggleMenu(false);
+  langBtn.focus();
+});
+langMenu.addEventListener("keydown", e => {
+  const items = $$("button", langMenu), i = items.indexOf(document.activeElement);
+  if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); items[(i + (e.key === "ArrowDown" ? 1 : -1) + items.length) % items.length].focus(); }
+  if (e.key === "Escape") { toggleMenu(false); langBtn.focus(); }
+});
+document.addEventListener("click", e => { if (!langMenu.hidden && !e.target.closest(".lang")) toggleMenu(false); });
+
+/* ---------- timeline: month names from the browser, status from today's date ---------- */
+function timelineDates(htmlLang) {
+  const now = new Date(), cur = now.getFullYear() * 12 + now.getMonth();
+  const fmt = new Intl.DateTimeFormat(htmlLang, { month: "short", year: "numeric" });
+  $$("#timeline li").forEach(li => {
+    const [y, m] = li.dataset.month.split("-").map(Number), v = y * 12 + m - 1;
+    $(".tl-date", li).textContent = fmt.format(new Date(y, m - 1, 15));
+    li.classList.remove("done", "now", "next");
+    li.classList.add(v < cur ? "done" : v === cur ? "now" : "next");
+  });
+}
+
+setLang(root.dataset.lang);
+
+/* ---------- reveal on scroll, staggered within each group ---------- */
+const revealables = $$("[data-reveal]");
+if (!reduceMotion && "IntersectionObserver" in window) {
+  const ro = new IntersectionObserver(entries => entries.forEach(({ target, isIntersecting }) => {
+    if (!isIntersecting) return;
+    target.classList.add("in");
+    ro.unobserve(target);
+    const i = +getComputedStyle(target).getPropertyValue("--i") || 0;
+    setTimeout(() => target.classList.add("settled"), 800 + i * 70);
+  }), { rootMargin: "0px 0px -6% 0px" });
+  revealables.forEach(el => {
+    const group = [...el.parentElement.children].filter(c => c.hasAttribute("data-reveal"));
+    el.style.setProperty("--i", Math.min(group.indexOf(el), 7));
+    ro.observe(el);
+  });
+} else {
+  revealables.forEach(el => el.classList.add("in", "settled"));
+}
+
+/* ---------- active section in the menu + reading progress ---------- */
+const navLinks = $$(".bar nav a"), nav = $(".bar nav");
+const spy = new IntersectionObserver(entries => entries.forEach(e => {
+  if (!e.isIntersecting) return;
+  navLinks.forEach(a => {
+    const on = a.hash === "#" + e.target.id;
+    a.toggleAttribute("aria-current", on);
+    if (on && nav.scrollWidth > nav.clientWidth) nav.scrollTo({ left: a.offsetLeft - nav.clientWidth / 2 + a.offsetWidth / 2, behavior: reduceMotion ? "auto" : "smooth" });
+  });
+}), { rootMargin: "-40% 0px -55% 0px" });
+navLinks.forEach(a => spy.observe(document.getElementById(a.hash.slice(1))));
+spy.observe($("#top"));  // back on the hero, no section is highlighted
+const progress = $(".progress");
+let ticking = false;
+addEventListener("scroll", () => {
+  if (ticking) return;
+  ticking = true;
+  requestAnimationFrame(() => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    progress.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
+    ticking = false;
+  });
+}, { passive: true });
+
+/* ---------- trailer: the cover stands in for YouTube's ~1 MB player until someone clicks play ---------- */
+$$("[data-yt]").forEach(b => b.addEventListener("click", () => {
+  const f = document.createElement("iframe");
+  f.src = `https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&rel=0`;
+  f.title = "Pebbleshore trailer";
+  f.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+  f.allowFullscreen = true;
+  b.replaceWith(f);
+}));
+
+/* ---------- GIF loops ---------- */
+const clips = $$("#gif-grid video");
+if ("IntersectionObserver" in window) {
+  const io = new IntersectionObserver(entries => entries.forEach(({ target: v, isIntersecting }) => {
+    if (isIntersecting) { if (!v.src) v.src = v.dataset.src; if (!reduceMotion) v.play().catch(() => {}); }
+    else if (v.src) v.pause();
+  }), { rootMargin: "200px 0px" });
+  clips.forEach(v => io.observe(v));
+} else {
+  clips.forEach(v => { v.src = v.dataset.src; v.play().catch(() => {}); });
+}
+
+/* ---------- screenshot lightbox ---------- */
+const lb = $("#lightbox"), lbImg = $("img", lb), shotTiles = $$("#shot-grid .tile");
+let shotIndex = 0;
+function showShot(i) {
+  shotIndex = (i + shotTiles.length) % shotTiles.length;
+  const a = shotTiles[shotIndex], cap = $("figcaption span", a).textContent, want = shotIndex;
+  lbImg.src = $("img", a).src;  // the thumbnail is already loaded; the PNG replaces it when ready
+  lbImg.alt = cap;
+  lbImg.style.animation = "none"; lbImg.offsetHeight; lbImg.style.animation = "";
+  const full = new Image();
+  full.onload = () => { if (shotIndex === want) lbImg.src = a.href; };
+  full.src = a.href;
+  $(".lb-cap", lb).textContent = cap;
+  $(".lb-count", lb).textContent = `${shotIndex + 1} / ${shotTiles.length}`;
+  $("a[download]", lb).href = a.href;
+}
+shotTiles.forEach((a, i) => a.addEventListener("click", e => {
+  if (e.metaKey || e.ctrlKey || e.shiftKey || e.button || !lb.showModal) return;
+  e.preventDefault();
+  showShot(i);
+  lb.showModal();
+}));
+$$(".lb-nav", lb).forEach(b => b.addEventListener("click", () => showShot(shotIndex + +b.dataset.step)));
+$(".lb-close", lb).addEventListener("click", () => lb.close());
+lb.addEventListener("click", e => { if (e.target === lb) lb.close(); });
+lb.addEventListener("keydown", e => {
+  if (e.key === "ArrowRight") showShot(shotIndex + 1);
+  if (e.key === "ArrowLeft") showShot(shotIndex - 1);
+});
+let touchX = null;
+lb.addEventListener("pointerdown", e => { touchX = e.clientX; });
+lb.addEventListener("pointerup", e => {
+  if (touchX !== null && Math.abs(e.clientX - touchX) > 60) showShot(shotIndex + (e.clientX < touchX ? 1 : -1));
+  touchX = null;
+});
+
+/* ---------- copy buttons ---------- */
+$$("[data-copy]").forEach(b => b.addEventListener("click", async () => {
+  const t = $(b.dataset.copy);
+  const text = t.matches("dl")
+    ? $$("dt", t).map(dt => `${dt.textContent.trim()}: ${dt.nextElementSibling.textContent.trim()}`).join("\n")
+    : t.innerText.trim();
+  try { await navigator.clipboard.writeText(text); }
+  catch (e) {
+    const ta = Object.assign(document.createElement("textarea"), { value: text });
+    document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove();
+  }
+  b.classList.add("copied");
+  clearTimeout(b._t);
+  b._t = setTimeout(() => b.classList.remove("copied"), 1800);
+}));
+
+/* ---------- Pebbles says hi ---------- */
+const pebbles = $(".pebbles");
+pebbles.addEventListener("click", () => {
+  pebbles.classList.remove("hop"); void pebbles.offsetWidth; pebbles.classList.add("hop");
+});
+</script>
+</body>
+</html>
