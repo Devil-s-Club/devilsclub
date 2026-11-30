@@ -73,25 +73,17 @@
     });
   }
 
-  // Hero stills cycle slowly. Anyone who asked the system for less motion keeps
-  // the first one, so the page never animates behind the text they are reading.
-  // A video shot plays once from the start and hands over when it ends; it only
-  // downloads when its turn first comes, so it never delays the first paint.
+  // Hero shots cycle slowly. Anyone who asked the system for less motion keeps
+  // the first one still (a video shows its poster), so the page never animates
+  // behind the text they are reading. A video shot plays once from the start and
+  // hands over when it ends; later videos only download when their turn comes.
   const shots = document.querySelectorAll(".hero-shot");
   if (shots.length > 1 && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     const STILL_MS = 4000;
     let current = 0;
     let timer;
 
-    const advance = () => {
-      const prev = shots[current];
-      prev.classList.remove("is-on");
-      if (prev instanceof HTMLVideoElement) prev.pause();
-
-      current = (current + 1) % shots.length;
-      const shot = shots[current];
-      shot.classList.add("is-on");
-
+    const play = (shot) => {
       if (shot instanceof HTMLVideoElement) {
         shot.currentTime = 0;
         shot.onended = () => {
@@ -102,14 +94,25 @@
         timer = setTimeout(advance, 40000);
         shot.play().catch(() => {
           clearTimeout(timer);
-          timer = setTimeout(advance, 0);
+          timer = setTimeout(advance, shot === shots[0] ? STILL_MS : 0);
         });
       } else {
         timer = setTimeout(advance, STILL_MS);
       }
     };
 
-    timer = setTimeout(advance, STILL_MS);
+    const advance = () => {
+      const prev = shots[current];
+      prev.classList.remove("is-on");
+      if (prev instanceof HTMLVideoElement) prev.pause();
+
+      current = (current + 1) % shots.length;
+      const shot = shots[current];
+      shot.classList.add("is-on");
+      play(shot);
+    };
+
+    play(shots[0]);
   }
 
   // Trailers load as a facade: the cover stands in until someone asks to watch.
