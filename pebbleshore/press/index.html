@@ -35,6 +35,7 @@
     if (ok.indexOf(l) < 0) l = "en";
   }
   d.setAttribute("data-lang", l);
+  if (innerWidth <= 900) d.classList.add("nav-fold");  // fitBar() confirms once the page has laid out
   if (l !== "en") {
     d.classList.add("i18n-wait");
     setTimeout(function () { d.classList.remove("i18n-wait"); }, 2500);
@@ -123,27 +124,37 @@ section.alt { background: var(--frost); }
 
 /* ---------- top bar ---------- */
 .bar { position: sticky; top: 0; z-index: 20; background: var(--navy); color: #fff; border-bottom: 3px solid var(--navy-2); }
-.bar .wrap { display: flex; align-items: center; gap: 20px; height: var(--bar-h); }
+.bar .wrap { position: relative; display: flex; align-items: center; gap: 20px; height: var(--bar-h); }
 .studio-home { display: flex; align-items: center; flex: none; padding-right: 18px; border-right: 2px solid #4a538f; }
 .studio-home img { display: block; height: 42px; width: auto; transition: transform .2s var(--spring); }
 .studio-home:hover img { transform: scale(1.08) rotate(-3deg); }
-.brand { font-size: 24px; color: var(--yellow); text-decoration: none; white-space: nowrap; transition: transform .2s var(--spring); }
+.brand { display: flex; align-items: center; flex: none; transition: transform .2s var(--spring); }
+.brand img { display: block; height: 50px; width: auto; filter: drop-shadow(0 3px 0 var(--navy-2)); }
 .brand:hover { transform: rotate(-2deg) scale(1.04); }
 .bar nav { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; flex: 1; }
 .bar nav::-webkit-scrollbar { display: none; }
-.bar nav a { color: #d3dbff; text-decoration: none; font-weight: 600; font-size: 15px; white-space: nowrap; padding: 6px 11px; border-radius: 99px; transition: background .2s, color .2s; }
+.bar nav a { color: #d3dbff; text-decoration: none; font-weight: 600; font-size: 15px; white-space: nowrap; padding: 6px 9px; border-radius: 99px; transition: background .2s, color .2s; }
 .bar nav a:hover { color: #fff; background: #2a3270; }
 .bar nav a[aria-current] { background: var(--yellow); color: var(--navy); }
 .progress { position: absolute; left: 0; bottom: -3px; height: 3px; width: 100%; background: var(--yellow); transform-origin: left; transform: scaleX(0); }
 
+.bar-dl {
+  display: flex; align-items: center; gap: 7px; flex: none; text-decoration: none; white-space: nowrap;
+  color: var(--navy); background: var(--yellow); border: 2px solid var(--navy-2); border-radius: 99px;
+  box-shadow: 0 3px 0 var(--navy-2); padding: 7px 14px 5px; font-size: 16px; letter-spacing: .03em;
+  transition: transform .15s var(--spring), box-shadow .15s;
+}
+.bar-dl:hover { transform: translateY(-2px) rotate(-1.5deg); box-shadow: 0 5px 0 var(--navy-2); }
+.bar-dl:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--navy-2); }
+.bar-dl svg { width: 16px; height: 16px; margin-top: -2px; }
 .lang { position: relative; flex: none; }
-.lang-btn {
+.lang-btn, .menu-btn {
   display: flex; align-items: center; gap: 7px; background: none; color: #fff; cursor: pointer;
   border: 2px solid #4a538f; border-radius: 99px; padding: 6px 12px 6px 10px; font: 700 14px/1 "Segoe UI", system-ui, sans-serif;
   transition: border-color .2s, background .2s;
 }
-.lang-btn:hover, .lang-btn[aria-expanded="true"] { border-color: var(--yellow); background: #2a3270; }
-.lang-btn svg { width: 18px; height: 18px; }
+.lang-btn:hover, .lang-btn[aria-expanded="true"], .menu-btn:hover, .menu-btn[aria-expanded="true"] { border-color: var(--yellow); background: #2a3270; }
+.lang-btn svg, .menu-btn svg { width: 18px; height: 18px; }
 .lang-btn .caret { width: 12px; height: 12px; transition: transform .2s; }
 .lang-btn[aria-expanded="true"] .caret { transform: rotate(180deg); }
 .lang-menu {
@@ -377,15 +388,31 @@ footer a { color: #d3dbff; }
 .lb-close { position: absolute; top: 14px; right: 14px; background: #fff; }
 
 /* ---------- small screens ---------- */
-/* The section menu moves to its own scrollable row before it would get cut off. */
-@media (max-width: 1100px) {
-  :root { --bar-h: 104px; }
-  .bar .wrap { flex-wrap: wrap; height: auto; gap: 0 12px; padding-top: 8px; }
-  .studio-home { padding-right: 12px; }
-  .studio-home img { height: 36px; }
-  .brand { flex: 1; font-size: 22px; }
-  .bar nav { order: 3; flex-basis: 100%; padding: 8px 0 8px; margin-inline: -4px; }
-  .bar nav a { font-size: 14px; padding: 5px 10px; background: #252d68; }
+/* When the section links do not fit on one row (always on phones, and in languages with long
+   names), they fold into a dropdown behind the menu button. fitBar() sets html.nav-fold. */
+.menu-btn { display: none; padding: 7px 10px; }
+html.nav-fold .menu-btn { display: flex; }
+html.nav-fold .brand { flex: 1; }
+html.nav-fold .bar nav {
+  display: none; position: absolute; right: 0; top: calc(100% + 12px); z-index: 30;
+  flex-direction: column; gap: 2px; width: 250px; padding: 8px; overflow: visible;
+  background: #fff; border: var(--line); border-radius: 16px; box-shadow: var(--pop);
+  transform-origin: top right; animation: menuIn .22s var(--spring);
+}
+html.nav-fold .bar nav.open { display: flex; }
+html.nav-fold .bar nav a { color: var(--ink); font-size: 15px; padding: 9px 12px; border-radius: 10px; }
+html.nav-fold .bar nav a:hover, html.nav-fold .bar nav a:focus-visible { background: var(--frost); color: var(--ink); outline: none; }
+html.nav-fold .bar nav a[aria-current] { background: var(--yellow); color: var(--navy); }
+@media (max-width: 900px) {
+  .bar .wrap { gap: 10px; }
+  .studio-home { padding-right: 10px; }
+  .studio-home img { height: 34px; }
+  .brand img { height: 40px; }
+  .lang-btn .caret { display: none; }
+}
+@media (max-width: 440px) {
+  .bar-dl { padding: 8px 10px; }
+  .bar-dl span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
 @media (max-width: 900px) {
   .hero + section { padding-top: 68px; }
@@ -415,8 +442,8 @@ footer a { color: #d3dbff; }
 <header class="bar">
   <div class="wrap">
     <a class="studio-home" href="/" title="devilsclub.com.br" data-i18n-attr="aria-label:ui.home" aria-label="Devil's Club website"><img src="web/studio_logo_bar.png" width="153" height="96" alt=""></a>
-    <a class="brand d" href="#top">Pebbleshore</a>
-    <nav data-i18n-attr="aria-label:ui.sections" aria-label="Sections">
+    <a class="brand" href="#top"><img src="web/logo_bar.webp" width="157" height="96" alt="Pebbleshore"></a>
+    <nav id="sections-nav" data-i18n-attr="aria-label:ui.sections" aria-label="Sections">
       <a href="#about" data-i18n="nav.about">Factsheet</a>
       <a href="#trailer" data-i18n="nav.trailer">Trailer</a>
       <a href="#features" data-i18n="nav.features">Features</a>
@@ -427,6 +454,8 @@ footer a { color: #d3dbff; }
       <a href="#team" data-i18n="nav.team">Team</a>
       <a href="#contact" data-i18n="nav.contact">Contact</a>
     </nav>
+    <a class="bar-dl d" href="download/Pebbleshore_PressKit.zip" download data-i18n-attr="title:btn.download" title="Download everything"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6.5 10l5.5 5.5 5.5-5.5M4 20h16"/></svg><span data-i18n="ui.dlShort">Download</span></a>
+    <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="sections-nav" data-i18n-attr="aria-label:ui.sections" aria-label="Sections"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <div class="lang">
       <button type="button" class="lang-btn" id="lang-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="lang-menu" data-i18n-attr="aria-label:ui.lang" aria-label="Language">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.8 3.9 6 3.9 9.5s-1.3 6.7-3.9 9.5c-2.6-2.8-3.9-6-3.9-9.5S9.4 5.3 12 2.5z"/></svg>
@@ -487,6 +516,8 @@ footer a { color: #d3dbff; }
         <dd data-i18n="fact.controls.v">Gamepad (Xbox, PlayStation, Switch) and keyboard &amp; mouse</dd>
         <dt data-i18n="fact.press">Press contact</dt>
         <dd><a href="mailto:press@devilsclub.com.br">press@devilsclub.com.br</a></dd>
+        <dt>Instagram</dt>
+        <dd><a href="https://www.instagram.com/pebbleshoregame/" target="_blank" rel="noopener">@pebbleshoregame</a> · <a href="https://www.instagram.com/devilsclubgamestudio/" target="_blank" rel="noopener">@devilsclubgamestudio</a></dd>
       </dl>
     </aside>
     <div class="about-text">
@@ -506,12 +537,12 @@ footer a { color: #d3dbff; }
     <div class="section-head">
       <h2 data-reveal>Trailer</h2>
       <div class="btns" data-reveal>
-        <a class="btn white" href="https://www.youtube.com/watch?v=fBxxvhRlhDc" target="_blank" rel="noopener">YouTube
+        <a class="btn white" href="https://www.youtube.com/watch?v=ceXknU6vX80" target="_blank" rel="noopener">YouTube
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
       </div>
     </div>
     <div class="video" data-reveal>
-      <button type="button" class="play" data-yt="fBxxvhRlhDc" data-i18n-attr="aria-label:trailer.play" aria-label="Play the Pebbleshore trailer">
+      <button type="button" class="play" data-yt="ceXknU6vX80" data-i18n-attr="aria-label:trailer.play" aria-label="Play the Pebbleshore trailer">
         <img loading="lazy" src="web/shot_14_penguin_colony.jpg" width="960" height="540" alt="">
         <span class="play-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.14v13.72L19 12z" fill="currentColor"/></svg></span>
       </button>
@@ -646,7 +677,9 @@ footer a { color: #d3dbff; }
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6.5 10l5.5 5.5 5.5-5.5M4 20h16"/></svg>
         <span data-i18n="btn.download">Download everything</span> <small>.zip · 82 MB</small>
       </a>
-      <a class="btn blue" href="https://www.youtube.com/watch?v=fBxxvhRlhDc" target="_blank" rel="noopener">Trailer · YouTube</a>
+      <a class="btn blue" href="https://www.youtube.com/watch?v=ceXknU6vX80" target="_blank" rel="noopener">Trailer · YouTube</a>
+      <a class="btn blue" href="https://www.instagram.com/pebbleshoregame/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>@pebbleshoregame</a>
+      <a class="btn blue" href="https://www.instagram.com/devilsclubgamestudio/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>@devilsclubgamestudio</a>
       <a class="btn blue" href="/">devilsclub.com.br</a>
     </div>
   </div>
@@ -757,6 +790,7 @@ function setLang(next) {
     $("#lang-code").textContent = m[1];
     $$("#lang-menu button").forEach(b => b.setAttribute("aria-checked", String(b.dataset.set === m[0])));
     timelineDates(m[3]);
+    fitBar();
     try { localStorage.setItem("devilsclub-lang", m[0]); } catch (e) {}
     root.classList.remove("i18n-wait");
   });
@@ -770,7 +804,7 @@ function toggleMenu(open) {
   langBtn.setAttribute("aria-expanded", String(open));
   if (open) ($("[aria-checked=true]", langMenu) || $("button", langMenu)).focus();
 }
-langBtn.addEventListener("click", () => toggleMenu(langMenu.hidden));
+langBtn.addEventListener("click", () => { if (langMenu.hidden && barNav.classList.contains("open")) toggleNav(false); toggleMenu(langMenu.hidden); });
 langMenu.addEventListener("click", e => {
   const b = e.target.closest("button[data-set]");
   if (!b) return;
@@ -796,6 +830,37 @@ function timelineDates(htmlLang) {
     li.classList.add(v < cur ? "done" : v === cur ? "now" : "next");
   });
 }
+
+/* Fold the section links into the menu button when they would not fit beside the logos. */
+const barNav = $(".bar nav"), menuBtn = $("#menu-btn");
+function fitBar() {
+  const wasOpen = barNav.classList.contains("open");
+  root.classList.remove("nav-fold");
+  const fold = innerWidth <= 900 || barNav.scrollWidth > barNav.clientWidth + 1;
+  root.classList.toggle("nav-fold", fold);
+  if (!fold && wasOpen) toggleNav(false);
+}
+function toggleNav(open) {
+  barNav.classList.toggle("open", open);
+  menuBtn.setAttribute("aria-expanded", String(open));
+  if (open) { toggleMenu(false); ($("[aria-current]", barNav) || $("a", barNav)).focus(); }
+}
+menuBtn.addEventListener("click", () => toggleNav(!barNav.classList.contains("open")));
+barNav.addEventListener("click", e => { if (e.target.closest("a") && root.classList.contains("nav-fold")) toggleNav(false); });
+barNav.addEventListener("keydown", e => {
+  if (!barNav.classList.contains("open")) return;
+  const items = $$("a", barNav), i = items.indexOf(document.activeElement);
+  if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); items[(i + (e.key === "ArrowDown" ? 1 : -1) + items.length) % items.length].focus(); }
+  if (e.key === "Escape") { toggleNav(false); menuBtn.focus(); }
+});
+document.addEventListener("click", e => { if (barNav.classList.contains("open") && !e.target.closest("#sections-nav, #menu-btn")) toggleNav(false); });
+let fitQueued = false;
+addEventListener("resize", () => {
+  if (fitQueued) return;
+  fitQueued = true;
+  requestAnimationFrame(() => { fitBar(); fitQueued = false; });
+});
+document.fonts && document.fonts.ready.then(fitBar);
 
 setLang(root.dataset.lang);
 
