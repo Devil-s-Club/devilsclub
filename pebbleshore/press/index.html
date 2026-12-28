@@ -344,6 +344,7 @@ h1.sticker { margin: 0; letter-spacing: .04em; }
 
 /* ---------- team ---------- */
 .team { display: grid; grid-template-columns: 200px 1fr; gap: 32px; align-items: center; }
+.team + .team { margin-top: 28px; }
 .team-photo { display: block; width: 200px; height: 200px; border-radius: 50%; border: var(--line); box-shadow: var(--pop); overflow: hidden; transition: transform .25s var(--spring); }
 .team-photo:hover { transform: rotate(-4deg) scale(1.04); }
 .team-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -518,11 +519,11 @@ html.nav-fold .bar nav a[aria-current] { background: var(--yellow); color: var(-
         <dt data-i18n="fact.based">Based in</dt>
         <dd data-i18n="fact.based.v">Brazil</dd>
         <dt data-i18n="fact.release">Release date</dt>
-        <dd data-i18n="fact.release.v">March 2027</dd>
+        <dd data-i18n="fact.release.v">Mid-2027</dd>
         <dt>Demo</dt>
-        <dd data-i18n="fact.demo.v">Steam Next Fest, Feb 22 – Mar 1, 2027</dd>
+        <dd data-i18n="fact.demo.v">Planned before launch</dd>
         <dt data-i18n="fact.platform">Platform</dt>
-        <dd>PC (Steam)</dd>
+        <dd data-i18n="fact.platform.v">PC (Steam) · mobile planned</dd>
         <dt data-i18n="fact.price">Price</dt>
         <dd data-i18n="fact.price.v">US$ 14.99</dd>
         <dt data-i18n="fact.genre">Genre</dt>
@@ -616,16 +617,16 @@ html.nav-fold .bar nav a[aria-current] { background: var(--yellow); color: var(-
       <div data-reveal>
         <p class="lead" data-i18n="history.lead">Gentoo penguins really do court their partners with pebbles: the male searches the beach for the best stone and offers it as the first piece of their nest.</p>
         <p data-i18n="history.p1">Pebbleshore grew out of that one fact. What if collecting pebbles in a platformer actually meant something?</p>
-        <p data-i18n="history.p2">The game started in July 2026 as a grey-box prototype. In August, Pebbles was modeled, rigged and animated; by October there was a playable alpha with a world map; in November came the logo, the Steam art and the first trailer. The Steam page opens in December 2026, a demo is planned for Steam Next Fest in February 2027, and the launch is planned for March 2027.</p>
+        <p data-i18n="history.p2">The game started in July 2026 as a grey-box prototype. In August, Pebbles was modeled, rigged and animated; by October there was a playable alpha with a world map; in November came the logo, the Steam art and the first trailer. The Steam page opens in early 2027, a demo is planned before launch, and the launch is planned for mid-2027.</p>
       </div>
       <ol class="timeline" id="timeline">
         <li data-month="2026-07" data-reveal><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div class="tl-body"><span class="tl-date">Jul 2026</span><span class="tl-text" data-i18n="tl.proto">Grey-box prototype</span></div></li>
         <li data-month="2026-08" data-reveal><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div class="tl-body"><span class="tl-date">Aug 2026</span><span class="tl-text" data-i18n="tl.pebbles">Pebbles modeled, rigged and animated</span></div></li>
         <li data-month="2026-10" data-reveal><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div class="tl-body"><span class="tl-date">Oct 2026</span><span class="tl-text" data-i18n="tl.alpha">Playable alpha with a world map</span></div></li>
         <li data-month="2026-11" data-reveal><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div class="tl-body"><span class="tl-date">Nov 2026</span><span class="tl-text" data-i18n="tl.trailer">Logo, Steam art and first trailer</span></div></li>
-        <li data-month="2026-12" data-reveal><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div class="tl-body"><span class="tl-date">Dec 2026</span><span class="tl-text" data-i18n="tl.steam">Steam page opens</span></div></li>
-        <li data-month="2027-02" data-reveal><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div class="tl-body"><span class="tl-date">Feb 2027</span><span class="tl-text" data-i18n="tl.demo">Demo at Steam Next Fest</span></div></li>
-        <li data-month="2027-03" data-reveal><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div class="tl-body"><span class="tl-date">Mar 2027</span><span class="tl-text" data-i18n="tl.launch">Launch</span></div></li>
+        <li data-reveal><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div class="tl-body"><span class="tl-date" data-i18n="tl.steam.d">Early 2027</span><span class="tl-text" data-i18n="tl.steam">Steam page opens</span></div></li>
+        <li data-reveal><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div class="tl-body"><span class="tl-date" data-i18n="fact.demo.v">Planned before launch</span><span class="tl-text" data-i18n="tl.demo">Demo</span></div></li>
+        <li data-reveal><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div class="tl-body"><span class="tl-date" data-i18n="fact.release.v">Mid-2027</span><span class="tl-text" data-i18n="tl.launch">Launch</span></div></li>
       </ol>
     </div>
   </div>
@@ -639,6 +640,13 @@ html.nav-fold .bar nav a[aria-current] { background: var(--yellow); color: var(-
       <div>
         <h3>Fabio Ferro</h3>
         <p data-i18n-html="team.bio">Creative director and lead programmer at Devil's Club. Software engineer since 2018. Previously developer and game designer on <em>Entrelinhas</em>, shown at BGS 2026. On Pebbleshore: creative direction, design, programming, and Pebbles' modeling and animation.</p>
+      </div>
+    </div>
+    <div class="team" data-reveal>
+      <a class="team-photo" href="download/team/ani_kaori.jpg"><img loading="lazy" src="web/team_ani.jpg" alt="Ani Kaori"></a>
+      <div>
+        <h3>Ani Kaori</h3>
+        <p data-i18n-html="team.ani.bio">2D character artist on Pebbleshore, with 5+ years of experience. Other games include <em>Entrelinhas</em>, <em>Tape Us Out</em> and <em>Specullum</em>.</p>
       </div>
     </div>
     <div class="studio" data-reveal>
@@ -873,6 +881,8 @@ function timelineDates(htmlLang) {
   const now = new Date(), cur = now.getFullYear() * 12 + now.getMonth();
   const fmt = new Intl.DateTimeFormat(htmlLang, { month: "short", year: "numeric" });
   $$("#timeline li").forEach(li => {
+    // No data-month: the date is a phrase ("Mid-2027") translated by data-i18n, always still to come.
+    if (!li.dataset.month) return li.classList.add("next");
     const [y, m] = li.dataset.month.split("-").map(Number), v = y * 12 + m - 1;
     $(".tl-date", li).textContent = fmt.format(new Date(y, m - 1, 15));
     li.classList.remove("done", "now", "next");
