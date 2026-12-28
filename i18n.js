@@ -46,9 +46,9 @@ window.I18N = (function () {
       "game.mel.trailerAria": "Assistir ao trailer de My Eternal Lily",
       "game.mel.cta": "Jogar no itch.io",
       "game.ent.desc":
-        "Um jogo sobre o jornal que decide o que a cidade passa a acreditar.",
+        "Brasil, 1972. Esconda os recados da resistência nas manchetes de lendas urbanas.",
       "game.ent.jam": "Feito na game jam semestral do SENAC, com o tema Mitos Brasileiros.",
-      "game.ent.credits": "Com Daniela Marochitte Graciani e Bianca Alves.",
+      "game.ent.credits": "Com Daniela Marochitte Graciani, Bianca Alves e Ani Kaori.",
       "game.ent.cta": "Jogar no itch.io",
       "game.pbs.desc":
         "Um platformer 3D fofo e veloz sobre um pinguim tentando conquistar sua amada.",
@@ -98,9 +98,9 @@ window.I18N = (function () {
       "game.mel.trailerAria": "Watch the My Eternal Lily trailer",
       "game.mel.cta": "Play on itch.io",
       "game.ent.desc":
-        "A game about the newspaper that decides what a town comes to believe.",
+        "Brazil, 1972. Hide the resistance's messages in the headlines of urban legends.",
       "game.ent.jam": "Made at SENAC's semestral game jam, on the theme Brazilian Myths.",
-      "game.ent.credits": "With Daniela Marochitte Graciani and Bianca Alves.",
+      "game.ent.credits": "With Daniela Marochitte Graciani, Bianca Alves and Ani Kaori.",
       "game.ent.cta": "Play on itch.io",
       "game.pbs.desc":
         "A cute, fast-paced 3D platformer about a penguin trying to win over his sweetheart.",
@@ -150,9 +150,9 @@ window.I18N = (function () {
       "game.mel.trailerAria": "Regarder la bande-annonce de My Eternal Lily",
       "game.mel.cta": "Jouer sur itch.io",
       "game.ent.desc":
-        "Un jeu sur le journal qui décide de ce que la ville finit par croire.",
+        "Brésil, 1972. Cachez les messages de la résistance dans les gros titres de légendes urbaines.",
       "game.ent.jam": "Réalisé lors de la game jam semestrielle du SENAC, sur le thème Mythes brésiliens.",
-      "game.ent.credits": "Avec Daniela Marochitte Graciani et Bianca Alves.",
+      "game.ent.credits": "Avec Daniela Marochitte Graciani, Bianca Alves et Ani Kaori.",
       "game.ent.cta": "Jouer sur itch.io",
       "game.pbs.desc":
         "Un jeu de plateforme 3D mignon et rapide sur un manchot qui veut conquérir sa bien-aimée.",
@@ -202,9 +202,9 @@ window.I18N = (function () {
       "game.mel.trailerAria": "Ver el tráiler de My Eternal Lily",
       "game.mel.cta": "Jugar en itch.io",
       "game.ent.desc":
-        "Un juego sobre el periódico que decide lo que el pueblo termina creyendo.",
+        "Brasil, 1972. Esconde los mensajes de la resistencia en los titulares de leyendas urbanas.",
       "game.ent.jam": "Hecho en la game jam semestral del SENAC, con el tema Mitos Brasileños.",
-      "game.ent.credits": "Con Daniela Marochitte Graciani y Bianca Alves.",
+      "game.ent.credits": "Con Daniela Marochitte Graciani, Bianca Alves y Ani Kaori.",
       "game.ent.cta": "Jugar en itch.io",
       "game.pbs.desc":
         "Un plataformas 3D tierno y veloz sobre un pingüino que intenta conquistar a su amada.",
@@ -254,9 +254,9 @@ window.I18N = (function () {
       "game.mel.trailerAria": "观看 My Eternal Lily 预告片",
       "game.mel.cta": "在 itch.io 游玩",
       "game.ent.desc":
-        "一款关于报纸如何决定小镇相信什么的游戏。",
+        "巴西，1972 年。把抵抗组织的密信藏进都市传说的新闻标题里。",
       "game.ent.jam": "为 SENAC 学期游戏 jam 制作，主题为巴西神话。",
-      "game.ent.credits": "与 Daniela Marochitte Graciani 和 Bianca Alves 共同制作。",
+      "game.ent.credits": "与 Daniela Marochitte Graciani、Bianca Alves 和 Ani Kaori 共同制作。",
       "game.ent.cta": "在 itch.io 游玩",
       "game.pbs.desc":
         "一款可爱又快节奏的 3D 平台跳跃游戏，讲述一只企鹅努力赢得心上人的故事。",
@@ -306,9 +306,9 @@ window.I18N = (function () {
       "game.mel.trailerAria": "My Eternal Lily のトレーラーを見る",
       "game.mel.cta": "itch.io でプレイ",
       "game.ent.desc":
-        "町が何を信じるかを決めてしまう新聞についてのゲーム。",
+        "1972年、ブラジル。都市伝説の見出しに、レジスタンスの伝言を隠せ。",
       "game.ent.jam": "SENAC の学期ゲームジャムで、「ブラジルの神話」をテーマに制作。",
-      "game.ent.credits": "Daniela Marochitte Graciani、Bianca Alves との共作。",
+      "game.ent.credits": "Daniela Marochitte Graciani、Bianca Alves、Ani Kaori との共作。",
       "game.ent.cta": "itch.io でプレイ",
       "game.pbs.desc":
         "愛しい相手の心をつかもうとするペンギンの、かわいくてスピーディーな3Dプラットフォーマー。",

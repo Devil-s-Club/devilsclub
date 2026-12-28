@@ -20,9 +20,9 @@ window.I18N_LOCALES_EXTRA = {
     "game.mel.trailerAria": "Den Trailer zu My Eternal Lily ansehen",
     "game.mel.cta": "Auf itch.io spielen",
     "game.ent.desc":
-      "Ein Spiel über die Zeitung, die entscheidet, was eine Stadt am Ende glaubt.",
+      "Brasilien, 1972. Verstecke die Botschaften des Widerstands in den Schlagzeilen urbaner Legenden.",
     "game.ent.jam": "Entstanden beim halbjährlichen Game Jam des SENAC zum Thema Brasilianische Mythen.",
-    "game.ent.credits": "Mit Daniela Marochitte Graciani und Bianca Alves.",
+    "game.ent.credits": "Mit Daniela Marochitte Graciani, Bianca Alves und Ani Kaori.",
     "game.ent.cta": "Auf itch.io spielen",
     "game.pbs.desc":
       "Ein niedlicher, rasanter 3D-Plattformer über einen Pinguin, der das Herz seiner Liebsten erobern will.",
@@ -72,9 +72,9 @@ window.I18N_LOCALES_EXTRA = {
     "game.mel.trailerAria": "Guarda il trailer di My Eternal Lily",
     "game.mel.cta": "Gioca su itch.io",
     "game.ent.desc":
-      "Un gioco sul giornale che decide a cosa finisce per credere una città.",
+      "Brasile, 1972. Nascondi i messaggi della resistenza nei titoli delle leggende metropolitane.",
     "game.ent.jam": "Realizzato alla game jam semestrale del SENAC, sul tema Miti brasiliani.",
-    "game.ent.credits": "Con Daniela Marochitte Graciani e Bianca Alves.",
+    "game.ent.credits": "Con Daniela Marochitte Graciani, Bianca Alves e Ani Kaori.",
     "game.ent.cta": "Gioca su itch.io",
     "game.pbs.desc":
       "Un platform 3D tenero e veloce su un pinguino che cerca di conquistare la sua amata.",
@@ -124,9 +124,9 @@ window.I18N_LOCALES_EXTRA = {
     "game.mel.trailerAria": "Obejrzyj zwiastun My Eternal Lily",
     "game.mel.cta": "Zagraj na itch.io",
     "game.ent.desc":
-      "Gra o gazecie, która decyduje, w co zaczyna wierzyć miasteczko.",
+      "Brazylia, 1972. Ukryj wiadomości ruchu oporu w nagłówkach o miejskich legendach.",
     "game.ent.jam": "Powstała na semestralnym game jamie SENAC, pod hasłem Brazylijskie mity.",
-    "game.ent.credits": "Z Danielą Marochitte Graciani i Biancą Alves.",
+    "game.ent.credits": "Z Danielą Marochitte Graciani, Biancą Alves i Ani Kaori.",
     "game.ent.cta": "Zagraj na itch.io",
     "game.pbs.desc":
       "Urocza, dynamiczna platformówka 3D o pingwinie, który chce zdobyć serce ukochanej.",
@@ -176,9 +176,9 @@ window.I18N_LOCALES_EXTRA = {
     "game.mel.trailerAria": "Смотреть трейлер My Eternal Lily",
     "game.mel.cta": "Играть на itch.io",
     "game.ent.desc":
-      "Игра о газете, которая решает, во что поверит город.",
+      "Бразилия, 1972 год. Прячьте послания сопротивления в заголовках о городских легендах.",
     "game.ent.jam": "Сделана на семестровом гейм-джеме SENAC на тему «Бразильские мифы».",
-    "game.ent.credits": "Вместе с Daniela Marochitte Graciani и Bianca Alves.",
+    "game.ent.credits": "Вместе с Daniela Marochitte Graciani, Bianca Alves и Ani Kaori.",
     "game.ent.cta": "Играть на itch.io",
     "game.pbs.desc":
       "Милый и быстрый 3D-платформер о пингвине, который пытается покорить свою возлюбленную.",
@@ -228,9 +228,9 @@ window.I18N_LOCALES_EXTRA = {
     "game.mel.trailerAria": "My Eternal Lily fragmanını izle",
     "game.mel.cta": "itch.io'da oyna",
     "game.ent.desc":
-      "Bir kasabanın neye inanacağına karar veren gazete üzerine bir oyun.",
+      "Brezilya, 1972. Direnişin mesajlarını şehir efsanelerinin manşetlerine gizle.",
     "game.ent.jam": "SENAC'ın dönemlik game jam'inde, Brezilya Mitleri temasıyla yapıldı.",
-    "game.ent.credits": "Daniela Marochitte Graciani ve Bianca Alves ile birlikte.",
+    "game.ent.credits": "Daniela Marochitte Graciani, Bianca Alves ve Ani Kaori ile birlikte.",
     "game.ent.cta": "itch.io'da oyna",
     "game.pbs.desc":
       "Sevdiğinin kalbini kazanmaya çalışan bir penguen hakkında sevimli ve hızlı bir 3D platform oyunu.",
@@ -280,9 +280,9 @@ window.I18N_LOCALES_EXTRA = {
     "game.mel.trailerAria": "觀看 My Eternal Lily 預告片",
     "game.mel.cta": "在 itch.io 遊玩",
     "game.ent.desc":
-      "一款關於報紙如何決定小鎮相信什麼的遊戲。",
+      "巴西，1972 年。把反抗組織的密信藏進都市傳說的新聞標題裡。",
     "game.ent.jam": "為 SENAC 學期遊戲 jam 製作，主題為巴西神話。",
-    "game.ent.credits": "與 Daniela Marochitte Graciani 和 Bianca Alves 共同製作。",
+    "game.ent.credits": "與 Daniela Marochitte Graciani、Bianca Alves 和 Ani Kaori 共同製作。",
     "game.ent.cta": "在 itch.io 遊玩",
     "game.pbs.desc":
       "一款可愛又快節奏的 3D 平台跳躍遊戲，講述一隻企鵝努力贏得心上人的故事。",
@@ -332,9 +332,9 @@ window.I18N_LOCALES_EXTRA = {
     "game.mel.trailerAria": "My Eternal Lily 트레일러 보기",
     "game.mel.cta": "itch.io에서 플레이",
     "game.ent.desc":
-      "마을이 무엇을 믿게 되는지를 결정하는 신문에 관한 게임.",
+      "1972년, 브라질. 도시 전설의 헤드라인에 저항 조직의 메시지를 숨기세요.",
     "game.ent.jam": "SENAC 학기 게임 잼에서 '브라질 신화'를 주제로 제작.",
-    "game.ent.credits": "Daniela Marochitte Graciani, Bianca Alves와 함께.",
+    "game.ent.credits": "Daniela Marochitte Graciani, Bianca Alves, Ani Kaori와 함께.",
     "game.ent.cta": "itch.io에서 플레이",
     "game.pbs.desc":
       "사랑하는 상대의 마음을 얻으려는 펭귄의 귀엽고 빠른 3D 플랫포머.",
@@ -384,9 +384,9 @@ window.I18N_LOCALES_EXTRA = {
     "game.mel.trailerAria": "ดูตัวอย่าง My Eternal Lily",
     "game.mel.cta": "เล่นบน itch.io",
     "game.ent.desc":
-      "เกมว่าด้วยหนังสือพิมพ์ที่ตัดสินว่าเมืองจะเชื่ออะไร",
+      "บราซิล ปี 1972 ซ่อนข้อความของขบวนการต่อต้านไว้ในพาดหัวข่าวตำนานเมือง",
     "game.ent.jam": "สร้างในเกมแจมประจำภาคของ SENAC ภายใต้ธีมตำนานบราซิล",
-    "game.ent.credits": "ร่วมกับ Daniela Marochitte Graciani และ Bianca Alves",
+    "game.ent.credits": "ร่วมกับ Daniela Marochitte Graciani, Bianca Alves และ Ani Kaori",
     "game.ent.cta": "เล่นบน itch.io",
     "game.pbs.desc":
       "เกมแพลตฟอร์ม 3D สุดน่ารักและรวดเร็ว เกี่ยวกับเพนกวินที่พยายามพิชิตใจคนรัก",
