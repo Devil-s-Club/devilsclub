@@ -53,7 +53,7 @@ window.I18N = (function () {
       "game.pbs.desc":
         "Um platformer 3D fofo e veloz sobre um pinguim tentando conquistar sua amada.",
       "game.pbs.trailer": "Trailer",
-      "game.pbs.cta": "Ver no itch.io",
+      "game.pbs.cta": "Jogar a demo",
       "game.pbs.trailerAria": "Assistir ao trailer de Pebbleshore",
       "about.foundation": "Fundação",
       "about.tag": "Quem somos",
@@ -105,7 +105,7 @@ window.I18N = (function () {
       "game.pbs.desc":
         "A cute, fast-paced 3D platformer about a penguin trying to win over his sweetheart.",
       "game.pbs.trailer": "Trailer",
-      "game.pbs.cta": "View on itch.io",
+      "game.pbs.cta": "Play the demo",
       "game.pbs.trailerAria": "Watch the Pebbleshore trailer",
       "about.foundation": "Founded",
       "about.tag": "Who we are",
@@ -157,7 +157,7 @@ window.I18N = (function () {
       "game.pbs.desc":
         "Un jeu de plateforme 3D mignon et rapide sur un manchot qui veut conquérir sa bien-aimée.",
       "game.pbs.trailer": "Bande-annonce",
-      "game.pbs.cta": "Voir sur itch.io",
+      "game.pbs.cta": "Jouer à la démo",
       "game.pbs.trailerAria": "Regarder la bande-annonce de Pebbleshore",
       "about.foundation": "Fondation",
       "about.tag": "Qui nous sommes",
@@ -209,7 +209,7 @@ window.I18N = (function () {
       "game.pbs.desc":
         "Un plataformas 3D tierno y veloz sobre un pingüino que intenta conquistar a su amada.",
       "game.pbs.trailer": "Tráiler",
-      "game.pbs.cta": "Ver en itch.io",
+      "game.pbs.cta": "Jugar la demo",
       "game.pbs.trailerAria": "Ver el tráiler de Pebbleshore",
       "about.foundation": "Fundación",
       "about.tag": "Quiénes somos",
@@ -261,7 +261,7 @@ window.I18N = (function () {
       "game.pbs.desc":
         "一款可爱又快节奏的 3D 平台跳跃游戏，讲述一只企鹅努力赢得心上人的故事。",
       "game.pbs.trailer": "预告片",
-      "game.pbs.cta": "在 itch.io 查看",
+      "game.pbs.cta": "游玩试玩版",
       "game.pbs.trailerAria": "观看 Pebbleshore 预告片",
       "about.foundation": "成立",
       "about.tag": "关于我们",
@@ -313,7 +313,7 @@ window.I18N = (function () {
       "game.pbs.desc":
         "愛しい相手の心をつかもうとするペンギンの、かわいくてスピーディーな3Dプラットフォーマー。",
       "game.pbs.trailer": "トレーラー",
-      "game.pbs.cta": "itch.io で見る",
+      "game.pbs.cta": "デモをプレイ",
       "game.pbs.trailerAria": "Pebbleshore のトレーラーを見る",
       "about.foundation": "設立",
       "about.tag": "私たちについて",

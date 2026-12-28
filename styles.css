@@ -857,6 +857,11 @@ video.hero-shot {
     max-width: min(32rem, 43vw);
   }
 
+  /* The copy column is narrow here: tighter buttons keep all three on one row. */
+  .band-actions .btn {
+    padding-inline: clamp(1rem, 1.8vw, 1.5rem);
+  }
+
   .band-media::after {
     background: linear-gradient(
       to right,

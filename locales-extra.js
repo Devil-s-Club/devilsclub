@@ -27,7 +27,7 @@ window.I18N_LOCALES_EXTRA = {
     "game.pbs.desc":
       "Ein niedlicher, rasanter 3D-Plattformer über einen Pinguin, der das Herz seiner Liebsten erobern will.",
     "game.pbs.trailer": "Trailer",
-    "game.pbs.cta": "Auf itch.io ansehen",
+    "game.pbs.cta": "Demo spielen",
     "game.pbs.trailerAria": "Den Trailer zu Pebbleshore ansehen",
     "about.foundation": "Gründung",
     "about.tag": "Wer wir sind",
@@ -79,7 +79,7 @@ window.I18N_LOCALES_EXTRA = {
     "game.pbs.desc":
       "Un platform 3D tenero e veloce su un pinguino che cerca di conquistare la sua amata.",
     "game.pbs.trailer": "Trailer",
-    "game.pbs.cta": "Vedi su itch.io",
+    "game.pbs.cta": "Gioca alla demo",
     "game.pbs.trailerAria": "Guarda il trailer di Pebbleshore",
     "about.foundation": "Fondazione",
     "about.tag": "Chi siamo",
@@ -131,7 +131,7 @@ window.I18N_LOCALES_EXTRA = {
     "game.pbs.desc":
       "Urocza, dynamiczna platformówka 3D o pingwinie, który chce zdobyć serce ukochanej.",
     "game.pbs.trailer": "Zwiastun",
-    "game.pbs.cta": "Zobacz na itch.io",
+    "game.pbs.cta": "Zagraj w demo",
     "game.pbs.trailerAria": "Obejrzyj zwiastun Pebbleshore",
     "about.foundation": "Założenie",
     "about.tag": "Kim jesteśmy",
@@ -183,7 +183,7 @@ window.I18N_LOCALES_EXTRA = {
     "game.pbs.desc":
       "Милый и быстрый 3D-платформер о пингвине, который пытается покорить свою возлюбленную.",
     "game.pbs.trailer": "Трейлер",
-    "game.pbs.cta": "Открыть на itch.io",
+    "game.pbs.cta": "Играть в демо",
     "game.pbs.trailerAria": "Смотреть трейлер Pebbleshore",
     "about.foundation": "Основание",
     "about.tag": "О нас",
@@ -235,7 +235,7 @@ window.I18N_LOCALES_EXTRA = {
     "game.pbs.desc":
       "Sevdiğinin kalbini kazanmaya çalışan bir penguen hakkında sevimli ve hızlı bir 3D platform oyunu.",
     "game.pbs.trailer": "Fragman",
-    "game.pbs.cta": "itch.io'da gör",
+    "game.pbs.cta": "Demoyu oyna",
     "game.pbs.trailerAria": "Pebbleshore fragmanını izle",
     "about.foundation": "Kuruluş",
     "about.tag": "Biz kimiz",
@@ -287,7 +287,7 @@ window.I18N_LOCALES_EXTRA = {
     "game.pbs.desc":
       "一款可愛又快節奏的 3D 平台跳躍遊戲，講述一隻企鵝努力贏得心上人的故事。",
     "game.pbs.trailer": "預告片",
-    "game.pbs.cta": "在 itch.io 查看",
+    "game.pbs.cta": "遊玩試玩版",
     "game.pbs.trailerAria": "觀看 Pebbleshore 預告片",
     "about.foundation": "成立",
     "about.tag": "關於我們",
@@ -339,7 +339,7 @@ window.I18N_LOCALES_EXTRA = {
     "game.pbs.desc":
       "사랑하는 상대의 마음을 얻으려는 펭귄의 귀엽고 빠른 3D 플랫포머.",
     "game.pbs.trailer": "트레일러",
-    "game.pbs.cta": "itch.io에서 보기",
+    "game.pbs.cta": "데모 플레이",
     "game.pbs.trailerAria": "Pebbleshore 트레일러 보기",
     "about.foundation": "설립",
     "about.tag": "우리는 누구인가",
@@ -391,7 +391,7 @@ window.I18N_LOCALES_EXTRA = {
     "game.pbs.desc":
       "เกมแพลตฟอร์ม 3D สุดน่ารักและรวดเร็ว เกี่ยวกับเพนกวินที่พยายามพิชิตใจคนรัก",
     "game.pbs.trailer": "ตัวอย่าง",
-    "game.pbs.cta": "ดูบน itch.io",
+    "game.pbs.cta": "เล่นเดโม",
     "game.pbs.trailerAria": "ดูตัวอย่าง Pebbleshore",
     "about.foundation": "ก่อตั้ง",
     "about.tag": "เราคือใคร",
