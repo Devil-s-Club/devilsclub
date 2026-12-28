@@ -21,7 +21,7 @@
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.2.3/css/flag-icons.min.css"
     />
-    <link rel="stylesheet" href="styles.css?v=9" />
+    <link rel="stylesheet" href="styles.css?v=10" />
   </head>
   <body id="top">
     <div class="grain" aria-hidden="true"></div>
@@ -138,6 +138,7 @@
             <img src="assets/logo-hero.webp" alt="Devil's Club" class="hero-logo" width="659" height="416" decoding="async" />
           </h1>
           <p class="hero-slogan" lang="en">The devil is in the <span class="slogan-accent">details.</span></p>
+          <a href="#jogos" class="btn btn-ghost hero-cta" data-i18n="hero.ctaGames">Nossos jogos</a>
         </div>
         <a href="#jogos" class="hero-scroll" data-i18n-attr="aria-label:aria.scrollProducts">
           <span data-i18n="hero.scroll">Scroll</span>
@@ -147,157 +148,118 @@
         </a>
       </section>
 
-      <section class="section games" id="jogos" aria-labelledby="jogos-title">
-        <div class="container">
-          <header class="section-header reveal">
-            <span class="section-tag" data-i18n="games.tag">Nossos</span>
-            <h2 id="jogos-title" class="section-title" data-i18n="games.title">Jogos</h2>
-          </header>
-        </div>
+      <section class="games" id="jogos" aria-labelledby="jogos-title">
+        <h2 id="jogos-title" class="sr-only" data-i18n="games.title">Jogos</h2>
 
-        <article class="showcase reveal">
-          <div class="showcase-media">
-            <button
-              type="button"
-              class="trailer"
-              data-trailer="ceXknU6vX80"
-              data-i18n-attr="aria-label:game.pbs.trailerAria"
-              aria-label="Assistir ao trailer de Pebbleshore"
-            >
-              <img
-                class="showcase-cover"
-                src="assets/jogos/pebbleshore-cover.webp?v=2"
-                alt=""
-                width="1600"
-                height="900"
-                decoding="async"
-              />
-              <span class="trailer-play" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="currentColor" focusable="false">
-                  <path d="M8 5.14v13.72L19 12z" />
-                </svg>
-              </span>
-              <img
-                class="showcase-logo"
-                src="assets/jogos/pebbleshore-logo.webp"
-                alt=""
-                width="829"
-                height="507"
-                decoding="async"
-              />
-              <span class="trailer-label" aria-hidden="true" data-i18n="game.pbs.trailer">Trailer</span>
-            </button>
-            <span class="game-status game-status--dev" data-i18n="game.pbs.status">Em desenvolvimento</span>
+        <article class="band band--pebbleshore" aria-labelledby="pebbleshore-title">
+          <div class="band-media" aria-hidden="true">
+            <video
+              class="band-art"
+              data-band-video
+              src="assets/faixas/pebbleshore-gameplay.mp4"
+              poster="assets/faixas/pebbleshore-arte.webp"
+              muted
+              loop
+              playsinline
+              preload="none"
+              tabindex="-1"
+            ></video>
           </div>
-          <div class="showcase-body">
-            <h3 class="showcase-title">Pebbleshore</h3>
-            <p class="game-genre" data-i18n="game.pbs.genre">Plataforma 3D · Coleta · Antártida</p>
-            <p class="showcase-desc" data-i18n="game.pbs.desc">
-              Um platformer 3D fofo e veloz sobre um pinguim tentando conquistar sua amada. Deslize,
-              mergulhe e salte pela costa antártica atrás das pedras perfeitas. Conquiste cada level
-              e ofereça a ela a pedra mais especial da costa.
-            </p>
-            <p class="showcase-note" data-i18n="game.pbs.release">Lançamento previsto para 2027.</p>
-            <div class="game-actions">
-              <a href="https://devilmaydev.itch.io/pebbleshore" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
-                <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
-                  <path d="M3.13 1.338C2.08 1.96.02 4.328 0 4.95v1.03c0 1.303 1.22 2.45 2.325 2.45 1.33 0 2.436-1.102 2.436-2.41 0 1.308 1.07 2.41 2.4 2.41 1.328 0 2.362-1.102 2.362-2.41 0 1.308 1.137 2.41 2.466 2.41h.024c1.33 0 2.466-1.102 2.466-2.41 0 1.308 1.034 2.41 2.363 2.41 1.33 0 2.4-1.102 2.4-2.41 0 1.308 1.106 2.41 2.435 2.41C22.78 8.43 24 7.282 24 5.98V4.95c-.02-.62-2.082-2.99-3.13-3.612-3.253-.114-5.508-.134-8.87-.133-3.362 0-7.945.053-8.87.133zm6.376 6.477a2.74 2.74 0 0 1-.468.602c-.5.49-1.19.795-1.947.795a2.786 2.786 0 0 1-1.95-.795c-.182-.178-.32-.37-.446-.59-.127.222-.303.412-.486.59a2.788 2.788 0 0 1-1.95.795c-.092 0-.187-.025-.264-.052-.107 1.113-.152 2.176-.168 2.95v.005l-.006 1.167c.02 2.334-.23 7.564 1.03 8.85 1.952.454 5.545.662 9.15.663 3.605 0 7.198-.21 9.15-.664 1.26-1.284 1.01-6.514 1.03-8.848l-.006-1.167v-.004c-.016-.775-.06-1.838-.168-2.95-.077.026-.172.052-.263.052a2.788 2.788 0 0 1-1.95-.795c-.184-.178-.36-.368-.486-.59-.127.22-.265.412-.447.59a2.786 2.786 0 0 1-1.95.794c-.76 0-1.446-.303-1.948-.793a2.74 2.74 0 0 1-.468-.602 2.738 2.738 0 0 1-.463.602 2.787 2.787 0 0 1-1.95.794h-.16a2.787 2.787 0 0 1-1.95-.793 2.738 2.738 0 0 1-.464-.602zm-2.004 2.59v.002c.795.002 1.5 0 2.373.953.687-.072 1.406-.108 2.125-.107.72 0 1.438.035 2.125.107.873-.953 1.578-.95 2.372-.953.376 0 1.876 0 2.92 2.934l1.123 4.028c.832 2.995-.266 3.068-1.636 3.07-2.03-.075-3.156-1.55-3.156-3.025-1.124.184-2.436.276-3.748.277-1.312 0-2.624-.093-3.748-.277 0 1.475-1.125 2.95-3.156 3.026-1.37-.004-2.468-.077-1.636-3.072l1.122-4.027c1.045-2.934 2.545-2.934 2.92-2.934zM12 12.714c-.002.002-2.14 1.964-2.523 2.662l1.4-.056v1.22c0 .056.56.033 1.123.007.562.026 1.124.05 1.124-.008v-1.22l1.4.055C14.138 14.677 12 12.713 12 12.713z" />
-                </svg>
-                <span data-i18n="game.pbs.cta">Ver no itch.io</span>
-              </a>
-              <a href="pebbleshore/press/" class="btn btn-ghost">
-                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-                  <path d="M7 5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 0 2-2z" />
-                  <path d="M7 9H4a1 1 0 0 0-1 1v9a2 2 0 0 0 4 0" />
-                  <rect x="10.5" y="6.5" width="7" height="4" rx="0.6" fill="currentColor" stroke="none" />
-                  <path d="M10.5 14h7M10.5 17.5h4.5" />
-                </svg>
-                <span>Press kit</span>
-              </a>
+          <div class="container band-inner">
+            <div class="band-copy reveal">
+              <h3 id="pebbleshore-title" class="band-title">
+                <img src="assets/jogos/pebbleshore-logo.webp" alt="Pebbleshore" class="band-logo" width="829" height="507" loading="lazy" decoding="async" />
+              </h3>
+              <p class="band-line" data-i18n="game.pbs.desc">Um platformer 3D fofo e veloz sobre um pinguim tentando conquistar sua amada.</p>
+              <div class="band-actions">
+                <button
+                  type="button"
+                  class="btn btn-primary"
+                  data-trailer="ceXknU6vX80"
+                  data-i18n-attr="aria-label:game.pbs.trailerAria"
+                  aria-label="Assistir ao trailer de Pebbleshore"
+                >
+                  <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+                    <path d="M8 5.14v13.72L19 12z" />
+                  </svg>
+                  <span data-i18n="game.pbs.trailer">Trailer</span>
+                </button>
+                <a href="https://devilmaydev.itch.io/pebbleshore" class="btn btn-ghost" target="_blank" rel="noopener noreferrer">
+                  <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+                    <path d="M3.13 1.338C2.08 1.96.02 4.328 0 4.95v1.03c0 1.303 1.22 2.45 2.325 2.45 1.33 0 2.436-1.102 2.436-2.41 0 1.308 1.07 2.41 2.4 2.41 1.328 0 2.362-1.102 2.362-2.41 0 1.308 1.137 2.41 2.466 2.41h.024c1.33 0 2.466-1.102 2.466-2.41 0 1.308 1.034 2.41 2.363 2.41 1.33 0 2.4-1.102 2.4-2.41 0 1.308 1.106 2.41 2.435 2.41C22.78 8.43 24 7.282 24 5.98V4.95c-.02-.62-2.082-2.99-3.13-3.612-3.253-.114-5.508-.134-8.87-.133-3.362 0-7.945.053-8.87.133zm6.376 6.477a2.74 2.74 0 0 1-.468.602c-.5.49-1.19.795-1.947.795a2.786 2.786 0 0 1-1.95-.795c-.182-.178-.32-.37-.446-.59-.127.222-.303.412-.486.59a2.788 2.788 0 0 1-1.95.795c-.092 0-.187-.025-.264-.052-.107 1.113-.152 2.176-.168 2.95v.005l-.006 1.167c.02 2.334-.23 7.564 1.03 8.85 1.952.454 5.545.662 9.15.663 3.605 0 7.198-.21 9.15-.664 1.26-1.284 1.01-6.514 1.03-8.848l-.006-1.167v-.004c-.016-.775-.06-1.838-.168-2.95-.077.026-.172.052-.263.052a2.788 2.788 0 0 1-1.95-.795c-.184-.178-.36-.368-.486-.59-.127.22-.265.412-.447.59a2.786 2.786 0 0 1-1.95.794c-.76 0-1.446-.303-1.948-.793a2.74 2.74 0 0 1-.468-.602 2.738 2.738 0 0 1-.463.602 2.787 2.787 0 0 1-1.95.794h-.16a2.787 2.787 0 0 1-1.95-.793 2.738 2.738 0 0 1-.464-.602zm-2.004 2.59v.002c.795.002 1.5 0 2.373.953.687-.072 1.406-.108 2.125-.107.72 0 1.438.035 2.125.107.873-.953 1.578-.95 2.372-.953.376 0 1.876 0 2.92 2.934l1.123 4.028c.832 2.995-.266 3.068-1.636 3.07-2.03-.075-3.156-1.55-3.156-3.025-1.124.184-2.436.276-3.748.277-1.312 0-2.624-.093-3.748-.277 0 1.475-1.125 2.95-3.156 3.026-1.37-.004-2.468-.077-1.636-3.072l1.122-4.027c1.045-2.934 2.545-2.934 2.92-2.934zM12 12.714c-.002.002-2.14 1.964-2.523 2.662l1.4-.056v1.22c0 .056.56.033 1.123.007.562.026 1.124.05 1.124-.008v-1.22l1.4.055C14.138 14.677 12 12.713 12 12.713z" />
+                  </svg>
+                  <span data-i18n="game.pbs.cta">Ver no itch.io</span>
+                </a>
+                <a href="pebbleshore/press/" class="btn btn-ghost">
+                  <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                    <path d="M7 5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 0 2-2z" />
+                    <path d="M7 9H4a1 1 0 0 0-1 1v9a2 2 0 0 0 4 0" />
+                    <rect x="10.5" y="6.5" width="7" height="4" rx="0.6" fill="currentColor" stroke="none" />
+                    <path d="M10.5 14h7M10.5 17.5h4.5" />
+                  </svg>
+                  <span>Press kit</span>
+                </a>
+              </div>
             </div>
           </div>
         </article>
 
-        <article class="showcase showcase--flip reveal">
-          <div class="showcase-media">
-            <button
-              type="button"
-              class="trailer"
-              data-trailer="juvOJ_opFjw"
-              data-i18n-attr="aria-label:game.mel.trailerAria"
-              aria-label="Assistir ao trailer de My Eternal Lily"
-            >
-              <img
-                class="showcase-cover"
-                src="assets/jogos/my-eternal-lily-cover.jpg"
-                alt=""
-                width="1080"
-                height="1080"
-                loading="lazy"
-                decoding="async"
-              />
-              <span class="trailer-play" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="currentColor" focusable="false">
-                  <path d="M8 5.14v13.72L19 12z" />
-                </svg>
-              </span>
-              <span class="trailer-label" aria-hidden="true" data-i18n="game.mel.trailer">Trailer</span>
-            </button>
-            <span class="game-status game-status--available" data-i18n="game.mel.status">Disponível</span>
+        <article class="band band--lily" aria-labelledby="lily-title">
+          <div class="band-media" aria-hidden="true">
+            <img class="band-art" src="assets/faixas/lily-fundo.webp" alt="" width="1920" height="1080" loading="lazy" decoding="async" />
+            <img class="band-vase" src="assets/faixas/lily-vaso.webp" alt="" width="1055" height="1030" loading="lazy" decoding="async" />
           </div>
-          <div class="showcase-body">
-            <h3 class="showcase-title">My Eternal Lily</h3>
-            <p class="game-genre" data-i18n="game.mel.genre">Visual Novel · Romance · LGBTQIA · 2D</p>
-            <p class="showcase-desc" data-i18n="game.mel.desc">
-              Após um acidente de trabalho que tira seu emprego e compromete seu braço mecânico,
-              Conor Spada vai até a Praça da República em busca de renda. Lá encontra uma loja
-              de assistência à beira da falência e seu dono Nano, silencioso, sério e um pouco
-              misterioso.
-            </p>
-            <div class="game-actions">
-              <a href="https://devilmaydev.itch.io/my-eternal-lily" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
-                <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
-                  <path d="M3.13 1.338C2.08 1.96.02 4.328 0 4.95v1.03c0 1.303 1.22 2.45 2.325 2.45 1.33 0 2.436-1.102 2.436-2.41 0 1.308 1.07 2.41 2.4 2.41 1.328 0 2.362-1.102 2.362-2.41 0 1.308 1.137 2.41 2.466 2.41h.024c1.33 0 2.466-1.102 2.466-2.41 0 1.308 1.034 2.41 2.363 2.41 1.33 0 2.4-1.102 2.4-2.41 0 1.308 1.106 2.41 2.435 2.41C22.78 8.43 24 7.282 24 5.98V4.95c-.02-.62-2.082-2.99-3.13-3.612-3.253-.114-5.508-.134-8.87-.133-3.362 0-7.945.053-8.87.133zm6.376 6.477a2.74 2.74 0 0 1-.468.602c-.5.49-1.19.795-1.947.795a2.786 2.786 0 0 1-1.95-.795c-.182-.178-.32-.37-.446-.59-.127.222-.303.412-.486.59a2.788 2.788 0 0 1-1.95.795c-.092 0-.187-.025-.264-.052-.107 1.113-.152 2.176-.168 2.95v.005l-.006 1.167c.02 2.334-.23 7.564 1.03 8.85 1.952.454 5.545.662 9.15.663 3.605 0 7.198-.21 9.15-.664 1.26-1.284 1.01-6.514 1.03-8.848l-.006-1.167v-.004c-.016-.775-.06-1.838-.168-2.95-.077.026-.172.052-.263.052a2.788 2.788 0 0 1-1.95-.795c-.184-.178-.36-.368-.486-.59-.127.22-.265.412-.447.59a2.786 2.786 0 0 1-1.95.794c-.76 0-1.446-.303-1.948-.793a2.74 2.74 0 0 1-.468-.602 2.738 2.738 0 0 1-.463.602 2.787 2.787 0 0 1-1.95.794h-.16a2.787 2.787 0 0 1-1.95-.793 2.738 2.738 0 0 1-.464-.602zm-2.004 2.59v.002c.795.002 1.5 0 2.373.953.687-.072 1.406-.108 2.125-.107.72 0 1.438.035 2.125.107.873-.953 1.578-.95 2.372-.953.376 0 1.876 0 2.92 2.934l1.123 4.028c.832 2.995-.266 3.068-1.636 3.07-2.03-.075-3.156-1.55-3.156-3.025-1.124.184-2.436.276-3.748.277-1.312 0-2.624-.093-3.748-.277 0 1.475-1.125 2.95-3.156 3.026-1.37-.004-2.468-.077-1.636-3.072l1.122-4.027c1.045-2.934 2.545-2.934 2.92-2.934zM12 12.714c-.002.002-2.14 1.964-2.523 2.662l1.4-.056v1.22c0 .056.56.033 1.123.007.562.026 1.124.05 1.124-.008v-1.22l1.4.055C14.138 14.677 12 12.713 12 12.713z" />
-                </svg>
-                <span data-i18n="game.mel.cta">Jogar no itch.io</span>
-              </a>
+          <div class="container band-inner">
+            <div class="band-copy reveal">
+              <h3 id="lily-title" class="band-title">
+                <img src="assets/faixas/lily-logo.webp" alt="My Eternal Lily" class="band-logo" width="1122" height="232" loading="lazy" decoding="async" />
+              </h3>
+              <p class="band-line" data-i18n="game.mel.desc">Sem emprego e com o braço mecânico danificado, Conor encontra uma loja à beira da falência e Nano, seu dono misterioso.</p>
+              <div class="band-actions">
+                <a href="https://devilmaydev.itch.io/my-eternal-lily" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+                  <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+                    <path d="M3.13 1.338C2.08 1.96.02 4.328 0 4.95v1.03c0 1.303 1.22 2.45 2.325 2.45 1.33 0 2.436-1.102 2.436-2.41 0 1.308 1.07 2.41 2.4 2.41 1.328 0 2.362-1.102 2.362-2.41 0 1.308 1.137 2.41 2.466 2.41h.024c1.33 0 2.466-1.102 2.466-2.41 0 1.308 1.034 2.41 2.363 2.41 1.33 0 2.4-1.102 2.4-2.41 0 1.308 1.106 2.41 2.435 2.41C22.78 8.43 24 7.282 24 5.98V4.95c-.02-.62-2.082-2.99-3.13-3.612-3.253-.114-5.508-.134-8.87-.133-3.362 0-7.945.053-8.87.133zm6.376 6.477a2.74 2.74 0 0 1-.468.602c-.5.49-1.19.795-1.947.795a2.786 2.786 0 0 1-1.95-.795c-.182-.178-.32-.37-.446-.59-.127.222-.303.412-.486.59a2.788 2.788 0 0 1-1.95.795c-.092 0-.187-.025-.264-.052-.107 1.113-.152 2.176-.168 2.95v.005l-.006 1.167c.02 2.334-.23 7.564 1.03 8.85 1.952.454 5.545.662 9.15.663 3.605 0 7.198-.21 9.15-.664 1.26-1.284 1.01-6.514 1.03-8.848l-.006-1.167v-.004c-.016-.775-.06-1.838-.168-2.95-.077.026-.172.052-.263.052a2.788 2.788 0 0 1-1.95-.795c-.184-.178-.36-.368-.486-.59-.127.22-.265.412-.447.59a2.786 2.786 0 0 1-1.95.794c-.76 0-1.446-.303-1.948-.793a2.74 2.74 0 0 1-.468-.602 2.738 2.738 0 0 1-.463.602 2.787 2.787 0 0 1-1.95.794h-.16a2.787 2.787 0 0 1-1.95-.793 2.738 2.738 0 0 1-.464-.602zm-2.004 2.59v.002c.795.002 1.5 0 2.373.953.687-.072 1.406-.108 2.125-.107.72 0 1.438.035 2.125.107.873-.953 1.578-.95 2.372-.953.376 0 1.876 0 2.92 2.934l1.123 4.028c.832 2.995-.266 3.068-1.636 3.07-2.03-.075-3.156-1.55-3.156-3.025-1.124.184-2.436.276-3.748.277-1.312 0-2.624-.093-3.748-.277 0 1.475-1.125 2.95-3.156 3.026-1.37-.004-2.468-.077-1.636-3.072l1.122-4.027c1.045-2.934 2.545-2.934 2.92-2.934zM12 12.714c-.002.002-2.14 1.964-2.523 2.662l1.4-.056v1.22c0 .056.56.033 1.123.007.562.026 1.124.05 1.124-.008v-1.22l1.4.055C14.138 14.677 12 12.713 12 12.713z" />
+                  </svg>
+                  <span data-i18n="game.mel.cta">Jogar no itch.io</span>
+                </a>
+                <button
+                  type="button"
+                  class="btn btn-ghost"
+                  data-trailer="juvOJ_opFjw"
+                  data-i18n-attr="aria-label:game.mel.trailerAria"
+                  aria-label="Assistir ao trailer de My Eternal Lily"
+                >
+                  <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+                    <path d="M8 5.14v13.72L19 12z" />
+                  </svg>
+                  <span data-i18n="game.mel.trailer">Trailer</span>
+                </button>
+              </div>
             </div>
           </div>
         </article>
 
-        <article class="showcase reveal">
-          <div class="showcase-media">
-            <img
-              class="showcase-cover"
-              src="assets/jogos/entrelinhas-cover.webp?v=2"
-              alt=""
-              width="1440"
-              height="810"
-              loading="lazy"
-              decoding="async"
-            />
-            <span class="game-status game-status--available" data-i18n="game.ent.status">Disponível</span>
+        <article class="band band--entrelinhas" aria-labelledby="entrelinhas-title">
+          <div class="band-media" aria-hidden="true">
+            <img class="band-art" src="assets/faixas/entrelinhas-capa.webp" alt="" width="1920" height="1080" loading="lazy" decoding="async" />
           </div>
-          <div class="showcase-body">
-            <h3 class="showcase-title">Entrelinhas</h3>
-            <p class="game-genre" data-i18n="game.ent.genre">Point-and-click · Jornalismo · Mitos brasileiros</p>
-            <p class="showcase-desc" data-i18n="game.ent.desc">
-              Escolha a matéria, monte a manchete e publique. Um jogo sobre o jornal que decide o
-              que a cidade passa a acreditar.
-            </p>
-            <p class="showcase-note" data-i18n="game.ent.jam">
-              Feito na game jam semestral do SENAC, com o tema Mitos Brasileiros.
-            </p>
-            <p class="showcase-note" data-i18n="game.ent.credits">
-              Com Daniela Marochitte Graciani e Bianca Alves.
-            </p>
-            <div class="game-actions">
-              <a href="https://devilmaydev.itch.io/entrelinhas" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
-                <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
-                  <path d="M3.13 1.338C2.08 1.96.02 4.328 0 4.95v1.03c0 1.303 1.22 2.45 2.325 2.45 1.33 0 2.436-1.102 2.436-2.41 0 1.308 1.07 2.41 2.4 2.41 1.328 0 2.362-1.102 2.362-2.41 0 1.308 1.137 2.41 2.466 2.41h.024c1.33 0 2.466-1.102 2.466-2.41 0 1.308 1.034 2.41 2.363 2.41 1.33 0 2.4-1.102 2.4-2.41 0 1.308 1.106 2.41 2.435 2.41C22.78 8.43 24 7.282 24 5.98V4.95c-.02-.62-2.082-2.99-3.13-3.612-3.253-.114-5.508-.134-8.87-.133-3.362 0-7.945.053-8.87.133zm6.376 6.477a2.74 2.74 0 0 1-.468.602c-.5.49-1.19.795-1.947.795a2.786 2.786 0 0 1-1.95-.795c-.182-.178-.32-.37-.446-.59-.127.222-.303.412-.486.59a2.788 2.788 0 0 1-1.95.795c-.092 0-.187-.025-.264-.052-.107 1.113-.152 2.176-.168 2.95v.005l-.006 1.167c.02 2.334-.23 7.564 1.03 8.85 1.952.454 5.545.662 9.15.663 3.605 0 7.198-.21 9.15-.664 1.26-1.284 1.01-6.514 1.03-8.848l-.006-1.167v-.004c-.016-.775-.06-1.838-.168-2.95-.077.026-.172.052-.263.052a2.788 2.788 0 0 1-1.95-.795c-.184-.178-.36-.368-.486-.59-.127.22-.265.412-.447.59a2.786 2.786 0 0 1-1.95.794c-.76 0-1.446-.303-1.948-.793a2.74 2.74 0 0 1-.468-.602 2.738 2.738 0 0 1-.463.602 2.787 2.787 0 0 1-1.95.794h-.16a2.787 2.787 0 0 1-1.95-.793 2.738 2.738 0 0 1-.464-.602zm-2.004 2.59v.002c.795.002 1.5 0 2.373.953.687-.072 1.406-.108 2.125-.107.72 0 1.438.035 2.125.107.873-.953 1.578-.95 2.372-.953.376 0 1.876 0 2.92 2.934l1.123 4.028c.832 2.995-.266 3.068-1.636 3.07-2.03-.075-3.156-1.55-3.156-3.025-1.124.184-2.436.276-3.748.277-1.312 0-2.624-.093-3.748-.277 0 1.475-1.125 2.95-3.156 3.026-1.37-.004-2.468-.077-1.636-3.072l1.122-4.027c1.045-2.934 2.545-2.934 2.92-2.934zM12 12.714c-.002.002-2.14 1.964-2.523 2.662l1.4-.056v1.22c0 .056.56.033 1.123.007.562.026 1.124.05 1.124-.008v-1.22l1.4.055C14.138 14.677 12 12.713 12 12.713z" />
-                </svg>
-                <span data-i18n="game.ent.cta">Jogar no itch.io</span>
-              </a>
+          <div class="container band-inner">
+            <div class="band-copy reveal">
+              <!-- The art already carries the logo, so the name is only for screen readers. -->
+              <h3 id="entrelinhas-title" class="sr-only">Entrelinhas</h3>
+              <p class="band-line" data-i18n="game.ent.desc">Um jogo sobre o jornal que decide o que a cidade passa a acreditar.</p>
+              <p class="band-note">
+                <span data-i18n="game.ent.jam">Feito na game jam semestral do SENAC, com o tema Mitos Brasileiros.</span>
+                <span data-i18n="game.ent.credits">Com Daniela Marochitte Graciani e Bianca Alves.</span>
+              </p>
+              <div class="band-actions">
+                <a href="https://devilmaydev.itch.io/entrelinhas" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+                  <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+                    <path d="M3.13 1.338C2.08 1.96.02 4.328 0 4.95v1.03c0 1.303 1.22 2.45 2.325 2.45 1.33 0 2.436-1.102 2.436-2.41 0 1.308 1.07 2.41 2.4 2.41 1.328 0 2.362-1.102 2.362-2.41 0 1.308 1.137 2.41 2.466 2.41h.024c1.33 0 2.466-1.102 2.466-2.41 0 1.308 1.034 2.41 2.363 2.41 1.33 0 2.4-1.102 2.4-2.41 0 1.308 1.106 2.41 2.435 2.41C22.78 8.43 24 7.282 24 5.98V4.95c-.02-.62-2.082-2.99-3.13-3.612-3.253-.114-5.508-.134-8.87-.133-3.362 0-7.945.053-8.87.133zm6.376 6.477a2.74 2.74 0 0 1-.468.602c-.5.49-1.19.795-1.947.795a2.786 2.786 0 0 1-1.95-.795c-.182-.178-.32-.37-.446-.59-.127.222-.303.412-.486.59a2.788 2.788 0 0 1-1.95.795c-.092 0-.187-.025-.264-.052-.107 1.113-.152 2.176-.168 2.95v.005l-.006 1.167c.02 2.334-.23 7.564 1.03 8.85 1.952.454 5.545.662 9.15.663 3.605 0 7.198-.21 9.15-.664 1.26-1.284 1.01-6.514 1.03-8.848l-.006-1.167v-.004c-.016-.775-.06-1.838-.168-2.95-.077.026-.172.052-.263.052a2.788 2.788 0 0 1-1.95-.795c-.184-.178-.36-.368-.486-.59-.127.22-.265.412-.447.59a2.786 2.786 0 0 1-1.95.794c-.76 0-1.446-.303-1.948-.793a2.74 2.74 0 0 1-.468-.602 2.738 2.738 0 0 1-.463.602 2.787 2.787 0 0 1-1.95.794h-.16a2.787 2.787 0 0 1-1.95-.793 2.738 2.738 0 0 1-.464-.602zm-2.004 2.59v.002c.795.002 1.5 0 2.373.953.687-.072 1.406-.108 2.125-.107.72 0 1.438.035 2.125.107.873-.953 1.578-.95 2.372-.953.376 0 1.876 0 2.92 2.934l1.123 4.028c.832 2.995-.266 3.068-1.636 3.07-2.03-.075-3.156-1.55-3.156-3.025-1.124.184-2.436.276-3.748.277-1.312 0-2.624-.093-3.748-.277 0 1.475-1.125 2.95-3.156 3.026-1.37-.004-2.468-.077-1.636-3.072l1.122-4.027c1.045-2.934 2.545-2.934 2.92-2.934zM12 12.714c-.002.002-2.14 1.964-2.523 2.662l1.4-.056v1.22c0 .056.56.033 1.123.007.562.026 1.124.05 1.124-.008v-1.22l1.4.055C14.138 14.677 12 12.713 12 12.713z" />
+                  </svg>
+                  <span data-i18n="game.ent.cta">Jogar no itch.io</span>
+                </a>
+              </div>
             </div>
           </div>
         </article>
@@ -353,9 +315,6 @@
             </div>
             <h3 class="team-name">Fabio Ferro <span class="team-alias">(Devil)</span></h3>
             <p class="team-role" data-i18n="team.fabio.role">Fundador · Diretor criativo · Lead programmer</p>
-            <p class="team-bio" data-i18n="team.fabio.bio">
-              Direção criativa e código, do primeiro protótipo ao build final de cada jogo.
-            </p>
           </article>
 
           <article class="team-card reveal">
@@ -373,9 +332,6 @@
             </div>
             <h3 class="team-name">Pablo Gutierrez <span class="team-alias">(PG Ninja)</span></h3>
             <p class="team-role" data-i18n="team.pablo.role">Diretor de arte</p>
-            <p class="team-bio" data-i18n="team.pablo.bio">
-              Direção visual e identidade de cada projeto, do conceito à linguagem gráfica que unifica o estúdio.
-            </p>
           </article>
 
           <article class="team-card reveal">
@@ -393,9 +349,6 @@
             </div>
             <h3 class="team-name">Ani Kaori</h3>
             <p class="team-role" data-i18n="team.ani.role">Lead artist · Personagens</p>
-            <p class="team-bio" data-i18n="team.ani.bio">
-              Design e arte de personagens, do conceito ao sprite final, com personalidade em cada traço.
-            </p>
           </article>
 
           <article class="team-card reveal">
@@ -413,9 +366,6 @@
             </div>
             <h3 class="team-name">Arthur Silva</h3>
             <p class="team-role" data-i18n="team.arthur.role">Programador</p>
-            <p class="team-bio" data-i18n="team.arthur.bio">
-              Código e sistemas, do gameplay às ferramentas que sustentam os projetos do estúdio.
-            </p>
           </article>
           </div>
         </div>
@@ -492,8 +442,17 @@
       </div>
     </footer>
 
-    <script src="locales-extra.js?v=7"></script>
-    <script src="i18n.js?v=7"></script>
-    <script src="main.js?v=4"></script>
+    <dialog class="trailer-dialog" id="trailer-dialog">
+      <button type="button" class="trailer-close" data-i18n-attr="aria-label:aria.close" aria-label="Fechar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false">
+          <path d="M5 5l14 14M19 5L5 19" />
+        </svg>
+      </button>
+      <div class="trailer-stage"></div>
+    </dialog>
+
+    <script src="locales-extra.js?v=8"></script>
+    <script src="i18n.js?v=8"></script>
+    <script src="main.js?v=5"></script>
   </body>
 </html>

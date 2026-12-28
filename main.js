@@ -115,30 +115,123 @@
     play(shots[0]);
   }
 
-  // Trailers load as a facade: the cover stands in until someone asks to watch.
-  // Embedding the iframe up front pulls ~1MB of YouTube's player and sets its
-  // cookies on every visit, for a video most visitors never play.
-  document.querySelectorAll("[data-trailer]").forEach((button) => {
-    button.addEventListener("click", () => {
-      const id = button.getAttribute("data-trailer");
-      if (!id) return;
-      const frame = document.createElement("iframe");
-      frame.className = "trailer-frame";
-      frame.src =
-        "https://www.youtube-nocookie.com/embed/" +
-        encodeURIComponent(id) +
-        "?autoplay=1&rel=0";
-      frame.title = button.getAttribute("aria-label") || "";
-      frame.allow =
-        "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
-      frame.allowFullscreen = true;
-      const media = button.closest(".showcase-media");
-      button.replaceWith(frame);
-      // The status badge sits where the player puts its own title bar.
-      if (media) media.classList.add("is-playing");
-      frame.focus();
+  // Band videos download and play only while on screen. With reduced motion the
+  // poster art stays instead.
+  const bandVideos = document.querySelectorAll("[data-band-video]");
+  if (bandVideos.length && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const bandObserver = new IntersectionObserver((entries) => {
+      entries.forEach(({ target, isIntersecting }) => {
+        if (isIntersecting) target.play().catch(() => {});
+        else target.pause();
+      });
     });
-  });
+    bandVideos.forEach((video) => bandObserver.observe(video));
+  }
+
+  // The YouTube player is only created when someone asks to watch: up front it
+  // costs ~1MB and sets cookies on every visit. Closing removes it, which stops
+  // the sound.
+  const dialog = document.getElementById("trailer-dialog");
+  if (dialog) {
+    const stage = dialog.querySelector(".trailer-stage");
+
+    document.querySelectorAll("[data-trailer]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const frame = document.createElement("iframe");
+        frame.src =
+          "https://www.youtube-nocookie.com/embed/" +
+          encodeURIComponent(button.getAttribute("data-trailer")) +
+          "?autoplay=1&rel=0";
+        frame.title = button.getAttribute("aria-label") || "";
+        frame.allow =
+          "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+        frame.allowFullscreen = true;
+        stage.replaceChildren(frame);
+        dialog.setAttribute("aria-label", frame.title);
+        document.body.style.overflow = "hidden";
+        dialog.showModal();
+      });
+    });
+
+    dialog.addEventListener("click", (event) => {
+      if (event.target === dialog || event.target.closest(".trailer-close")) dialog.close();
+    });
+    dialog.addEventListener("close", () => {
+      stage.replaceChildren();
+      document.body.style.overflow = "";
+    });
+  }
+
+  // The wheel moves one section per turn. CSS scroll snapping can't do this: one
+  // notch is too short to pass the midpoint, so it springs back. Touch, keyboard
+  // and scrollbar stay native, and so does everything under reduced motion.
+  if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const sections = document.querySelectorAll(".hero, .band, .about, .reach");
+    let moving = false;
+    let moveTimer;
+    let lastTime = 0;
+    let lastSize = 0;
+
+    const stops = () => {
+      const view = window.innerHeight;
+      const max = document.documentElement.scrollHeight - view;
+      const list = [max];
+      sections.forEach((section) => {
+        const rect = section.getBoundingClientRect();
+        const top = rect.top + window.scrollY;
+        // A section taller than the screen also stops partway and at its end.
+        const end = top + rect.height - view;
+        for (let y = top; y < end; y += view * 0.8) list.push(y);
+        list.push(Math.max(top, end));
+      });
+      return list.map((y) => Math.round(Math.min(y, max))).sort((a, b) => a - b);
+    };
+
+    const settle = () => {
+      clearTimeout(moveTimer);
+      moving = false;
+    };
+    window.addEventListener("scrollend", settle);
+
+    window.addEventListener(
+      "wheel",
+      (event) => {
+        if (
+          reduceMotion.matches ||
+          event.ctrlKey ||
+          event.shiftKey ||
+          Math.abs(event.deltaX) > Math.abs(event.deltaY) ||
+          document.body.style.overflow === "hidden" ||
+          event.target.closest(".lang-dropdown-menu")
+        ) {
+          return;
+        }
+        event.preventDefault();
+
+        // A trackpad keeps sending ever smaller events after the fingers lift.
+        // Only a pause or a full wheel notch counts as a new turn.
+        const size = Math.abs(event.deltaY) * (event.deltaMode === 1 ? 33 : 1);
+        const fresh =
+          event.timeStamp - lastTime > 120 || (size >= 50 && size >= lastSize);
+        lastTime = event.timeStamp;
+        lastSize = size;
+        if (moving || !fresh || size < 1) return;
+
+        const y = window.scrollY;
+        const target =
+          event.deltaY > 0
+            ? stops().find((stop) => stop > y + 4)
+            : stops().findLast((stop) => stop < y - 4);
+        if (target === undefined) return;
+
+        moving = true;
+        moveTimer = setTimeout(settle, 1200);
+        window.scrollTo({ top: target, behavior: "smooth" });
+      },
+      { passive: false }
+    );
+  }
 
   const revealEls = document.querySelectorAll(".reveal");
   if (revealEls.length && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {

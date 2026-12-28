@@ -17,6 +17,7 @@
   --font-slogan: "Noto Serif Display", Georgia, serif;
   --font-body: "DM Sans", system-ui, sans-serif;
   --header-h: 72px;
+  --footer-h: 8.25rem;
   --container: min(1120px, 92vw);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -631,6 +632,10 @@ video.hero-shot {
   margin: 1.5rem 0 0;
 }
 
+.hero-cta {
+  margin-top: 2.25rem;
+}
+
 .hero-scroll {
   position: absolute;
   bottom: 2rem;
@@ -692,244 +697,252 @@ video.hero-shot {
   margin-bottom: 3rem;
 }
 
-/* Games */
-.games {
-  background: linear-gradient(180deg, var(--bg) 0%, var(--bg-elevated) 50%, var(--bg) 100%);
-}
-
-/* Each game gets a whole row rather than a grid cell. On phones the art runs
-   edge to edge; from 900px it becomes a card held to the content width, so the
-   art stays a sensible size on wide screens. */
-.showcase {
-  display: grid;
-  gap: 0;
-  background: var(--bg-card);
-  border-block: 1px solid var(--border);
-}
-
-.showcase-media {
-  position: relative;
-  aspect-ratio: 16 / 10;
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
   overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
-.showcase-cover {
-  width: 100%;
-  height: 100%;
-  display: block;
-  object-fit: cover;
-  object-position: center;
+/* Games: one full-bleed band each, art first. The shade behind the copy takes
+   each game's own dark (--shade) instead of black, so the art keeps its colour. */
+.band {
+  --shade: 8, 8, 10;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
+  min-height: 100vh;
+  min-height: max(36rem, 100svh);
+  overflow: hidden;
+  background: rgb(var(--shade));
 }
 
-.trailer {
+.band--pebbleshore {
+  --shade: 9, 24, 66;
+}
+
+.band--lily {
+  --shade: 18, 14, 74;
+}
+
+.band--entrelinhas {
+  --shade: 14, 13, 12;
+}
+
+.band-media {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  padding: 0;
-  border: none;
-  background: none;
-  cursor: pointer;
-  display: block;
+  z-index: -1;
 }
 
-.trailer::after {
+.band-media::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.55), transparent 45%);
-  transition: background 0.3s;
+  background: linear-gradient(
+    to top,
+    rgba(var(--shade), 0.94) 0%,
+    rgba(var(--shade), 0.82) 32%,
+    rgba(var(--shade), 0) 68%
+  );
 }
 
-.trailer-play {
+.band-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.band-vase {
   position: absolute;
-  top: 50%;
+  top: calc(var(--header-h) * 0.4);
   left: 50%;
-  translate: -50% -50%;
-  z-index: 1;
-  width: 4.5rem;
-  height: 4.5rem;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: rgba(8, 8, 10, 0.72);
-  border: 2px solid var(--text);
-  color: var(--text);
-  transition: transform 0.3s var(--ease), background 0.3s;
+  width: auto;
+  max-width: none;
+  height: 46%;
+  translate: -50% 0;
+  mask-image: linear-gradient(to top, transparent, black 22%);
 }
 
-.trailer-play svg {
-  width: 1.75rem;
-  height: 1.75rem;
-  margin-left: 0.2rem;
+.band-inner {
+  padding-block: 6rem clamp(2.5rem, 7vh, 5rem);
 }
 
-.trailer-label {
-  position: absolute;
-  left: 1.25rem;
-  bottom: 1.25rem;
-  z-index: 1;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--text);
+.band-copy {
+  max-width: 32rem;
 }
 
-/* A game's logo laid over its key art, as its own layer so the card's crop
-   never cuts it. It sits above the trailer label, in the art's own corner. */
-.showcase-logo {
-  position: absolute;
-  left: 1rem;
-  bottom: 2.6rem;
-  z-index: 1;
-  width: clamp(8.5rem, 38%, 15rem);
+.band-title {
+  margin: 0 0 1.25rem;
+}
+
+.band-logo {
+  width: auto;
+  max-width: 100%;
   height: auto;
-  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.25));
-  pointer-events: none;
+  max-height: clamp(8rem, 26vh, 15rem);
 }
 
-.trailer:hover .trailer-play,
-.trailer:focus-visible .trailer-play {
-  transform: scale(1.08);
-  background: var(--accent);
+.band--lily .band-logo {
+  width: min(100%, 27rem);
+  /* The file carries a glow around the letters; this lines the M up with the copy. */
+  margin-left: -0.65rem;
 }
 
-.trailer:focus-visible {
-  outline: 2px solid var(--text);
-  outline-offset: -4px;
+.band-line {
+  margin: 0;
+  font-size: clamp(1.1rem, 1.7vw, 1.35rem);
+  font-weight: 500;
+  line-height: 1.45;
+  text-wrap: pretty;
 }
 
-.trailer-frame {
-  position: absolute;
-  inset: 0;
+/* Origin and collaborators: context, not pitch, so it sits quieter. */
+.band-note {
+  margin: 0.9rem 0 0;
+  font-size: 0.85rem;
+  color: rgba(237, 234, 229, 0.72);
+}
+
+.band-note span {
+  display: block;
+}
+
+.band-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+
+@media (max-width: 899px) {
+  /* The art holds the top of the band and dissolves into the copy, so the
+     penguin, the vase and the Entrelinhas logo are never written over. */
+  .band--pebbleshore .band-art {
+    height: 56%;
+  }
+
+  .band--pebbleshore .band-media::after {
+    background: linear-gradient(to top, rgb(var(--shade)) 45%, rgba(var(--shade), 0) 60%);
+  }
+
+  .band--pebbleshore .band-logo {
+    max-height: 8.5rem;
+  }
+
+  .band--lily {
+    min-height: max(40rem, 100svh);
+  }
+
+  /* Any taller and the logo's frame outgrows the width of a phone. */
+  .band--entrelinhas .band-art {
+    height: 50%;
+    margin-top: calc(var(--header-h) - 1rem);
+  }
+
+  .band--entrelinhas .band-media::after {
+    background: linear-gradient(to top, rgb(var(--shade)) 44%, rgba(var(--shade), 0) 58%);
+  }
+}
+
+@media (min-width: 900px) {
+  .band {
+    align-items: center;
+  }
+
+  .band .band-inner {
+    padding-block: 5rem;
+  }
+
+  .band .band-copy {
+    max-width: min(32rem, 43vw);
+  }
+
+  .band-media::after {
+    background: linear-gradient(
+      to right,
+      rgba(var(--shade), 0.9) 0%,
+      rgba(var(--shade), 0.8) 28%,
+      rgba(var(--shade), 0.5) 46%,
+      rgba(var(--shade), 0.16) 60%,
+      rgba(var(--shade), 0) 74%
+    );
+  }
+
+  .band-vase {
+    top: auto;
+    bottom: 0;
+    left: calc(50% - 3rem);
+    height: min(94%, 56vw);
+    translate: none;
+    mask-image: none;
+  }
+
+  /* The logo is painted in the middle of this art, so the picture slides right
+     and fades out on the left to clear a column for the copy. */
+  .band--entrelinhas .band-art {
+    position: absolute;
+    top: var(--header-h);
+    right: -13%;
+    width: 84%;
+    height: calc(100% - var(--header-h));
+    object-position: 50% 12%;
+  }
+
+  .band--entrelinhas .band-media::after {
+    background:
+      linear-gradient(to top, rgb(var(--shade)) 4%, rgba(var(--shade), 0) 30%),
+      linear-gradient(to right, rgb(var(--shade)) 26%, rgba(var(--shade), 0) 52%);
+  }
+}
+
+.trailer-dialog {
+  width: min(72rem, 94vw, calc(84vh * 16 / 9));
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  background: none;
+}
+
+.trailer-dialog::backdrop {
+  background: rgba(8, 8, 10, 0.9);
+}
+
+.trailer-stage {
+  aspect-ratio: 16 / 9;
+  background: #000;
+}
+
+.trailer-stage iframe {
+  display: block;
   width: 100%;
   height: 100%;
   border: 0;
 }
 
-.showcase-media.is-playing .game-status {
-  display: none;
-}
-
-.showcase-body {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: clamp(2rem, 5vw, 3.5rem);
-}
-
-.showcase-title {
-  font-family: var(--font-display);
-  font-size: clamp(2rem, 5vw, 3.25rem);
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  line-height: 1.05;
-  margin: 0 0 0.5rem;
-}
-
-.showcase-desc {
-  color: var(--text-muted);
-  line-height: 1.65;
-  margin: 0 0 1.25rem;
-  max-width: 34rem;
-}
-
-/* Origin and collaborators: context, not pitch, so it sits quieter. */
-.showcase-note {
-  font-size: 0.85rem;
-  color: var(--text-muted);
-  opacity: 0.8;
-  margin: 0 0 0.4rem;
-  padding-left: 0.75rem;
-  border-left: 2px solid var(--accent-text);
-  max-width: 34rem;
-}
-
-.showcase-note:last-of-type {
-  margin-bottom: 2rem;
-}
-
-
-.showcase + .showcase {
-  border-top: none;
-}
-
-@media (min-width: 900px) {
-  .showcase {
-    grid-template-columns: 1fr 1fr;
-    align-items: stretch;
-    width: var(--container);
-    min-height: min(70vh, 32rem);
-    margin-inline: auto;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    overflow: hidden;
-  }
-
-  .showcase + .showcase {
-    margin-top: 1.5rem;
-    border-top: 1px solid var(--border);
-  }
-
-  .showcase-media {
-    aspect-ratio: auto;
-    height: 100%;
-  }
-
-  .showcase-body {
-    padding-inline: clamp(2.5rem, 5vw, 4.5rem);
-    max-width: 38rem;
-  }
-
-  /* The second game mirrors the first, so the page alternates sides. */
-  .showcase--flip .showcase-media {
-    order: 2;
-  }
-
-  .showcase--flip .showcase-body {
-    order: 1;
-    margin-left: auto;
-  }
-}
-
-.game-status {
+.trailer-close {
   position: absolute;
-  top: 1rem;
-  left: 1rem;
-  padding: 0.35rem 0.75rem;
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  background: var(--accent);
-  color: #fff;
-  border-radius: 3px;
+  right: 0;
+  bottom: calc(100% + 0.25rem);
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0.7rem;
+  border: 0;
+  background: none;
+  color: #edeae5;
+  cursor: pointer;
 }
 
-.game-status--available {
-  background: #1a3328;
-  color: #9fd4b8;
-}
-
-.game-status--dev {
-  background: #3a2c12;
-  color: #f0cf8a;
-}
-
-.game-genre {
-  font-size: 0.8rem;
+.trailer-close:hover {
   color: var(--accent-text);
-  font-weight: 600;
-  margin: 0 0 1rem;
-}
-
-.game-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  flex-shrink: 0;
-  margin-top: auto;
 }
 
 /* About */
@@ -1133,15 +1146,38 @@ video.hero-shot {
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--accent-text);
-  margin: 0 0 0.85rem;
+  margin: 0;
 }
 
-.team-bio {
-  font-size: 0.9rem;
-  color: var(--text-muted);
-  line-height: 1.55;
-  margin: 0;
-  max-width: 22rem;
+/* On desktop the wheel moves one section at a time (main.js), so each one fills
+   the screen; the last shares it with the footer. */
+@media (min-width: 900px) {
+  .about,
+  .reach {
+    display: flex;
+    align-items: center;
+    padding: calc(var(--header-h) + 1.5rem) 0 2.5rem;
+  }
+
+  .about {
+    min-height: 100svh;
+  }
+
+  .about .section-header {
+    margin-bottom: 2rem;
+  }
+
+  .about .team-grid {
+    margin-top: 2.5rem;
+  }
+
+  .reach {
+    min-height: calc(100svh - var(--footer-h));
+  }
+
+  .site-footer {
+    height: var(--footer-h);
+  }
 }
 
 /* Reach — contact & press */
