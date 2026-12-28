@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entrelinhas · Press Kit</title>
+<meta name="description" content="Press kit for Entrelinhas, a free puzzle game set in Brazil in 1972: hide the resistance's messages in urban legend headlines. Winner of SENAC's 2026 game jam. By Devil's Club.">
+<link rel="canonical" href="https://devilsclub.com.br/entrelinhas/press/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Devil's Club">
+<meta property="og:url" content="https://devilsclub.com.br/entrelinhas/press/">
+<meta property="og:title" content="Entrelinhas · Press Kit">
+<meta property="og:description" content="Hide the resistance's messages in urban legend headlines. Brazil, 1972.">
+<meta property="og:image" content="https://devilsclub.com.br/entrelinhas/press/web/og_1200x630.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Entrelinhas title art: the game's logo over a dark desk covered in newspaper clippings">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Entrelinhas · Press Kit">
+<meta name="twitter:description" content="Hide the resistance's messages in urban legend headlines. Brazil, 1972.">
+<meta name="twitter:image" content="https://devilsclub.com.br/entrelinhas/press/web/og_1200x630.jpg">
+<meta name="theme-color" content="#0d0b0a">
+<link rel="icon" href="web/favicon.png">
+<link rel="preload" href="web/font/Cutive-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+/* Language before first paint: same key as devilsclub.com.br, so a choice made on either page carries over. */
+(function () {
+  var d = document.documentElement, l = null;
+  var ok = ["en", "pt-BR", "es", "fr", "de", "it", "pl", "ru", "tr", "zh", "zh-TW", "ko", "ja", "th"];
+  d.classList.add("js");
+  try { l = localStorage.getItem("devilsclub-lang"); } catch (e) {}
+  if (ok.indexOf(l) < 0) {
+    var n = (navigator.language || "en").toLowerCase();
+    l = /^zh-(tw|hk|mo|hant)/.test(n) ? "zh-TW" : /^pt/.test(n) ? "pt-BR" : n.slice(0, 2);
+    if (ok.indexOf(l) < 0) l = "en";
+  }
+  d.setAttribute("data-lang", l);
+  if (innerWidth <= 900) d.classList.add("nav-fold");  // fitBar() confirms once the page has laid out
+  if (l !== "en") {
+    d.classList.add("i18n-wait");
+    setTimeout(function () { d.classList.remove("i18n-wait"); }, 2500);
+    var p = document.createElement("link");
+    p.rel = "preload"; p.as = "fetch"; p.crossOrigin = "anonymous"; p.href = "web/i18n/" + l + ".json";
+    document.head.appendChild(p);
+  }
+})();
+</script>
+<style>
+/* Cutive is the typewriter face the game itself uses. It has one weight, so nothing here asks for bold. */
+@font-face { font-family: "Cutive"; src: url("web/font/Cutive-Regular.woff2") format("woff2"); font-display: swap; }
+
+:root {
+  --night: #0d0b0a;
+  --night-2: #171412;
+  --line: #3a3430;
+  --bone: #e9e3d8;
+  --bone-2: #b8b0a4;
+  --paper: #d6d3cd;
+  --paper-2: #b3afa8;
+  --ink: #1a1715;
+  --ink-2: #4a4440;
+  --red: #a3161c;
+  --red-hi: #ff7b70;
+  --type: "Cutive", Georgia, "Times New Roman", serif;
+  --bar-h: 64px;
+  --drop: drop-shadow(0 10px 14px rgba(0, 0, 0, .55));
+}
+/* Scripts Cutive lacks use a serif the system already has. */
+html[data-lang="ja"] { --type: "Cutive", "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif JP", serif; }
+html[data-lang="ko"] { --type: "Cutive", "Batang", "AppleMyungjo", "Noto Serif KR", serif; }
+html[data-lang="zh"] { --type: "Cutive", "Songti SC", "SimSun", "Noto Serif SC", serif; }
+html[data-lang="zh-TW"] { --type: "Cutive", "Songti TC", "PMingLiU", "Noto Serif TC", serif; }
+html[data-lang="th"] { --type: "Cutive", "Noto Serif Thai", "Leelawadee UI", Tahoma, serif; }
+html[data-lang="ko"] body { word-break: keep-all; }
+html[data-lang="ja"] body, html[data-lang="zh"] body, html[data-lang="zh-TW"] body { line-break: strict; word-break: auto-phrase; overflow-wrap: anywhere; }
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--bar-h) + 8px); background: var(--night); }
+body { margin: 0; font: 17px/1.7 var(--type); font-synthesis: none; color: var(--bone); background: var(--night); overflow-x: hidden; }
+.i18n-wait [data-i18n] { visibility: hidden; }
+a { color: var(--red-hi); text-underline-offset: 3px; }
+img, video { max-width: 100%; }
+h1, h2, h3 { font-weight: 400; line-height: 1.25; margin: 0; }
+p { margin: 0 0 16px; }
+.wrap { width: min(1180px, 100% - 40px); margin-inline: auto; }
+section { position: relative; padding: 88px 0; }
+section.desk { background: linear-gradient(rgba(13, 11, 10, .35), rgba(13, 11, 10, .35)), #1c1a17 url("web/desk.webp") center / cover; border-block: 1px solid #000; }
+.skip { position: absolute; left: 12px; top: -60px; z-index: 50; background: var(--paper); color: var(--ink); padding: 8px 14px; }
+.skip:focus { top: 10px; }
+:focus-visible { outline: 2px solid var(--red-hi); outline-offset: 3px; }
+.i { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Section titles: red type on a torn strip, like "MONTE A MANCHETE" in the game */
+.strip { filter: var(--drop); transform: rotate(-1deg); width: fit-content; max-width: 100%; margin: 0 0 34px -6px; }
+.strip h2 {
+  background: #efedea; color: var(--red); text-transform: uppercase; letter-spacing: .05em;
+  font-size: clamp(22px, 3vw, 34px); padding: 18px 38px 16px 34px;
+  clip-path: polygon(0 14%, 5% 4%, 12% 10%, 21% 2%, 30% 9%, 41% 3%, 52% 8%, 63% 0, 74% 7%, 86% 2%, 94% 8%, 100% 3%, 98.6% 30%, 100% 52%, 98.8% 76%, 100% 93%, 91% 98%, 82% 91%, 70% 99%, 58% 93%, 46% 100%, 35% 94%, 24% 99%, 13% 92%, 5% 98%, .6% 90%, 1.4% 62%, 0 40%);
+}
+.paper { background: radial-gradient(120% 130% at 50% 40%, var(--paper) 40%, var(--paper-2)); color: var(--ink); border: 1px solid #000; box-shadow: 0 12px 26px rgba(0, 0, 0, .5); }
+.paper a { color: #85090f; }
+
+/* ---------- top bar ---------- */
+.bar { position: sticky; top: 0; z-index: 20; background: rgba(13, 11, 10, .96); border-bottom: 1px solid var(--line); }
+.bar .wrap { position: relative; width: min(1400px, 100% - 40px); display: flex; align-items: center; gap: 20px; height: var(--bar-h); }
+.studio-home { display: flex; flex: none; padding-right: 18px; border-right: 1px solid var(--line); }
+.studio-home img { display: block; height: 42px; width: auto; }
+.brand { display: flex; flex: none; }
+.brand img { display: block; height: 52px; width: auto; }
+.bar nav { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; flex: 1; }
+.bar nav::-webkit-scrollbar { display: none; }
+.bar nav a { color: var(--bone-2); text-decoration: none; font-size: 14px; white-space: nowrap; padding: 8px 9px 6px; border-bottom: 2px solid transparent; }
+.bar nav a:hover { color: #fff; }
+.bar nav a[aria-current] { color: #fff; border-bottom-color: var(--red-hi); }
+.bar-dl { display: flex; align-items: center; gap: 8px; flex: none; color: #fff; background: var(--red); text-decoration: none; white-space: nowrap; font-size: 14px; line-height: 1; padding: 11px 14px 10px; }
+.bar-dl:hover { background: #bd1f26; }
+.lang { position: relative; flex: none; }
+.lang-btn, .menu-btn { display: flex; align-items: center; gap: 7px; min-height: 38px; background: none; color: var(--bone); border: 1px solid var(--line); padding: 8px 10px; font: 14px/1 var(--type); cursor: pointer; }
+.lang-btn:hover, .menu-btn:hover, [aria-expanded="true"].lang-btn, [aria-expanded="true"].menu-btn { border-color: var(--bone-2); }
+.lang-menu { position: absolute; right: 0; top: calc(100% + 13px); margin: 0; padding: 6px; list-style: none; z-index: 30; width: 220px; max-height: min(70vh, 580px); overflow-y: auto; background: var(--night-2); border: 1px solid var(--line); box-shadow: 0 14px 30px rgba(0, 0, 0, .6); }
+.lang-menu[hidden] { display: none; }
+.lang-menu button { width: 100%; display: flex; justify-content: space-between; gap: 10px; background: none; border: 0; padding: 9px 11px; cursor: pointer; font: 15px/1.3 var(--type); color: var(--bone); text-align: left; }
+.lang-menu button span { font-size: 12px; color: var(--bone-2); }
+.lang-menu button:hover, .lang-menu button:focus-visible { background: #2a2521; outline: none; }
+.lang-menu button[aria-checked="true"] { background: var(--red); color: #fff; }
+.lang-menu button[aria-checked="true"] span { color: #fff; }
+
+/* ---------- hero: the newsroom, the logo and today's front page ---------- */
+.hero { position: relative; background: #0a0908 url("web/newsroom.webp") center top / cover; }
+.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(13, 11, 10, .25), rgba(13, 11, 10, .55) 60%, var(--night)); pointer-events: none; }
+.hero .wrap { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr minmax(0, 500px); gap: 56px; align-items: center; min-height: min(calc(100svh - var(--bar-h)), 820px); padding-block: 56px; }
+.hero-logo { display: block; width: min(100%, 560px); height: auto; margin-inline: auto; filter: drop-shadow(0 14px 30px rgba(0, 0, 0, .7)); }
+.front { padding: 18px 24px 26px; transform: rotate(1.4deg); }
+.mast { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; border-bottom: 2px solid var(--ink); padding-bottom: 8px; margin-bottom: 16px; }
+.mast h1 { font-size: 21px; }
+.mast span { font-size: 13px; color: var(--ink-2); white-space: nowrap; }
+.front .head { font-size: clamp(21px, 2.1vw, 26px); line-height: 1.3; text-align: center; margin-bottom: 18px; }
+.front img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: center 22%; border: 1px solid #000; }
+.front-photo { position: relative; margin-bottom: 20px; }
+.stamp { position: absolute; left: 10px; bottom: 14px; width: 37%; margin: 0; padding: 11px 9px 8px; transform: rotate(-6deg); background: #efedea; color: var(--red); border: 2px solid var(--red); outline: 1px solid var(--red); outline-offset: -6px; text-align: center; line-height: 1.2; }
+.stamp span { display: block; font-size: 17px; text-transform: uppercase; margin-bottom: 4px; }
+.stamp small { display: block; font-size: 13px; }
+@media (max-width: 480px) { .stamp { left: 4px; bottom: 9px; width: 39%; padding-inline: 8px; } .stamp span { font-size: 11.5px; } .stamp small { font-size: 12px; } }
+.btns { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn { display: inline-flex; align-items: center; gap: 9px; min-height: 46px; font: 16px/1.2 var(--type); text-decoration: none; cursor: pointer; color: #fff !important; background: var(--red); border: 1px solid var(--red); padding: 11px 17px 9px; transition: background .2s, transform .2s; }
+.btn:hover { background: #bd1f26; transform: translateY(-2px); }
+.btn small { font-size: 12px; opacity: .85; white-space: nowrap; }
+.btn.line { background: transparent; border-color: currentColor; color: var(--bone) !important; }
+.btn.line:hover { background: rgba(255, 255, 255, .08); }
+.paper .btn.line { color: var(--ink) !important; }
+.paper .btn.line:hover { background: rgba(0, 0, 0, .08); }
+
+/* ---------- reveal on scroll ---------- */
+[data-reveal] { transition: opacity .6s ease, translate .6s ease; transition-delay: calc(var(--i, 0) * 70ms); }
+.js [data-reveal]:not(.in) { opacity: 0; translate: 0 26px; }
+
+/* ---------- about ---------- */
+.cols { display: grid; grid-template-columns: 370px 1fr; gap: 52px; align-items: start; }
+.cols > *, .story > * { min-width: 0; }
+.facts { position: relative; padding: 26px 26px 28px; transform: rotate(-.7deg); }
+.facts dl { margin: 0; }
+.facts dt { font-size: 13px; color: var(--ink-2); margin-top: 13px; }
+.facts dt:first-child { margin-top: 0; }
+.facts dd { margin: 0; line-height: 1.45; overflow-wrap: anywhere; }
+.lead { font-size: clamp(20px, 2.1vw, 25px); line-height: 1.5; color: #fff; }
+.copy { display: inline-flex; align-items: center; gap: 7px; min-height: 34px; cursor: pointer; font: 13px/1 var(--type); color: inherit; background: none; border: 1px solid currentColor; padding: 8px 11px 7px; }
+.copy:hover { background: rgba(128, 128, 128, .22); }
+.copy .i { width: 14px; height: 14px; }
+.copy .ok, .copy.copied .idle { display: none; }
+.copy.copied .ok { display: inline; }
+.facts .copy { position: absolute; top: 20px; right: 20px; }
+.short { margin-top: 34px; padding: 22px 24px; border: 1px solid var(--line); background: var(--night-2); }
+.short h3 { font-size: 19px; margin-bottom: 10px; }
+
+/* ---------- trailer ---------- */
+.section-head { display: flex; justify-content: space-between; align-items: center; gap: 12px 24px; flex-wrap: wrap; margin-bottom: 34px; }
+.section-head .strip { margin-bottom: 0; }
+.hint { color: var(--bone-2); font-size: 15px; margin: 0 0 24px; }
+.video { border: 1px solid #000; box-shadow: 0 16px 40px rgba(0, 0, 0, .6); background: #000; }
+.video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+
+/* ---------- how it plays ---------- */
+.features { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.feature { padding: 26px 22px; }
+:nth-child(odd) > .feature { transform: rotate(-.8deg); }
+:nth-child(even) > .feature { transform: rotate(.7deg) translateY(8px); }
+.feature h3 { font-size: 20px; text-align: center; padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--ink); }
+.feature p { margin: 0; font-size: 16px; line-height: 1.6; }
+
+/* ---------- media ---------- */
+.grid { display: grid; gap: 22px; grid-template-columns: repeat(3, 1fr); }
+.tile { display: block; text-decoration: none; color: inherit; }
+.tile figure { margin: 0; height: 100%; background: var(--night-2); border: 1px solid var(--line); transition: border-color .2s; }
+.tile:hover figure { border-color: var(--bone-2); }
+.tile .media { overflow: hidden; aspect-ratio: 16 / 9; background: #000; }
+.tile img, .tile video { display: block; width: 100%; height: 100%; object-fit: cover; transition: scale .5s ease; }
+.tile:hover img { scale: 1.03; }
+.tile figcaption { padding: 11px 13px 9px; font-size: 14px; line-height: 1.4; display: flex; justify-content: space-between; gap: 12px; }
+.tile figcaption span:last-child { color: var(--bone-2); white-space: nowrap; }
+@media (min-width: 1000px) {
+  #shot-grid .tile:first-child { grid-area: span 2 / span 2; }
+  #shot-grid .tile:first-child figure { display: flex; flex-direction: column; }
+  #shot-grid .tile:first-child .media { flex: 1; aspect-ratio: auto; min-height: 0; }
+}
+.photos { margin-top: 24px; grid-template-columns: repeat(4, 1fr); }
+.photos .media { aspect-ratio: 3 / 4; min-height: 100%; }
+.photos .tile:first-child { grid-area: span 2 / span 2; }
+.photos .tile:first-child .media { height: 100%; aspect-ratio: auto; }
+.photos figcaption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.sub { font-size: 24px; margin: 52px 0 8px; }
+.legends { display: grid; gap: 26px 24px; grid-template-columns: repeat(4, 1fr); }
+.legend { display: block; padding: 10px 10px 0; text-decoration: none; transition: transform .25s; }
+:nth-child(3n+1) > .legend { transform: rotate(-1.3deg); }
+:nth-child(3n+2) > .legend { transform: rotate(.9deg); }
+:nth-child(n) > .legend:hover { transform: rotate(0) translateY(-5px); }
+.paper.legend { color: var(--ink); }
+.legend img { display: block; width: 100%; aspect-ratio: 8 / 7; object-fit: cover; background: #c8c8c8; border: 1px solid #000; }
+.legend span { display: block; text-align: center; font-size: 16px; line-height: 1.35; padding: 12px 4px 11px; }
+
+/* ---------- history and team ---------- */
+.story { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+.timeline { list-style: none; margin: 0; padding: 4px 0 4px 26px; border-left: 1px solid var(--bone-2); }
+.timeline li { position: relative; padding: 0 0 22px; }
+.timeline li:last-child { padding-bottom: 0; }
+.timeline li::before { content: ""; position: absolute; left: -32px; top: 9px; width: 11px; height: 11px; background: var(--red); }
+.timeline span { display: block; }
+.tl-date { font-size: 14px; color: var(--bone-2); }
+.credits { padding: 30px 34px; }
+.credits ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; }
+.credits li { border-bottom: 1px solid rgba(26, 23, 21, .45); padding: 14px 0 11px; }
+.credits li a { display: block; font-size: 20px; line-height: 1.35; }
+.credits li span { color: var(--ink-2); font-size: 16px; }
+.badd { padding-top: 30px; }
+.badd h3 { font-size: 19px; }
+.badd .sum { font-size: clamp(21px, 3vw, 32px); line-height: 1.35; margin: 6px 0 12px; }
+.badd .sum b { font-weight: 400; color: var(--red); }
+.badd-links { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 18px; margin: 0; }
+.badd-links a { padding: 4px 0; }
+
+/* ---------- art and logos ---------- */
+.assets { display: grid; gap: 22px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.tile .media.pad { padding: 18px; display: grid; place-items: center; }
+.tile .media.pad img { object-fit: contain; min-height: 0; }
+.tile .media.light { background: #e4e1db; }
+
+/* ---------- contact ---------- */
+.contact { text-align: center; }
+.contact .strip { margin-inline: auto; }
+.contact p { max-width: 720px; margin-inline: auto; }
+.mail-row { display: flex; justify-content: center; align-items: center; gap: 14px; flex-wrap: wrap; margin: 4px 0 28px; }
+.mail { font-size: clamp(21px, 3.4vw, 34px); color: #fff; overflow-wrap: anywhere; }
+.contact .btns { justify-content: center; margin-top: 30px; }
+footer { padding: 24px 20px 32px; text-align: center; color: var(--bone-2); font-size: 14px; }
+
+/* ---------- lightbox ---------- */
+.lb { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: transparent; color: #fff; overflow: hidden; }
+.lb::backdrop { background: rgba(5, 4, 4, .94); }
+.lb[open] { display: grid; grid-template-columns: 76px 1fr 76px; align-items: center; }
+.lb figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 64px 0 24px; }
+.lb img { max-width: 100%; max-height: calc(100dvh - 170px); border: 1px solid var(--line); }
+.lb figcaption { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; justify-content: center; }
+.lb-count { color: var(--bone-2); font-size: 14px; }
+.lb-nav, .lb-close { width: 48px; height: 48px; display: grid; place-items: center; cursor: pointer; justify-self: center; background: var(--night-2); color: #fff; border: 1px solid var(--bone-2); }
+.lb-nav:hover, .lb-close:hover { background: var(--red); }
+.lb-close { position: absolute; top: 12px; right: 14px; }
+
+/* ---------- small screens ---------- */
+/* When the section links do not fit on one row (phones, languages with long names) they fold behind the menu button. */
+.menu-btn { display: none; }
+html.nav-fold .menu-btn { display: flex; }
+html.nav-fold .brand { margin-right: auto; }
+html.nav-fold .bar nav { display: none; position: absolute; right: 0; top: calc(100% + 1px); z-index: 30; flex-direction: column; width: 240px; padding: 6px; background: var(--night-2); border: 1px solid var(--line); box-shadow: 0 14px 30px rgba(0, 0, 0, .6); }
+html.nav-fold .bar nav.open { display: flex; }
+html.nav-fold .bar nav a { font-size: 16px; padding: 10px 12px 8px; border-bottom: 0; color: var(--bone); }
+html.nav-fold .bar nav a:hover, html.nav-fold .bar nav a:focus-visible { background: #2a2521; outline: none; }
+html.nav-fold .bar nav a[aria-current] { background: var(--red); color: #fff; }
+@media (max-width: 1100px) { .features { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 999px) { .grid:not(.photos) { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 900px) {
+  .bar .wrap { gap: 10px; }
+  .studio-home { padding-right: 10px; }
+  .studio-home img { height: 34px; }
+  .brand img { height: 42px; }
+  .hero .wrap { grid-template-columns: minmax(0, 1fr); gap: 30px; min-height: 0; padding-block: 34px 56px; justify-items: center; }
+  .hero-logo { width: min(78%, 380px); }
+  .cols, .story { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  section { padding: 66px 0; }
+  .legends { grid-template-columns: 1fr 1fr; gap: 18px 16px; }
+  .photos { grid-template-columns: 1fr 1fr; gap: 14px; }
+  .photos .tile:first-child .media { height: auto; aspect-ratio: 3 / 4; }
+  .lb[open] { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr auto; }
+  .lb figure { grid-column: 1 / -1; grid-row: 1; padding: 64px 10px 0; }
+  .lb-nav { grid-row: 2; margin: 10px 0 24px; }
+}
+@media (max-width: 640px) {
+  .grid:not(.photos), .features, .credits ul { grid-template-columns: minmax(0, 1fr); }
+  .credits { padding: 18px 20px 24px; }
+  .front { padding: 16px 18px 22px; }
+}
+@media (max-width: 440px) {
+  .bar-dl span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .bar-dl { padding: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .js [data-reveal]:not(.in) { opacity: 1; translate: none; }
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 3v12M6.5 10l5.5 5.5 5.5-5.5M4 20h16"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.14v13.72L19 12z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12"/><path d="M4 16V4h12"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.8 3.9 6 3.9 9.5s-1.3 6.7-3.9 9.5c-2.6-2.8-3.9-6-3.9-9.5S9.4 5.3 12 2.5z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+</svg>
+<a class="skip" href="#about" data-i18n="ui.skip">Skip to content</a>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="studio-home" href="/" title="devilsclub.com.br" data-i18n-attr="aria-label:ui.home" aria-label="Devil's Club website"><img src="web/studio_logo_bar.png" width="153" height="96" alt=""></a>
+    <a class="brand" href="#top"><img src="web/logo_bar.webp" width="146" height="110" alt="Entrelinhas"></a>
+    <nav id="sections-nav" data-i18n-attr="aria-label:ui.sections" aria-label="Sections">
+      <a href="#about" data-i18n="nav.about">Factsheet</a>
+      <a href="#trailer" data-i18n="nav.trailer">Trailer</a>
+      <a href="#features" data-i18n="features.h">Features</a>
+      <a href="#legends" data-i18n="legends.h">The legends</a>
+      <a href="#history" data-i18n="nav.history">History</a>
+      <a href="#team" data-i18n="nav.team">Team</a>
+      <a href="#screenshots" data-i18n="nav.shots">Screenshots</a>
+      <a href="#art" data-i18n="nav.art">Art &amp; logos</a>
+      <a href="#contact" data-i18n="nav.contact">Contact</a>
+    </nav>
+    <a class="bar-dl" href="download/Entrelinhas_PressKit.zip" download data-i18n-attr="title:btn.download" title="Download everything"><svg class="i" aria-hidden="true"><use href="#i-dl"/></svg><span data-i18n="ui.dlShort">Download</span></a>
+    <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="sections-nav" data-i18n-attr="aria-label:ui.sections" aria-label="Sections"><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg></button>
+    <div class="lang">
+      <button type="button" class="lang-btn" id="lang-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="lang-menu" data-i18n-attr="aria-label:ui.lang" aria-label="Language"><svg class="i" aria-hidden="true"><use href="#i-globe"/></svg><span id="lang-code">EN</span></button>
+      <ul class="lang-menu" id="lang-menu" role="menu" hidden></ul>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="hero" id="top">
+  <div class="wrap">
+    <img class="hero-logo" src="web/logo.webp" width="823" height="621" alt="Entrelinhas" fetchpriority="high">
+    <div class="front paper">
+      <div class="mast"><h1>Entrelinhas · <span data-i18n="hero.badge" style="all:unset">Press kit</span></h1><span data-year>1972</span></div>
+      <p class="head" data-i18n="hero.tagline">Hide the resistance's messages in urban legend headlines. Brazil, 1972.</p>
+      <div class="front-photo">
+        <img src="web/legend_bathroom_blonde.webp" width="560" height="499" alt="">
+        <p class="stamp"><span data-i18n="award.stamp">Game jam winner</span><small data-i18n="award.days">Made in 3 days</small></p>
+      </div>
+      <div class="btns">
+        <a class="btn" href="download/Entrelinhas_PressKit.zip" download><svg class="i" aria-hidden="true"><use href="#i-dl"/></svg><span data-i18n="btn.download">Download everything</span> <small>.zip · 19 MB</small></a>
+        <a class="btn line" href="#trailer"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg><span data-i18n="btn.watch">Watch trailer</span></a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="about">
+  <div class="wrap cols">
+    <aside class="facts paper" data-reveal>
+      <button type="button" class="copy" data-copy="#facts-list"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg><span class="idle" data-i18n="ui.copy">Copy</span><span class="ok" data-i18n="ui.copied">Copied!</span></button>
+      <dl id="facts-list">
+        <dt data-i18n="fact.dev">Developer</dt>
+        <dd>Devil's Club</dd>
+        <dt data-i18n="fact.based">Based in</dt>
+        <dd data-i18n="fact.based.v">Brazil</dd>
+        <dt data-i18n="fact.release">Release date</dt>
+        <dd data-month="2026-07" data-long>July 2026</dd>
+        <dt data-i18n="fact.award">Award</dt>
+        <dd data-i18n="fact.award.v">Winner of SENAC's 2026 game jam</dd>
+        <dt data-i18n="fact.platform">Platform</dt>
+        <dd>Windows</dd>
+        <dt data-i18n="fact.price">Price</dt>
+        <dd data-i18n="fact.price.v">Free</dd>
+        <dt data-i18n="fact.genre">Genre</dt>
+        <dd data-i18n="fact.genre.v">Puzzle · single-player</dd>
+        <dt data-i18n="fact.langs">Languages</dt>
+        <dd data-i18n="fact.langs.v">Brazilian Portuguese only</dd>
+        <dt data-i18n="fact.controls">Controls</dt>
+        <dd data-i18n="fact.controls.v">Mouse, keyboard or controller</dd>
+        <dt data-i18n="fact.engine">Engine</dt>
+        <dd>Unity</dd>
+        <dt data-i18n="fact.press">Press contact</dt>
+        <dd><a href="mailto:press@devilsclub.com.br">press@devilsclub.com.br</a></dd>
+        <dt>itch.io</dt>
+        <dd><a href="https://devilmaydev.itch.io/entrelinhas" target="_blank" rel="noopener">devilmaydev.itch.io/entrelinhas</a></dd>
+        <dt>Instagram</dt>
+        <dd><a href="https://www.instagram.com/devilsclubgamestudio/" target="_blank" rel="noopener">@devilsclubgamestudio</a></dd>
+      </dl>
+    </aside>
+    <div>
+      <div class="strip" data-reveal><h2 data-i18n="about.h">About the game</h2></div>
+      <div id="about-copy" data-reveal>
+        <p class="lead" data-i18n="about.lead">Brazil, 1972. You put together a newspaper under censorship, and the resistance needs your front page.</p>
+        <p data-i18n="about.p1">Every edition starts with an envelope. Inside are the code words you have to get onto the streets, and you have 10 seconds to memorize them. Then you pick one of three urban legends and build its headline, with the message hidden inside.</p>
+        <p data-i18n="about.p2">If the whole code gets through, the resistance grows stronger. If the headline doesn't fit the story, the censor gets suspicious. “Entrelinhas” is Portuguese for “between the lines”.</p>
+      </div>
+      <button type="button" class="copy" data-copy="#about-copy" data-reveal><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg><span class="idle" data-i18n="ui.copyText">Copy text</span><span class="ok" data-i18n="ui.copied">Copied!</span></button>
+      <div class="short" data-reveal>
+        <h3 data-i18n="about.shortH">Short description</h3>
+        <p id="short-copy" data-i18n="about.short">Entrelinhas is a free puzzle game set in Brazil in 1972. Put together a censored newspaper and hide the resistance's messages in the headlines of urban legends, without raising the censor's suspicion. Made in three days, it won SENAC's 2026 game jam.</p>
+        <button type="button" class="copy" data-copy="#short-copy"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg><span class="idle" data-i18n="ui.copyText">Copy text</span><span class="ok" data-i18n="ui.copied">Copied!</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="trailer" class="desk">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="strip" data-reveal><h2 data-i18n="nav.trailer">Trailer</h2></div>
+      <a class="btn line" data-reveal href="download/video/entrelinhas_trailer_1080p.mp4" download><svg class="i" aria-hidden="true"><use href="#i-dl"/></svg><span data-i18n="ui.dlShort">Download</span> <small>MP4 · 1080p · 6 MB</small></a>
+    </div>
+    <div class="video" data-reveal>
+      <video controls playsinline preload="none" poster="web/keyart.webp" width="1280" height="720" src="web/trailer_720p.mp4" data-i18n-attr="aria-label:trailer.play" aria-label="Play the Entrelinhas trailer"></video>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <div class="strip" data-reveal><h2 data-i18n="features.h">Features</h2></div>
+    <div class="features">
+      <div data-reveal><article class="feature paper"><h3 data-i18n="feat.code.h">Ten seconds to memorize</h3><p data-i18n="feat.code.p">The code words appear once, in a letter. Then they are gone.</p></article></div>
+      <div data-reveal><article class="feature paper"><h3 data-i18n="feat.head.h">One headline, two readers</h3><p data-i18n="feat.head.p">Subject, verb, place and detail. The resistance looks for the code. The censor looks for whatever doesn't fit.</p></article></div>
+      <div data-reveal><article class="feature paper"><h3 data-i18n="feat.legends.h">21 urban legends</h3><p data-i18n="feat.legends.p">Stories Brazilians have really told each other, from the Bathroom Blonde to the Varginha ET.</p></article></div>
+      <div data-reveal><article class="feature paper"><h3 data-i18n="feat.ends.h">Three endings</h3><p data-i18n="feat.ends.p">The city learns to read between the lines, the resistance goes silent, or you vanish from the newsroom.</p></article></div>
+    </div>
+  </div>
+</section>
+
+<section id="legends" class="desk">
+  <div class="wrap">
+    <div class="strip" data-reveal><h2 data-i18n="legends.h">The legends</h2></div>
+    <p class="hint" data-reveal data-i18n="legends.hint">Eight of the game's 21 illustrations. Click to open the PNG.</p>
+    <div class="legends" id="legend-grid"></div>
+  </div>
+</section>
+
+<section id="history">
+  <div class="wrap">
+    <div class="strip" data-reveal><h2 data-i18n="nav.history">History</h2></div>
+    <div class="story">
+      <div data-reveal>
+        <p class="lead" data-i18n="history.lead">Made in three days. Winner of SENAC's 2026 game jam.</p>
+        <p data-i18n="history.p1">In 1972 Brazil was under a military dictatorship, and newspapers were censored. Entrelinhas puts that newsroom together with the urban legends Brazilians grew up hearing.</p>
+        <p data-i18n="history.p2">The theme of the jam was Brazilian Myths. Four people made the game and signed it as BADD, the name on the title art.</p>
+      </div>
+      <ol class="timeline" data-reveal>
+        <li><span class="tl-date">2026</span><span data-i18n="tl.jam">Made in three days and winner of SENAC's game jam</span></li>
+        <li><span class="tl-date" data-month="2026-07">Jul 2026</span><span data-i18n="tl.release">Release on itch.io</span></li>
+        <li><span class="tl-date">BGS 2026</span><span data-i18n="tl.bgs">Shown at Brasil Game Show with SENAC</span></li>
+        <li><span class="tl-date" data-month="2026-12">Dec 2026</span><span data-i18n="tl.v11">Version 1.1.0</span></li>
+      </ol>
+    </div>
+    <h3 class="sub" data-i18n="bgs.h">At BGS 2026</h3>
+    <p data-i18n="bgs.p">The team took Entrelinhas to Brasil Game Show with SENAC, after winning the jam.</p>
+    <div class="grid photos" id="bgs-grid"></div>
+  </div>
+</section>
+
+<section id="team" class="desk">
+  <div class="wrap">
+    <div class="strip" data-reveal><h2 data-i18n="nav.team">Team</h2></div>
+    <div class="credits paper" data-reveal>
+      <ul>
+        <li><a href="https://www.linkedin.com/in/devilmaydev/" target="_blank" rel="noopener">Fabio Ferro</a><span data-i18n="role.fabio">Programming and game design</span></li>
+        <li><a href="https://www.linkedin.com/in/daniela-graciani-6537983b3/" target="_blank" rel="noopener">Daniela Marochitte Graciani</a><span data-i18n="role.daniela">Game design</span></li>
+        <li><a href="https://www.linkedin.com/in/bianca-alves-4932b02b0/" target="_blank" rel="noopener">Bianca Alves</a><span data-i18n="role.bianca">Art and sound</span></li>
+        <li><a href="https://www.linkedin.com/in/ana-hidifira-6009272b5/" target="_blank" rel="noopener">Ani Kaori</a><span data-i18n="role.ani">Art</span></li>
+      </ul>
+      <div class="badd">
+        <h3 data-i18n="badd.h">Why BADD?</h3>
+        <p class="sum"><b>BA</b>RM Studio + <b>D</b>evil's Club + <b>D</b>aniela</p>
+        <p data-i18n="badd.p">BARM Studio is the studio of Bianca Alves and Ani Kaori. Devil's Club is Fabio Ferro's studio.</p>
+        <p class="badd-links"><span>BARM Studio:</span>
+          <a href="https://barm-studio.itch.io/" target="_blank" rel="noopener">itch.io</a>
+          <a href="https://www.instagram.com/barm.studio_/" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://www.tiktok.com/@barm.studio_" target="_blank" rel="noopener">TikTok</a>
+          <a href="https://www.youtube.com/@BarmStudio" target="_blank" rel="noopener">YouTube</a>
+          <a href="https://x.com/Barm_Studio" target="_blank" rel="noopener">X</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="screenshots">
+  <div class="wrap">
+    <div class="strip" data-reveal><h2 data-i18n="nav.shots">Screenshots</h2></div>
+    <p class="hint" data-reveal data-i18n="shots.hint">Click to enlarge and download the full-resolution PNG.</p>
+    <div class="grid" id="shot-grid"></div>
+    <h3 class="sub">GIFs</h3>
+    <p class="hint" data-i18n="gifs.hint">720 px, ready for social posts. Click to open the file.</p>
+    <div class="grid" id="gif-grid"></div>
+  </div>
+</section>
+
+<section id="art" class="desk">
+  <div class="wrap">
+    <div class="strip" data-reveal><h2 data-i18n="nav.art">Art &amp; logos</h2></div>
+    <div class="assets" id="art-grid"></div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div class="strip" data-reveal><h2 data-i18n="nav.contact">Contact</h2></div>
+    <p data-reveal data-i18n="contact.p">Interviews and questions:</p>
+    <div class="mail-row" data-reveal>
+      <a class="mail" id="press-mail" href="mailto:press@devilsclub.com.br">press@devilsclub.com.br</a>
+      <button type="button" class="copy" data-copy="#press-mail"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg><span class="idle" data-i18n="ui.copy">Copy</span><span class="ok" data-i18n="ui.copied">Copied!</span></button>
+    </div>
+    <p data-reveal data-i18n="contact.usage">All images, GIFs, logos and videos here can be used freely in coverage of Entrelinhas. Monetizing videos and streams of the game is allowed.</p>
+    <div class="btns" data-reveal>
+      <a class="btn" href="download/Entrelinhas_PressKit.zip" download><svg class="i" aria-hidden="true"><use href="#i-dl"/></svg><span data-i18n="btn.download">Download everything</span> <small>.zip · 19 MB</small></a>
+      <a class="btn line" href="https://devilmaydev.itch.io/entrelinhas" target="_blank" rel="noopener" data-i18n="btn.itch">Play on itch.io</a>
+      <a class="btn line" href="https://www.instagram.com/devilsclubgamestudio/" target="_blank" rel="noopener">Instagram</a>
+      <a class="btn line" href="/">devilsclub.com.br</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>© 2026 Devil's Club · Entrelinhas · <a href="/">devilsclub.com.br</a></footer>
+
+<dialog class="lb" id="lightbox" data-i18n-attr="aria-label:nav.shots" aria-label="Screenshots">
+  <button type="button" class="lb-close" data-i18n-attr="aria-label:ui.close" aria-label="Close"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
+  <button type="button" class="lb-nav" data-step="-1" data-i18n-attr="aria-label:ui.prev" aria-label="Previous"><svg class="i" aria-hidden="true"><use href="#i-prev"/></svg></button>
+  <figure>
+    <img alt="">
+    <figcaption><span class="lb-cap"></span><span class="lb-count"></span>
+      <a class="btn" href="download/screenshots/entrelinhas_01_choose_your_story.png" download><svg class="i" aria-hidden="true"><use href="#i-dl"/></svg><span data-i18n="ui.dlShort">Download</span></a>
+    </figcaption>
+  </figure>
+  <button type="button" class="lb-nav" data-step="1" data-i18n-attr="aria-label:ui.next" aria-label="Next"><svg class="i" aria-hidden="true"><use href="#i-next"/></svg></button>
+</dialog>
+
+<script>
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const root = document.documentElement;
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- grids (captions are translated by key) ---------- */
+const SHOTS = [
+  ["01_choose_your_story", "shot.choose", "Choose your story"],
+  ["02_code_words", "shot.code", "The code words"],
+  ["03_build_the_headline", "shot.build", "Build the headline"],
+  ["04_ready_to_publish", "shot.publish", "Ready to publish"],
+  ["05_next_day_paper", "shot.paper", "The next day's paper"],
+  ["06_contact_reply", "shot.reply", "The contact's reply"],
+];
+const GIFS = [
+  ["01_code_words", "shot.code", "The code words", "02_code_words"],
+  ["02_build_the_headline", "shot.build", "Build the headline", "03_build_the_headline"],
+  ["03_front_pages", "gif.pages", "Front pages", "05_next_day_paper"],
+];
+const LEGENDS = [
+  ["bathroom_blonde", "lg.blonde", "The Bathroom Blonde"], ["varginha_et", "lg.et", "The Varginha ET"],
+  ["black_opala", "lg.opala", "The Black Opala"], ["devil_baby", "lg.baby", "The Devil Baby"],
+  ["roadside_bride", "lg.bride", "The Roadside Bride"], ["clown_van", "lg.kombi", "The Clown Van"],
+  ["midnight_phone", "lg.phone", "The Late-Night Phone Call"], ["chupacabra", "lg.chupa", "The Chupacabra"],
+];
+const ART = [
+  ["key_art/entrelinhas_key_art_1920x1080.png", "keyart.webp", "", "art.key", "Key art", "1920 × 1080"],
+  ["key_art/entrelinhas_banner_1920x740.png", "banner.webp", "", "art.banner", "Banner", "1920 × 740"],
+  ["key_art/entrelinhas_cover_630x500.png", "cover.webp", "", "art.cover", "itch.io cover", "630 × 500"],
+  ["logos/entrelinhas_logo_transparent.png", "logo.webp", "pad light", "art.logoT", "Logo · transparent PNG", ""],
+  ["logos/entrelinhas_logo_on_dark.png", "logo.webp", "pad", "art.logoDark", "Logo · dark background", ""],
+  ["logos/devils_club_logo_white_transparent.png", "studio_logo.png", "pad", "art.studioWhite", "Devil's Club · white letters", ""],
+  ["logos/devils_club_logo_black_transparent.png", "studio_logo_black.png", "pad light", "art.studioBlack", "Devil's Club · black letters", ""],
+];
+// BGS photos: download/bgs/entrelinhas_bgs_<id>.jpg with a light 3:4 web/bgs_<id>.webp. The first one is shown large.
+const BGS = ["01", "02", "03", "04", "05"];
+const tile = (href, cls, media, key, en, right) =>
+  `<a class="tile" href="${href}" data-reveal><figure><div class="media ${cls}">${media}</div>` +
+  `<figcaption><span data-i18n="${key}">${en}</span><span>${right}</span></figcaption></figure></a>`;
+const pic = src => `<img loading="lazy" decoding="async" src="web/${src}" alt="">`;
+$("#shot-grid").innerHTML = SHOTS.map(([id, key, en]) => tile(`download/screenshots/entrelinhas_${id}.png`, "", pic(`shot_${id}.webp`), key, en, "PNG")).join("");
+$("#bgs-grid").innerHTML = BGS.map(id => tile(`download/bgs/entrelinhas_bgs_${id}.jpg`, "", pic(`bgs_${id}.webp`), "bgs.alt", "Visitors playing Entrelinhas at SENAC's booth, BGS 2026", "JPG")).join("");
+// The page shows light MP4 loops; the link opens the GIF. Loops load only near the viewport.
+$("#gif-grid").innerHTML = GIFS.map(([id, key, en, poster]) => tile(`download/gifs/entrelinhas_${id}.gif`, "",
+  `<video muted loop playsinline preload="none" poster="web/shot_${poster}.webp" data-src="web/clip_${id}.mp4" aria-hidden="true"></video>`, key, en, "GIF")).join("");
+$("#legend-grid").innerHTML = LEGENDS.map(([id, key, en]) =>
+  `<div data-reveal><a class="legend paper" href="download/legends/entrelinhas_legend_${id}.png">${pic(`legend_${id}.webp`)}<span data-i18n="${key}">${en}</span></a></div>`).join("");
+$("#art-grid").innerHTML = ART.map(([file, src, cls, key, en, right]) => tile("download/" + file, cls, pic(src), key, en, right)).join("");
+
+/* ---------- languages ---------- */
+// [value saved in devilsclub-lang, short code, native name, html lang]
+const LANGS = [
+  ["en", "EN", "English", "en"], ["pt-BR", "PT", "Português", "pt-BR"], ["es", "ES", "Español", "es"],
+  ["fr", "FR", "Français", "fr"], ["de", "DE", "Deutsch", "de"], ["it", "IT", "Italiano", "it"],
+  ["pl", "PL", "Polski", "pl"], ["ru", "RU", "Русский", "ru"], ["tr", "TR", "Türkçe", "tr"],
+  ["zh", "简", "简体中文", "zh-CN"], ["zh-TW", "繁", "繁體中文", "zh-TW"], ["ko", "KO", "한국어", "ko"],
+  ["ja", "JA", "日本語", "ja"], ["th", "TH", "ไทย", "th"],
+];
+const DEFAULTS = new WeakMap();
+const dicts = { en: {} };
+
+function applyDict(dict) {
+  $$("[data-i18n], [data-i18n-attr]").forEach(el => {
+    const pairs = (el.dataset.i18nAttr || "").split(";").filter(Boolean).map(p => p.split(":"));
+    let d = DEFAULTS.get(el);
+    if (!d) DEFAULTS.set(el, d = { text: el.textContent, attrs: Object.fromEntries(pairs.map(([a]) => [a, el.getAttribute(a)])) });
+    if (el.dataset.i18n) el.textContent = dict[el.dataset.i18n] ?? d.text;
+    pairs.forEach(([a, k]) => el.setAttribute(a, dict[k] ?? d.attrs[a]));
+  });
+}
+function dates(htmlLang) {
+  $$("[data-month]").forEach(el => {
+    const [y, m] = el.dataset.month.split("-").map(Number);
+    el.textContent = new Intl.DateTimeFormat(htmlLang, { month: "long" in el.dataset ? "long" : "short", year: "numeric" }).format(new Date(y, m - 1, 15));
+  });
+}
+function setLang(next) {
+  const meta = LANGS.find(l => l[0] === next) || LANGS[0];
+  const load = dicts[meta[0]] ? Promise.resolve(dicts[meta[0]])
+    : fetch(`web/i18n/${meta[0]}.json`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => (dicts[meta[0]] = d));
+  return load.catch(() => { console.warn("i18n: missing", meta[0]); return null; }).then(dict => {
+    const m = dict ? meta : LANGS[0];
+    applyDict(dict || {});
+    root.lang = m[3];
+    root.dataset.lang = m[0];
+    $("#lang-code").textContent = m[1];
+    $$("#lang-menu button").forEach(b => b.setAttribute("aria-checked", String(b.dataset.set === m[0])));
+    dates(m[3]);
+    fitBar();
+    if (dict) try { localStorage.setItem("devilsclub-lang", m[0]); } catch (e) {}
+    root.classList.remove("i18n-wait");
+  });
+}
+
+const langBtn = $("#lang-btn"), langMenu = $("#lang-menu"), barNav = $(".bar nav"), menuBtn = $("#menu-btn");
+langMenu.innerHTML = LANGS.map(([v, code, name, hl]) =>
+  `<li role="none"><button type="button" role="menuitemradio" aria-checked="false" data-set="${v}" lang="${hl}">${name}<span>${code}</span></button></li>`).join("");
+function toggleMenu(open) {
+  langMenu.hidden = !open;
+  langBtn.setAttribute("aria-expanded", String(open));
+  if (open) { toggleNav(false); ($("[aria-checked=true]", langMenu) || $("button", langMenu)).focus(); }
+}
+function toggleNav(open) {
+  barNav.classList.toggle("open", open);
+  menuBtn.setAttribute("aria-expanded", String(open));
+  if (open) { toggleMenu(false); ($("[aria-current]", barNav) || $("a", barNav)).focus(); }
+}
+langBtn.addEventListener("click", () => toggleMenu(langMenu.hidden));
+menuBtn.addEventListener("click", () => toggleNav(!barNav.classList.contains("open")));
+langMenu.addEventListener("click", e => {
+  const b = e.target.closest("button[data-set]");
+  if (!b) return;
+  setLang(b.dataset.set);
+  toggleMenu(false);
+  langBtn.focus();
+});
+barNav.addEventListener("click", e => { if (e.target.closest("a")) toggleNav(false); });
+const menuKeys = (box, sel, isOpen, close, btn) => box.addEventListener("keydown", e => {
+  if (!isOpen()) return;
+  const items = $$(sel, box), i = items.indexOf(document.activeElement), step = { ArrowDown: 1, ArrowUp: -1 }[e.key];
+  if (step) { e.preventDefault(); items[(i + step + items.length) % items.length].focus(); }
+  if (e.key === "Escape") { close(); btn.focus(); }
+});
+menuKeys(langMenu, "button", () => !langMenu.hidden, () => toggleMenu(false), langBtn);
+menuKeys(barNav, "a", () => barNav.classList.contains("open"), () => toggleNav(false), menuBtn);
+document.addEventListener("click", e => {
+  if (!langMenu.hidden && !e.target.closest(".lang")) toggleMenu(false);
+  if (barNav.classList.contains("open") && !e.target.closest("#sections-nav, #menu-btn")) toggleNav(false);
+});
+
+/* Fold the section links into the menu button when they would not fit beside the logos. */
+function fitBar() {
+  const wasOpen = barNav.classList.contains("open");
+  root.classList.remove("nav-fold");
+  const fold = innerWidth <= 900 || barNav.scrollWidth > barNav.clientWidth + 1;
+  root.classList.toggle("nav-fold", fold);
+  if (!fold && wasOpen) toggleNav(false);
+}
+let fitQueued = false;
+addEventListener("resize", () => {
+  if (fitQueued) return;
+  fitQueued = true;
+  requestAnimationFrame(() => { fitBar(); fitQueued = false; });
+});
+document.fonts && document.fonts.ready.then(fitBar);
+
+setLang(root.dataset.lang);
+
+/* ---------- reveal on scroll, staggered within each group ---------- */
+const revealables = $$("[data-reveal]");
+if (!reduceMotion && "IntersectionObserver" in window) {
+  const ro = new IntersectionObserver(entries => entries.forEach(({ target, isIntersecting }) => {
+    if (!isIntersecting) return;
+    target.classList.add("in");
+    ro.unobserve(target);
+  }), { rootMargin: "0px 0px -6% 0px" });
+  revealables.forEach(el => {
+    const group = [...el.parentElement.children].filter(c => c.hasAttribute("data-reveal"));
+    el.style.setProperty("--i", Math.min(group.indexOf(el), 5));
+    ro.observe(el);
+  });
+} else {
+  revealables.forEach(el => el.classList.add("in"));
+}
+
+/* ---------- active section in the menu ---------- */
+const navLinks = $$("a", barNav);
+const spy = new IntersectionObserver(entries => entries.forEach(e => {
+  if (e.isIntersecting) navLinks.forEach(a => a.toggleAttribute("aria-current", a.hash === "#" + e.target.id));
+}), { rootMargin: "-40% 0px -55% 0px" });
+$$("#top, main > section").forEach(el => spy.observe(el));
+
+/* ---------- GIF loops ---------- */
+const io = new IntersectionObserver(entries => entries.forEach(({ target: v, isIntersecting }) => {
+  if (reduceMotion) return;
+  if (isIntersecting) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); }
+  else if (v.src) v.pause();
+}), { rootMargin: "200px 0px" });
+$$("#gif-grid video").forEach(v => io.observe(v));
+
+/* ---------- screenshot lightbox ---------- */
+const lb = $("#lightbox"), lbImg = $("img", lb), galleries = ["#shot-grid", "#bgs-grid"].map(s => $$(s + " .tile"));
+let shotTiles = galleries[0], shotIndex = 0;
+function showShot(i) {
+  shotIndex = (i + shotTiles.length) % shotTiles.length;
+  const a = shotTiles[shotIndex], cap = $("figcaption span", a).textContent, want = shotIndex;
+  lbImg.src = $("img", a).src;  // the thumbnail is already loaded; the PNG replaces it when ready
+  lbImg.alt = cap;
+  const full = new Image();
+  full.onload = () => { if (shotIndex === want) lbImg.src = a.href; };
+  full.src = a.href;
+  $(".lb-cap", lb).textContent = cap;
+  $(".lb-count", lb).textContent = `${shotIndex + 1} / ${shotTiles.length}`;
+  $("a[download]", lb).href = a.href;
+}
+galleries.forEach(tiles => tiles.forEach((a, i) => a.addEventListener("click", e => {
+  if (e.metaKey || e.ctrlKey || e.shiftKey || e.button || !lb.showModal) return;
+  e.preventDefault();
+  shotTiles = tiles;
+  showShot(i);
+  lb.showModal();
+})));
+$$(".lb-nav", lb).forEach(b => b.addEventListener("click", () => showShot(shotIndex + +b.dataset.step)));
+$(".lb-close", lb).addEventListener("click", () => lb.close());
+lb.addEventListener("click", e => { if (e.target === lb) lb.close(); });
+lb.addEventListener("keydown", e => {
+  if (e.key === "ArrowRight") showShot(shotIndex + 1);
+  if (e.key === "ArrowLeft") showShot(shotIndex - 1);
+});
+let touchX = null;
+lb.addEventListener("pointerdown", e => { touchX = e.clientX; });
+lb.addEventListener("pointerup", e => {
+  if (touchX !== null && Math.abs(e.clientX - touchX) > 60) showShot(shotIndex + (e.clientX < touchX ? 1 : -1));
+  touchX = null;
+});
+
+/* ---------- copy buttons ---------- */
+$$("[data-copy]").forEach(b => b.addEventListener("click", async () => {
+  const t = $(b.dataset.copy);
+  const text = t.matches("dl")
+    ? $$("dt", t).map(dt => `${dt.textContent.trim()}: ${dt.nextElementSibling.textContent.trim()}`).join("\n")
+    : t.innerText.trim();
+  try { await navigator.clipboard.writeText(text); }
+  catch (e) {
+    const ta = Object.assign(document.createElement("textarea"), { value: text });
+    document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove();
+  }
+  b.classList.add("copied");
+  clearTimeout(b._t);
+  b._t = setTimeout(() => b.classList.remove("copied"), 1800);
+}));
+</script>
+</body>
+</html>
