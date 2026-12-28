@@ -119,12 +119,17 @@
   // poster art stays instead.
   const bandVideos = document.querySelectorAll("[data-band-video]");
   if (bandVideos.length && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    const bandObserver = new IntersectionObserver((entries) => {
-      entries.forEach(({ target, isIntersecting }) => {
-        if (isIntersecting) target.play().catch(() => {});
-        else target.pause();
-      });
-    });
+    // The margin keeps the next band out: touching the screen's edge counts as
+    // visible, and two videos decoding at once make the scroll stutter.
+    const bandObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach(({ target, isIntersecting }) => {
+          if (isIntersecting) target.play().catch(() => {});
+          else target.pause();
+        });
+      },
+      { rootMargin: "-8% 0px" }
+    );
     bandVideos.forEach((video) => bandObserver.observe(video));
   }
 

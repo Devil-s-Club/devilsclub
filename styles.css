@@ -824,30 +824,23 @@ video.hero-shot {
 @media (max-width: 899px) {
   /* The art holds the top of the band and dissolves into the copy, so the
      penguin, the vase and the Entrelinhas logo are never written over. */
-  .band--pebbleshore .band-art {
+  .band--pebbleshore .band-art,
+  .band--entrelinhas .band-art {
     height: 56%;
   }
 
-  .band--pebbleshore .band-media::after {
+  .band--pebbleshore .band-media::after,
+  .band--entrelinhas .band-media::after {
     background: linear-gradient(to top, rgb(var(--shade)) 45%, rgba(var(--shade), 0) 60%);
   }
 
-  .band--pebbleshore .band-logo {
+  .band--pebbleshore .band-logo,
+  .band--entrelinhas .band-logo {
     max-height: 8.5rem;
   }
 
   .band--lily {
     min-height: max(40rem, 100svh);
-  }
-
-  /* Any taller and the logo's frame outgrows the width of a phone. */
-  .band--entrelinhas .band-art {
-    height: 50%;
-    margin-top: calc(var(--header-h) - 1rem);
-  }
-
-  .band--entrelinhas .band-media::after {
-    background: linear-gradient(to top, rgb(var(--shade)) 44%, rgba(var(--shade), 0) 58%);
   }
 }
 
@@ -884,21 +877,20 @@ video.hero-shot {
     mask-image: none;
   }
 
-  /* The logo is painted in the middle of this art, so the picture slides right
-     and fades out on the left to clear a column for the copy. */
+  /* The game plays out mid-frame, so the picture slides right, clear of the
+     copy; the shade is solid over the edge that leaves. */
   .band--entrelinhas .band-art {
-    position: absolute;
-    top: var(--header-h);
-    right: -13%;
-    width: 84%;
-    height: calc(100% - var(--header-h));
-    object-position: 50% 12%;
+    translate: 16% 0;
   }
 
   .band--entrelinhas .band-media::after {
-    background:
-      linear-gradient(to top, rgb(var(--shade)) 4%, rgba(var(--shade), 0) 30%),
-      linear-gradient(to right, rgb(var(--shade)) 26%, rgba(var(--shade), 0) 52%);
+    background: linear-gradient(
+      to right,
+      rgb(var(--shade)) 17%,
+      rgba(var(--shade), 0.9) 36%,
+      rgba(var(--shade), 0.7) 47%,
+      rgba(var(--shade), 0) 70%
+    );
   }
 }
 
