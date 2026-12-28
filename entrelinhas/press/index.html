@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Entrelinhas · Press Kit</title>
-<meta name="description" content="Press kit for Entrelinhas, a free puzzle game set in Brazil in 1972: hide the resistance's messages in urban legend headlines. Winner of SENAC's 2026 game jam. By Devil's Club.">
+<meta name="description" content="Press kit for Entrelinhas, a free puzzle game set in Brazil in 1972: hide the resistance's messages in urban legend headlines. Winner of SENAC's 2026 game jam. By Devil's Club and BARM Studio.">
 <link rel="canonical" href="https://devilsclub.com.br/entrelinhas/press/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Devil's Club">
@@ -370,6 +370,7 @@ html.nav-fold .bar nav a[aria-current] { background: var(--red); color: #fff; }
       <dl id="facts-list">
         <dt data-i18n="fact.dev">Developer</dt>
         <dd>Devil's Club</dd>
+        <dd>BARM Studio</dd>
         <dt data-i18n="fact.based">Based in</dt>
         <dd data-i18n="fact.based.v">Brazil</dd>
         <dt data-i18n="fact.release">Release date</dt>
@@ -480,7 +481,7 @@ html.nav-fold .bar nav a[aria-current] { background: var(--red); color: #fff; }
       <div class="badd">
         <h3 data-i18n="badd.h">Why BADD?</h3>
         <p class="sum"><b>BA</b>RM Studio + <b>D</b>evil's Club + <b>D</b>aniela</p>
-        <p data-i18n="badd.p">BARM Studio is the studio of Bianca Alves and Ani Kaori. Devil's Club is Fabio Ferro's studio.</p>
+        <p data-i18n="badd.p">BARM Studio is the studio of Bianca Alves and Ani Kaori.</p>
         <p class="badd-links"><span>BARM Studio:</span>
           <a href="https://barm-studio.itch.io/" target="_blank" rel="noopener">itch.io</a>
           <a href="https://www.instagram.com/barm.studio_/" target="_blank" rel="noopener">Instagram</a>
@@ -765,7 +766,7 @@ lb.addEventListener("pointerup", e => {
 $$("[data-copy]").forEach(b => b.addEventListener("click", async () => {
   const t = $(b.dataset.copy);
   const text = t.matches("dl")
-    ? $$("dt", t).map(dt => `${dt.textContent.trim()}: ${dt.nextElementSibling.textContent.trim()}`).join("\n")
+    ? [...t.children].reduce((s, e) => s + (e.matches("dt") ? `\n${e.textContent.trim()}: ` : (e.previousElementSibling.matches("dd") ? ", " : "") + e.textContent.trim()), "").trim()
     : t.innerText.trim();
   try { await navigator.clipboard.writeText(text); }
   catch (e) {
