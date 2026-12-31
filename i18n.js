@@ -1,6 +1,9 @@
 window.I18N = (function () {
   const STORAGE_KEY = "devilsclub-lang";
   const DEFAULT_LOCALE = "pt-BR";
+  // The list's flags are only fetched once it opens: a hidden element loads no
+  // background.
+  const FLAGS = "https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.2.3/flags/4x3";
   const LANG_OPTIONS = [
     { value: "pt-BR", code: "PT", name: "Português", flag: "br" },
     { value: "en", code: "EN", name: "English", flag: "us" },
@@ -26,6 +29,7 @@ window.I18N = (function () {
 
   const messages = {
     "pt-BR": {
+      "meta.title": "Devil's Club | Estúdio de jogos de São Paulo",
       "meta.description": "Devil's Club: estúdio independente de jogos de São Paulo. Jogos feitos nos detalhes, para serem lembrados. The devil is in the details.",
       "aria.logo": "Devil's Club: início",
       "aria.nav": "Principal",
@@ -52,19 +56,19 @@ window.I18N = (function () {
       "game.ent.cta": "Jogar no itch.io",
       "game.pbs.desc":
         "Um platformer 3D fofo e veloz sobre um pinguim tentando conquistar sua amada.",
+      "game.pbs.release": "Chega em meados de 2027 para Steam, Android e iOS.",
       "game.pbs.trailer": "Trailer",
       "game.pbs.cta": "Jogar a demo",
       "game.pbs.trailerAria": "Assistir ao trailer de Pebbleshore",
       "about.tag": "Quem somos",
-      "about.p1": "Devil's Club é um estúdio independente de jogos de São Paulo, Brasil. O nome vem do apelido do fundador, Fabio Ferro: Devil, herança de <cite>Devil May Cry</cite>, da Capcom. Daí a piada que virou lema.",
+      "about.p1": "Devil's Club é um estúdio independente de jogos de São Paulo, Brasil. O nome vem de Devil, apelido do fundador, Fabio Ferro, e inspirou nosso lema: o ditado popular <em lang='en'>the devil is in the details</em>, que une o nome aos nossos valores.",
+      "values.title": "Nossos valores",
       "about.val1": "<strong>Nos Detalhes</strong> Cada escolha tem um motivo, do tamanho de um pulo ao tempo de uma animação.",
       "about.val2": "<strong>Jogos que Marcam</strong> Queremos ser lembrados depois dos créditos.",
       "about.val3": "<strong>Selo de Qualidade</strong> Ser referência entre os estúdios do Brasil e uma marca em que jogadores e parceiros confiam.",
       "team.fabio.role": "Fundador\nDiretor criativo\nLead programmer",
       "team.ani.role": "Lead artist\nPersonagens",
-      "reach.tag": "Fale conosco",
       "reach.title": "Contato & imprensa",
-      "reach.desc": "Escolha o canal certo. Respondemos o mais rápido possível.",
       "contact.general.label": "Geral",
       "contact.general.hint": "Dúvidas, convites e assuntos diversos.",
       "contact.biz.label": "Parcerias & negócios",
@@ -74,6 +78,7 @@ window.I18N = (function () {
       "footer.location": "São Paulo, Brasil",
     },
     en: {
+      "meta.title": "Devil's Club | Game studio from São Paulo, Brazil",
       "meta.description": "Devil's Club: independent game studio from São Paulo. Games built on the details, made to be remembered. The devil is in the details.",
       "aria.logo": "Devil's Club: home",
       "aria.nav": "Main",
@@ -100,19 +105,19 @@ window.I18N = (function () {
       "game.ent.cta": "Play on itch.io",
       "game.pbs.desc":
         "A cute, fast-paced 3D platformer about a penguin trying to win over his sweetheart.",
+      "game.pbs.release": "Coming mid-2027 to Steam, Android and iOS.",
       "game.pbs.trailer": "Trailer",
       "game.pbs.cta": "Play the demo",
       "game.pbs.trailerAria": "Watch the Pebbleshore trailer",
       "about.tag": "Who we are",
-      "about.p1": "Devil's Club is an independent game studio based in São Paulo, Brazil. The name comes from our founder Fabio Ferro's nickname: Devil, inherited from Capcom's <cite>Devil May Cry</cite>. Hence the joke that became our motto.",
+      "about.p1": "Devil's Club is an independent game studio based in São Paulo, Brazil. The name comes from Devil, the nickname of our founder, Fabio Ferro. It inspired our motto, the popular saying <em lang='en'>the devil is in the details</em>, which ties the name to our values.",
+      "values.title": "Our values",
       "about.val1": "<strong>In the Details</strong> Every choice has a reason, from the length of a jump to the timing of an animation.",
       "about.val2": "<strong>Games That Stay With You</strong> We want to be remembered after the credits.",
       "about.val3": "<strong>A Mark of Quality</strong> To be a reference among Brazil's studios, and a brand players and partners trust.",
       "team.fabio.role": "Founder\nCreative director\nLead programmer",
       "team.ani.role": "Lead artist\nCharacters",
-      "reach.tag": "Get in touch",
       "reach.title": "Contact & press",
-      "reach.desc": "Choose the right channel. We'll respond as quickly as we can.",
       "contact.general.label": "General",
       "contact.general.hint": "Questions, invitations, and other matters.",
       "contact.biz.label": "Partnerships & business",
@@ -122,6 +127,7 @@ window.I18N = (function () {
       "footer.location": "São Paulo, Brazil",
     },
     fr: {
+      "meta.title": "Devil's Club | Studio de jeux vidéo de São Paulo, Brésil",
       "meta.description": "Devil's Club : studio de jeux indépendant de São Paulo. Des jeux construits sur les détails, faits pour marquer. The devil is in the details.",
       "aria.logo": "Devil's Club: accueil",
       "aria.nav": "Principal",
@@ -148,19 +154,19 @@ window.I18N = (function () {
       "game.ent.cta": "Jouer sur itch.io",
       "game.pbs.desc":
         "Un jeu de plateforme 3D mignon et rapide sur un manchot qui veut conquérir sa bien-aimée.",
+      "game.pbs.release": "Sortie mi-2027 sur Steam, Android et iOS.",
       "game.pbs.trailer": "Bande-annonce",
       "game.pbs.cta": "Jouer à la démo",
       "game.pbs.trailerAria": "Regarder la bande-annonce de Pebbleshore",
       "about.tag": "Qui nous sommes",
-      "about.p1": "Devil's Club est un studio de jeux indépendant basé à São Paulo, au Brésil. Le nom vient du surnom de son fondateur, Fabio Ferro : Devil, hérité de <cite>Devil May Cry</cite> de Capcom. D'où la blague devenue devise.",
+      "about.p1": "Devil's Club est un studio de jeux indépendant basé à São Paulo, au Brésil. Le nom vient de Devil, le surnom de son fondateur, Fabio Ferro. Il a inspiré notre devise, le dicton anglais <em lang='en'>the devil is in the details</em>, qui unit le nom à nos valeurs.",
+      "values.title": "Nos valeurs",
       "about.val1": "<strong>Dans les Détails</strong> Chaque choix a une raison, de la longueur d'un saut au rythme d'une animation.",
       "about.val2": "<strong>Des Jeux qui Marquent</strong> Nous voulons qu'on se souvienne de nous après le générique.",
       "about.val3": "<strong>Un Gage de Qualité</strong> Devenir une référence parmi les studios brésiliens et une marque en laquelle joueurs et partenaires ont confiance.",
       "team.fabio.role": "Fondateur\nDirecteur créatif\nLead programmer",
       "team.ani.role": "Lead artist\nPersonnages",
-      "reach.tag": "Contactez-nous",
       "reach.title": "Contact & presse",
-      "reach.desc": "Choisissez le bon canal. Nous répondrons le plus vite possible.",
       "contact.general.label": "Général",
       "contact.general.hint": "Questions, invitations et autres sujets.",
       "contact.biz.label": "Partenariats & business",
@@ -170,6 +176,7 @@ window.I18N = (function () {
       "footer.location": "São Paulo, Brésil",
     },
     es: {
+      "meta.title": "Devil's Club | Estudio de videojuegos de São Paulo, Brasil",
       "meta.description": "Devil's Club: estudio independiente de videojuegos de São Paulo. Juegos hechos en los detalles, para ser recordados. The devil is in the details.",
       "aria.logo": "Devil's Club: inicio",
       "aria.nav": "Principal",
@@ -196,19 +203,19 @@ window.I18N = (function () {
       "game.ent.cta": "Jugar en itch.io",
       "game.pbs.desc":
         "Un plataformas 3D tierno y veloz sobre un pingüino que intenta conquistar a su amada.",
+      "game.pbs.release": "Llega a mediados de 2027 a Steam, Android e iOS.",
       "game.pbs.trailer": "Tráiler",
       "game.pbs.cta": "Jugar la demo",
       "game.pbs.trailerAria": "Ver el tráiler de Pebbleshore",
       "about.tag": "Quiénes somos",
-      "about.p1": "Devil's Club es un estudio independiente de videojuegos con sede en São Paulo, Brasil. El nombre viene del apodo de su fundador, Fabio Ferro: Devil, herencia de <cite>Devil May Cry</cite>, de Capcom. De ahí la broma que se volvió lema.",
+      "about.p1": "Devil's Club es un estudio independiente de videojuegos con sede en São Paulo, Brasil. El nombre viene de Devil, el apodo de su fundador, Fabio Ferro, e inspiró nuestro lema: el dicho inglés <em lang='en'>the devil is in the details</em>, que une el nombre con nuestros valores.",
+      "values.title": "Nuestros valores",
       "about.val1": "<strong>En los Detalles</strong> Cada decisión tiene un motivo, del largo de un salto al ritmo de una animación.",
       "about.val2": "<strong>Juegos que Marcan</strong> Queremos que nos recuerden después de los créditos.",
       "about.val3": "<strong>Sello de Calidad</strong> Ser un referente entre los estudios de Brasil y una marca en la que jugadores y socios confían.",
       "team.fabio.role": "Fundador\nDirector creativo\nLead programmer",
       "team.ani.role": "Lead artist\nPersonajes",
-      "reach.tag": "Hable con nosotros",
       "reach.title": "Contacto y prensa",
-      "reach.desc": "Elija el canal adecuado. Respondemos lo antes posible.",
       "contact.general.label": "General",
       "contact.general.hint": "Dudas, invitaciones y otros asuntos.",
       "contact.biz.label": "Alianzas y negocios",
@@ -218,6 +225,7 @@ window.I18N = (function () {
       "footer.location": "São Paulo, Brasil",
     },
     zh: {
+      "meta.title": "Devil's Club | 巴西圣保罗游戏工作室",
       "meta.description": "Devil's Club：来自圣保罗的独立游戏工作室。在细节中打磨，只为被记住的游戏。The devil is in the details.",
       "aria.logo": "Devil's Club: 首页",
       "aria.nav": "主导航",
@@ -244,19 +252,19 @@ window.I18N = (function () {
       "game.ent.cta": "在 itch.io 游玩",
       "game.pbs.desc":
         "一款可爱又快节奏的 3D 平台跳跃游戏，讲述一只企鹅努力赢得心上人的故事。",
+      "game.pbs.release": "2027 年年中登陆 Steam、Android 和 iOS。",
       "game.pbs.trailer": "预告片",
       "game.pbs.cta": "游玩试玩版",
       "game.pbs.trailerAria": "观看 Pebbleshore 预告片",
       "about.tag": "关于我们",
-      "about.p1": "Devil's Club 是一家位于巴西圣保罗的独立游戏工作室。名字来自创始人 Fabio Ferro 的昵称 Devil，源于 Capcom 的游戏 <cite>Devil May Cry</cite>。于是这个玩笑成了我们的座右铭。",
+      "about.p1": "Devil's Club 是一家位于巴西圣保罗的独立游戏工作室。名字来自创始人 Fabio Ferro 的昵称 Devil，也启发了我们的座右铭：英语谚语 <em lang='en'>the devil is in the details</em>，将名字与我们的价值观连在一起。",
+      "values.title": "我们的价值观",
       "about.val1": "<strong>细节之中</strong> 每个选择都有理由，从一次跳跃的距离到一段动画的节奏。",
       "about.val2": "<strong>让人记住的游戏</strong> 我们希望在片尾字幕之后仍被记住。",
       "about.val3": "<strong>品质之印</strong> 成为巴西游戏工作室中的标杆，一个玩家和合作伙伴都信赖的品牌。",
       "team.fabio.role": "创始人\n创意总监\n首席程序员",
       "team.ani.role": "首席美术\n角色",
-      "reach.tag": "联系我们",
       "reach.title": "联系与媒体",
-      "reach.desc": "选择合适渠道。我们会尽快回复。",
       "contact.general.label": "综合",
       "contact.general.hint": "疑问、邀请及其他事宜。",
       "contact.biz.label": "合作与商务",
@@ -266,6 +274,7 @@ window.I18N = (function () {
       "footer.location": "巴西圣保罗",
     },
     ja: {
+      "meta.title": "Devil's Club | ブラジル・サンパウロのゲームスタジオ",
       "meta.description": "Devil's Club：サンパウロのインディーゲームスタジオ。細部にこだわり、記憶に残るゲームを。The devil is in the details.",
       "aria.logo": "Devil's Club: ホーム",
       "aria.nav": "メイン",
@@ -292,19 +301,19 @@ window.I18N = (function () {
       "game.ent.cta": "itch.io でプレイ",
       "game.pbs.desc":
         "愛しい相手の心をつかもうとするペンギンの、かわいくてスピーディーな3Dプラットフォーマー。",
+      "game.pbs.release": "2027年半ば、Steam・Android・iOSで発売予定。",
       "game.pbs.trailer": "トレーラー",
       "game.pbs.cta": "デモをプレイ",
       "game.pbs.trailerAria": "Pebbleshore のトレーラーを見る",
       "about.tag": "私たちについて",
-      "about.p1": "Devil's Club はブラジル・サンパウロのインディーゲームスタジオです。名前は創設者 Fabio Ferro のニックネーム「Devil」から。由来はカプコンの <cite>Devil May Cry</cite> です。そこから生まれたジョークがモットーになりました。",
+      "about.p1": "Devil's Club はブラジル・サンパウロのインディーゲームスタジオです。名前は創設者 Fabio Ferro のニックネーム「Devil」に由来します。そこから生まれたモットーが、英語のことわざ <em lang='en'>the devil is in the details</em>。名前と私たちの価値観を結ぶ言葉です。",
+      "values.title": "私たちの価値観",
       "about.val1": "<strong>細部にこそ</strong> ジャンプの距離からアニメーションのタイミングまで、すべての選択に理由があります。",
       "about.val2": "<strong>心に残るゲーム</strong> エンドロールの後も覚えていてもらいたい。",
       "about.val3": "<strong>品質の証</strong> ブラジルのスタジオの指標となり、プレイヤーとパートナーが信頼できるブランドになること。",
       "team.fabio.role": "創設者\nクリエイティブディレクター\nリードプログラマー",
       "team.ani.role": "リードアーティスト\nキャラクター",
-      "reach.tag": "お問い合わせ",
       "reach.title": "連絡先とプレス",
-      "reach.desc": "適切なチャンネルをお選びください。できるだけ早く返信します。",
       "contact.general.label": "一般",
       "contact.general.hint": "質問、招待、その他の件。",
       "contact.biz.label": "パートナーシップとビジネス",
@@ -360,6 +369,8 @@ window.I18N = (function () {
     currentLocale = resolved;
     document.documentElement.lang = htmlLang(resolved);
 
+    document.title = t(resolved, "meta.title");
+
     const desc = document.querySelector('meta[name="description"]');
     if (desc) desc.setAttribute("content", t(resolved, "meta.description"));
 
@@ -397,9 +408,9 @@ window.I18N = (function () {
 
     document.querySelectorAll("[data-lang-dropdown]").forEach((dropdown) => {
       const codeEl = dropdown.querySelector(".lang-dropdown-code");
-      const flagEl = dropdown.querySelector(".lang-dropdown-flag");
       if (codeEl) codeEl.textContent = active.code;
-      if (flagEl) flagEl.className = `lang-dropdown-flag fi fi-${active.flag}`;
+      const flagEl = dropdown.querySelector(".lang-dropdown-btn .lang-dropdown-flag");
+      if (flagEl) flagEl.style.backgroundImage = `url(${FLAGS}/${active.flag}.svg)`;
 
       dropdown.querySelectorAll(".lang-dropdown-option").forEach((option) => {
         const selected = option.getAttribute("data-lang") === locale;
@@ -434,12 +445,11 @@ window.I18N = (function () {
   function buildLangMenus() {
     document.querySelectorAll("[data-lang-menu]").forEach((menu) => {
       menu.innerHTML = LANG_OPTIONS.map(
-        ({ value, code, name, flag }) => `
-        <li role="presentation">
-          <button type="button" class="lang-dropdown-option" role="option" data-lang="${value}" aria-selected="false">
-            <span class="lang-dropdown-option-flag fi fi-${flag}" aria-hidden="true"></span>
-            <span class="lang-dropdown-option-code">${code}</span>
-            <span class="lang-dropdown-option-name">${name}</span>
+        ({ value, name, flag }, index) => `
+        <li role="presentation" style="--i: ${index}">
+          <button type="button" class="lang-dropdown-option" role="option" data-lang="${value}" lang="${value}" aria-selected="false">
+            <span class="lang-dropdown-flag" style="background-image: url(${FLAGS}/${flag}.svg)" aria-hidden="true"></span>
+            ${name}
           </button>
         </li>`
       ).join("");

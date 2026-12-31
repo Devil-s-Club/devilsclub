@@ -23,7 +23,6 @@
 
   function onScroll() {
     if (!header) return;
-    header.classList.toggle("is-scrolled", window.scrollY > 40);
     const logoInView =
       heroLogo && heroLogo.getBoundingClientRect().bottom > header.offsetHeight;
     const menuOpen = mobileMenu && !mobileMenu.hidden;
@@ -60,6 +59,8 @@
 
   if (menuToggle && mobileMenu) {
     menuToggle.addEventListener("click", () => {
+      // Over the open language list, the X only closes the list (i18n.js does it).
+      if (mobileMenu.querySelector(".lang-dropdown.is-open")) return;
       const open = menuToggle.getAttribute("aria-expanded") === "true";
       menuToggle.setAttribute("aria-expanded", String(!open));
       const labelKey = open ? "aria.menuOpen" : "aria.menuClose";
@@ -80,6 +81,30 @@
       });
     });
   }
+
+  // The menu marks the section crossing the middle of the screen. The values are
+  // part of who we are, so they keep that link lit.
+  const menuLinks = document.querySelectorAll(".nav a, .mobile-menu a");
+  const linkFor = { games: "#jogos", about: "#sobre", values: "#sobre", reach: "#contato" };
+  const inView = new Set();
+  const sectionObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach(({ target, isIntersecting }) => {
+        const name = target.classList[0];
+        if (isIntersecting) inView.add(name);
+        else inView.delete(name);
+      });
+      const current = linkFor[[...inView].pop()];
+      menuLinks.forEach((link) => {
+        if (link.getAttribute("href") === current) link.setAttribute("aria-current", "true");
+        else link.removeAttribute("aria-current");
+      });
+    },
+    { rootMargin: "-50% 0px -50% 0px" }
+  );
+  document
+    .querySelectorAll(".games, .about, .values, .reach")
+    .forEach((section) => sectionObserver.observe(section));
 
   // Hero shots cycle slowly. Anyone who asked the system for less motion keeps
   // the first one still (a video shows its poster), so the page never animates
@@ -175,12 +200,21 @@
     });
   }
 
+  // The values read as a game menu: the row under the pointer is selected, stays
+  // selected, and shows its game's art.
+  const values = document.querySelectorAll(".value");
+  values.forEach((value) => {
+    value.addEventListener("mouseenter", () => {
+      values.forEach((other) => other.classList.toggle("is-on", other === value));
+    });
+  });
+
   // The wheel moves one section per turn. CSS scroll snapping can't do this: one
   // notch is too short to pass the midpoint, so it springs back. Touch, keyboard
   // and scrollbar stay native, and so does everything under reduced motion.
   if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const sections = document.querySelectorAll(".hero, .band, .about, .reach");
+    const sections = document.querySelectorAll(".hero, .band, .about, .values, .reach");
     let moving = false;
     let moveTimer;
     let lastTime = 0;

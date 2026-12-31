@@ -13,6 +13,8 @@
   --accent-text: #e85158;
   --accent-dim: rgba(153, 15, 21, 0.18);
   --glow: rgba(153, 15, 21, 0.38);
+  --deep: #760a0f;
+  --cream: #f8efe6;
   --font-display: "Bebas Neue", sans-serif;
   --font-slogan: "Noto Serif Display", Georgia, serif;
   --font-body: "DM Sans", system-ui, sans-serif;
@@ -67,26 +69,40 @@ a {
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-/* Header */
+/* Header: no bar, just the page darkened behind it. The section being read is
+   marked with the same slanted cream bar that lights a value. */
 .site-header {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   z-index: 100;
+  isolation: isolate;
   display: flex;
   align-items: center;
   justify-content: space-between;
   height: var(--header-h);
   padding: 0 clamp(1.25rem, 4vw, 2.5rem);
-  background: linear-gradient(to bottom, rgba(8, 8, 10, 0.95), transparent);
-  transition: background 0.4s var(--ease), backdrop-filter 0.4s;
 }
 
-.site-header.is-scrolled {
-  background: rgba(8, 8, 10, 0.88);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--border);
+.site-header::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 -3rem;
+  background: linear-gradient(to bottom, rgba(8, 8, 10, 0.85), rgba(8, 8, 10, 0.45) 55%, transparent);
+  pointer-events: none;
+  transition: transform 0.5s var(--ease);
+}
+
+.site-header.is-hero::before {
+  transform: translateY(-100%);
+}
+
+/* The open menu is red, and so is the logo's flower: the bar goes solid. */
+.site-header:has(.menu-toggle[aria-expanded="true"])::before {
+  inset: 0;
+  background: var(--bg);
 }
 
 .logo {
@@ -104,7 +120,7 @@ a {
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 0.5rem;
 }
 
 /* While the hero logo is on screen it is the brand mark, so the bar steps back
@@ -124,287 +140,230 @@ a {
 
 .nav {
   display: none;
-  gap: 2rem;
   align-items: center;
 }
 
 .nav a {
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: var(--text-muted);
-  transition: color 0.2s;
-}
-
-.nav a:hover {
-  color: var(--text);
-}
-
-.lang-dropdown {
+  --lean: 8px;
   position: relative;
-}
-
-.lang-dropdown-btn {
-  display: inline-flex;
+  isolation: isolate;
+  display: flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.48rem 0.75rem;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 999px;
-  background:
-    linear-gradient(180deg, rgba(28, 28, 32, 0.95) 0%, rgba(18, 18, 22, 0.88) 100%);
-  color: var(--text);
-  cursor: pointer;
-  font-family: var(--font-body);
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
+  height: 2.6rem;
+  padding: 0 1.35rem;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  letter-spacing: 0.05em;
   line-height: 1;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.05),
-    0 2px 10px rgba(0, 0, 0, 0.18);
-  transition:
-    border-color 0.25s,
-    background 0.25s,
-    color 0.25s,
-    box-shadow 0.25s,
-    transform 0.2s var(--ease);
-}
-
-.lang-dropdown-btn:hover,
-.lang-dropdown-btn:focus-visible {
-  border-color: rgba(153, 15, 21, 0.55);
-  background:
-    linear-gradient(180deg, rgba(34, 28, 30, 0.98) 0%, rgba(20, 18, 20, 0.92) 100%);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.06),
-    0 4px 16px rgba(153, 15, 21, 0.12);
-  outline: none;
-  transform: translateY(-1px);
-}
-
-.lang-dropdown.is-open .lang-dropdown-btn {
-  border-color: rgba(153, 15, 21, 0.75);
-  background: linear-gradient(180deg, rgba(36, 24, 26, 0.98) 0%, rgba(20, 16, 18, 0.95) 100%);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.04),
-    0 0 0 1px rgba(153, 15, 21, 0.25),
-    0 6px 20px rgba(153, 15, 21, 0.18);
-}
-
-.lang-dropdown-flag,
-.lang-dropdown-option-flag {
-  flex-shrink: 0;
-  width: 1.15rem;
-  height: 0.85rem;
-  border-radius: 3px;
-  box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.14),
-    0 1px 3px rgba(0, 0, 0, 0.28);
-  background-size: cover;
-  line-height: 1;
-}
-
-.lang-dropdown-globe {
-  flex-shrink: 0;
-  color: var(--text-muted);
+  text-transform: uppercase;
+  color: var(--cream);
   transition: color 0.25s;
 }
 
-.lang-dropdown-btn:hover .lang-dropdown-globe,
-.lang-dropdown.is-open .lang-dropdown-globe {
-  color: var(--accent-text);
+.nav a::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--cream);
+  clip-path: polygon(var(--lean) 0, var(--lean) 0, 0 100%, 0 100%);
+  transition: clip-path 0.45s var(--ease);
 }
 
-.lang-dropdown-code {
-  min-width: 1.35rem;
-  text-align: center;
+.nav a:is(:hover, :focus-visible, [aria-current]) {
+  color: var(--accent);
+  outline: none;
 }
 
-.lang-dropdown-chevron {
-  flex-shrink: 0;
-  color: var(--text-muted);
-  opacity: 0.7;
-  transition: transform 0.28s var(--ease), color 0.25s, opacity 0.25s;
+.nav a:is(:hover, :focus-visible, [aria-current])::before {
+  clip-path: polygon(var(--lean) 0, 100% 0, calc(100% - var(--lean)) 100%, 0 100%);
 }
 
-.lang-dropdown.is-open .lang-dropdown-chevron {
-  transform: rotate(180deg);
-  color: #e8a0a4;
-  opacity: 1;
+/* Language picker: a red curtain with the site's slant slides in over the right
+   side, behind the button that opened it. */
+.lang-dropdown-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.65rem 0.95rem;
+  border: 0;
+  background: none;
+  color: var(--cream);
+  cursor: pointer;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  letter-spacing: 0.05em;
+  line-height: 1;
+}
+
+.lang-dropdown-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px solid currentColor;
+  transform: skewX(-11deg);
+  transition: background 0.25s;
+}
+
+.lang-dropdown-btn:is(:hover, :focus-visible)::before {
+  background: rgba(248, 239, 230, 0.18);
+}
+
+.lang-dropdown-btn:focus-visible {
+  outline: 2px solid var(--cream);
+  outline-offset: 5px;
+}
+
+.site-header:has(.lang-dropdown.is-open) .nav {
+  opacity: 0;
+  visibility: hidden;
 }
 
 .lang-dropdown-menu {
-  position: absolute;
-  top: calc(100% + 0.55rem);
-  right: 0;
-  z-index: 120;
-  min-width: 12.5rem;
-  max-height: min(22rem, 60vh);
+  --cut: 18svh;
+  position: fixed;
+  z-index: -1;
+  inset: 0 0 0 auto;
+  display: grid;
+  grid-template-rows: repeat(14, minmax(2.2rem, 1fr));
+  width: calc(var(--cut) + 21rem);
   margin: 0;
-  padding: 0.45rem 0.25rem 0.45rem 0.45rem;
+  padding: calc(var(--header-h) + 0.5rem) 0 1.5rem var(--cut);
   list-style: none;
   overflow-y: auto;
   overscroll-behavior: contain;
-  scroll-behavior: smooth;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(153, 15, 21, 0.55) transparent;
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  border-radius: 12px;
-  background:
-    linear-gradient(165deg, rgba(24, 24, 28, 0.98) 0%, rgba(14, 14, 17, 0.97) 100%);
-  backdrop-filter: blur(18px) saturate(1.2);
-  box-shadow:
-    0 16px 40px rgba(0, 0, 0, 0.55),
-    0 0 0 1px rgba(255, 255, 255, 0.04),
-    inset 0 1px 0 rgba(255, 255, 255, 0.05);
-  transform-origin: top right;
-  animation: lang-menu-in 0.24s var(--ease) both;
-}
-
-.lang-dropdown-menu::before {
-  content: "";
-  position: sticky;
-  top: 0;
-  display: block;
-  height: 2px;
-  margin: -0.1rem 0.35rem 0.45rem;
-  border-radius: 999px;
-  background: linear-gradient(90deg, transparent, var(--accent) 35%, #e8a0a4 65%, transparent);
-  opacity: 0.85;
-}
-
-.lang-dropdown-menu::-webkit-scrollbar {
-  width: 5px;
-}
-
-.lang-dropdown-menu::-webkit-scrollbar-track {
-  background: transparent;
-  margin: 0.5rem 0;
-}
-
-.lang-dropdown-menu::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, rgba(153, 15, 21, 0.35), rgba(153, 15, 21, 0.65));
-  border-radius: 999px;
-}
-
-.lang-dropdown-menu::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, rgba(153, 15, 21, 0.65), var(--accent));
-}
-
-@keyframes lang-menu-in {
-  from {
-    opacity: 0;
-    transform: translateY(-8px) scale(0.96);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
+  scrollbar-width: none;
+  background: var(--deep);
+  clip-path: polygon(var(--cut) 0, 100% 0, 100% 100%, 0 100%);
+  transition: transform 0.5s var(--ease), display 0.5s allow-discrete;
 }
 
 .lang-dropdown-menu[hidden] {
   display: none;
+  transform: translateX(100%);
+}
+
+@starting-style {
+  .lang-dropdown-menu:not([hidden]) {
+    transform: translateX(100%);
+  }
+}
+
+.lang-dropdown-menu li {
+  animation: lang-in 0.45s var(--ease) both;
+  animation-delay: calc(0.08s + var(--i) * 18ms);
+}
+
+@keyframes lang-in {
+  from {
+    opacity: 0;
+    translate: 14px 0;
+  }
 }
 
 .lang-dropdown-option {
   position: relative;
+  isolation: isolate;
   display: flex;
   align-items: center;
-  gap: 0.55rem;
+  gap: 0.9rem;
   width: 100%;
-  padding: 0.58rem 0.7rem;
+  height: 100%;
+  padding: 0 1.6rem;
   border: 0;
-  border-radius: 8px;
-  background: transparent;
-  color: var(--text-muted);
+  background: none;
+  color: var(--cream);
   cursor: pointer;
-  font-family: var(--font-body);
-  font-size: 0.82rem;
-  text-align: left;
-  transition:
-    background 0.18s,
-    color 0.18s,
-    transform 0.18s var(--ease),
-    padding-left 0.18s;
-}
-
-.lang-dropdown-option:hover,
-.lang-dropdown-option:focus-visible {
-  background: rgba(153, 15, 21, 0.1);
-  color: var(--text);
-  outline: none;
-  transform: translateX(2px);
-}
-
-.lang-dropdown-option[aria-selected="true"] {
-  background: linear-gradient(90deg, rgba(153, 15, 21, 0.22) 0%, rgba(153, 15, 21, 0.08) 100%);
-  color: var(--text);
-  padding-left: 0.85rem;
-  box-shadow: inset 2px 0 0 var(--accent);
-}
-
-.lang-dropdown-option[aria-selected="true"]::after {
-  content: "";
-  flex-shrink: 0;
-  width: 0.35rem;
-  height: 0.65rem;
-  margin-left: auto;
-  border-right: 1.5px solid #e8a0a4;
-  border-bottom: 1.5px solid #e8a0a4;
-  transform: rotate(45deg) translateY(-1px);
-}
-
-.lang-dropdown-option-code {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 2rem;
-  padding: 0.2rem 0.35rem;
-  border-radius: 4px;
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 3.3svh, 1.9rem);
+  letter-spacing: 0.04em;
+  line-height: 1;
   text-transform: uppercase;
-  color: #e8a0a4;
-  background: rgba(153, 15, 21, 0.14);
-  border: 1px solid rgba(153, 15, 21, 0.22);
+  transition: color 0.2s;
 }
 
-.lang-dropdown-option[aria-selected="true"] .lang-dropdown-option-code {
-  color: var(--text);
-  background: rgba(153, 15, 21, 0.35);
-  border-color: rgba(153, 15, 21, 0.5);
+.lang-dropdown-flag {
+  flex-shrink: 0;
+  width: 2.1rem;
+  height: 1.4rem;
+  background: center / cover;
+  clip-path: polygon(0.28rem 0, 100% 0, calc(100% - 0.28rem) 100%, 0 100%);
 }
 
-.lang-dropdown-option-name {
-  flex: 1;
-  line-height: 1.2;
+.lang-dropdown-btn .lang-dropdown-flag {
+  width: 1.65rem;
+  height: 1.1rem;
+  clip-path: polygon(0.22rem 0, 100% 0, calc(100% - 0.22rem) 100%, 0 100%);
 }
 
-.lang-dropdown--mobile {
-  margin-top: 1.5rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--border);
+/* Bebas has none of these alphabets. */
+.lang-dropdown-option:is(:lang(ru), :lang(zh), :lang(ja), :lang(ko), :lang(th)) {
+  font-family: var(--font-body);
+  font-size: clamp(0.95rem, 2.6svh, 1.5rem);
+  font-weight: 500;
+  letter-spacing: 0;
 }
 
-.lang-dropdown--mobile .lang-dropdown-btn {
-  width: 100%;
-  justify-content: center;
-  border-radius: 10px;
+.lang-dropdown-option::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--cream);
+  clip-path: polygon(8px 0, 8px 0, 0 100%, 0 100%);
+  transition: clip-path 0.35s var(--ease);
 }
 
-.lang-dropdown--mobile .lang-dropdown-menu {
-  left: 0;
-  right: 0;
-  min-width: 0;
-  transform-origin: top center;
+.lang-dropdown-option:is(:hover, :focus-visible, [aria-selected="true"]) {
+  color: var(--accent);
+  outline: none;
+}
+
+.lang-dropdown-option:is(:hover, :focus-visible, [aria-selected="true"])::before {
+  clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+}
+
+@media (max-width: 767px) {
+  .lang-dropdown-menu {
+    left: 0;
+    width: auto;
+    padding: calc(var(--header-h) + 0.5rem) 0 1rem;
+    clip-path: none;
+  }
+
+  .lang-dropdown-option {
+    padding: 0 4vw;
+    font-size: clamp(1.4rem, 3.9svh, 2.1rem);
+  }
+
+  .lang-dropdown-option:is(:lang(ru), :lang(zh), :lang(ja), :lang(ko), :lang(th)) {
+    font-size: clamp(1.1rem, 3svh, 1.65rem);
+  }
+
+  .lang-dropdown-option::before {
+    right: 1.25rem;
+    clip-path: polygon(0 0, 0 0, 0 100%, 0 100%);
+  }
+
+  .lang-dropdown-option:is(:hover, :focus-visible, [aria-selected="true"])::before {
+    clip-path: polygon(0 0, 100% 0, calc(100% - 9px) 100%, 0 100%);
+  }
+
+  /* The curtain covers the screen, so the page behind it holds still. */
+  body:has(.lang-dropdown.is-open) {
+    overflow: hidden;
+  }
 }
 
 /* On phones the bar holds one control at a time: the language picker alone,
    pinned to the edge, while the hero logo shows; the menu toggle after that,
    with the picker moved inside the menu. */
 @media (max-width: 767px) {
+  .site-header {
+    padding-right: 0.75rem;
+  }
+
   .site-header.is-hero .menu-toggle,
   .site-header:not(.is-hero) .header-actions > .lang-dropdown {
     display: none;
@@ -412,52 +371,122 @@ a {
 }
 
 .menu-toggle {
+  position: relative;
+  isolation: isolate;
   display: flex;
   flex-direction: column;
   justify-content: center;
   gap: 6px;
-  width: 2.5rem;
-  height: 2.5rem;
-  padding: 0;
+  width: 3.4rem;
+  height: 3rem;
+  padding: 0 0.85rem;
   border: none;
   background: transparent;
   cursor: pointer;
 }
 
+.menu-toggle::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0.25rem 0;
+  background: var(--cream);
+  clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+}
+
 .menu-toggle span {
   display: block;
-  height: 2px;
-  background: var(--text);
-  transition: transform 0.3s var(--ease), opacity 0.3s;
+  height: 3px;
+  background: var(--accent);
+  transition: transform 0.3s var(--ease), width 0.3s;
+}
+
+.menu-toggle span:last-child {
+  width: 72%;
 }
 
 .menu-toggle[aria-expanded="true"] span:first-child {
-  transform: translateY(4px) rotate(45deg);
+  transform: translateY(4.5px) rotate(45deg);
 }
 
 .menu-toggle[aria-expanded="true"] span:last-child {
-  transform: translateY(-4px) rotate(-45deg);
+  width: 100%;
+  transform: translateY(-4.5px) rotate(-45deg);
 }
 
+/* Phone menu: reads like the list of values. */
 .mobile-menu {
   position: fixed;
-  inset: var(--header-h) 0 0 0;
+  inset: 0;
   z-index: 99;
-  background: var(--bg);
-  padding: 2rem;
+  padding: calc(var(--header-h) + 1.5rem) 0 2rem;
+  overflow-y: auto;
+  background: var(--deep);
+  color: var(--cream);
+  animation: mobile-menu-in 0.45s var(--ease) both;
+}
+
+@keyframes mobile-menu-in {
+  from {
+    clip-path: polygon(100% 0, 100% 0, 100% 0, 100% 0);
+  }
+
+  to {
+    clip-path: polygon(-20% 0, 100% 0, 100% 100%, -20% 100%);
+  }
+}
+
+.mobile-menu[hidden] {
+  display: none;
 }
 
 .mobile-menu nav {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  min-height: 100%;
 }
 
 .mobile-menu a {
+  position: relative;
+  isolation: isolate;
+  padding: 0.95rem 4vw 0.75rem;
   font-family: var(--font-display);
-  font-size: 2rem;
-  letter-spacing: 0.04em;
+  font-size: clamp(3rem, 15vw, 4.4rem);
+  line-height: 1;
+  letter-spacing: 0.03em;
   text-transform: uppercase;
+}
+
+.mobile-menu a::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 1.25rem 0 0;
+  background: var(--cream);
+  clip-path: polygon(0 0, 0 0, 0 100%, 0 100%);
+  transition: clip-path 0.4s var(--ease);
+}
+
+.mobile-menu a:is([aria-current], :active) {
+  color: var(--accent);
+}
+
+.mobile-menu a:is([aria-current], :active)::before {
+  clip-path: polygon(0 0, 100% 0, calc(100% - 1rem) 100%, 0 100%);
+}
+
+.lang-dropdown--mobile {
+  margin: auto 4vw 0;
+  padding-top: 1rem;
+  border-top: 2px solid rgba(248, 239, 230, 0.25);
+}
+
+.lang-dropdown--mobile .lang-dropdown-btn {
+  font-size: 1.6rem;
+}
+
+.lang-dropdown--mobile .lang-dropdown-menu {
+  z-index: 5;
 }
 
 @media (min-width: 768px) {
@@ -662,41 +691,6 @@ video.hero-shot {
   }
 }
 
-/* Sections */
-.section {
-  padding: clamp(4rem, 10vw, 7rem) 0;
-}
-
-.section-tag {
-  display: inline-block;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--accent-text);
-  margin-bottom: 0.75rem;
-}
-
-.section-title {
-  font-family: var(--font-display);
-  font-size: clamp(2.5rem, 6vw, 3.5rem);
-  font-weight: 400;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  margin: 0 0 1rem;
-  line-height: 1;
-}
-
-.section-desc {
-  color: var(--text-muted);
-  max-width: 36rem;
-  margin: 0;
-}
-
-.section-header {
-  margin-bottom: 3rem;
-}
-
 .sr-only {
   position: absolute;
   width: 1px;
@@ -801,6 +795,13 @@ video.hero-shot {
   font-weight: 500;
   line-height: 1.45;
   text-wrap: pretty;
+}
+
+/* When and where the game comes out: the one fact a partner looks for. */
+.band-release {
+  margin: 0.9rem 0 0;
+  font-weight: 600;
+  text-wrap: balance;
 }
 
 /* Origin and collaborators: context, not pitch, so it sits quieter. */
@@ -946,8 +947,7 @@ video.hero-shot {
    portraits beside it. */
 .about {
   --bg: #990f15;
-  --deep: #760a0f;
-  --text: #f8efe6;
+  --text: var(--cream);
   --text-muted: #f3dfd6;
   position: relative;
   isolation: isolate;
@@ -1073,57 +1073,12 @@ video.hero-shot {
   white-space: pre-line;
 }
 
-/* What we hold to: the darker ground the flower grows from. Each value has its
-   own emblem, all cut from that same flower. */
-.about-values {
-  display: grid;
-  gap: 2.25rem;
-  margin: 0;
-  padding: 2.75rem max(4vw, calc(50% - 560px)) 3.25rem;
-  background: var(--deep);
-  list-style: none;
-}
-
-.about-values li {
-  display: grid;
-  grid-template-columns: 5.5rem minmax(0, 1fr);
-  gap: 1.25rem;
-  align-items: center;
-}
-
-.about-values p {
-  margin: 0;
-  font-size: 0.95rem;
-  line-height: 1.5;
-  color: var(--text-muted);
-  text-wrap: pretty;
-}
-
-.about-values strong {
-  display: block;
-  margin-bottom: 0.4rem;
-  font-family: var(--font-display);
-  font-size: 1.9rem;
-  font-weight: 400;
-  letter-spacing: 0.03em;
-  line-height: 1;
-  text-transform: uppercase;
-  color: var(--text);
-}
-
-.emblem {
-  display: block;
-  width: 100%;
-  overflow: visible;
-}
-
 @media (min-width: 900px) {
   /* The middle two columns are the site's container; the portraits run past it
      to the edge of the screen. */
   .about {
     display: grid;
     grid-template-columns: minmax(4vw, 1fr) repeat(2, minmax(0, 560px)) minmax(4vw, 1fr);
-    grid-template-rows: 1fr auto;
     min-height: 100svh;
   }
 
@@ -1140,9 +1095,9 @@ video.hero-shot {
   }
 
   .team {
-    --slant: clamp(4rem, 7.6vw, 7rem);
-    grid-area: 1 / 3 / 2 / 5;
-    margin-left: calc(var(--slant) * -0.5);
+    --slant: min(18svh, 10vw);
+    grid-area: 1 / 1 / 2 / 5;
+    margin-left: 54%;
   }
 
   .team-member {
@@ -1155,34 +1110,15 @@ video.hero-shot {
 
   .team-member .team-caption,
   .team-member + .team-member .team-caption {
-    left: calc(var(--slant) * 0.45);
+    right: var(--slant);
+    left: calc(var(--slant) * 0.2 + 0.75rem);
   }
 
-  .about-values {
-    grid-area: 2 / 1 / 3 / 5;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 2.5rem;
-    padding-block: clamp(1.25rem, 4svh, 2.75rem);
+  .team-name {
+    white-space: nowrap;
   }
 
-  .about-values li {
-    grid-template-columns: minmax(0, 20rem);
-    justify-content: center;
-    align-content: start;
-    justify-items: center;
-    gap: 0.9rem;
-    text-align: center;
-  }
-
-  .about-values p {
-    text-wrap: balance;
-  }
-
-  .emblem {
-    width: clamp(4rem, 11svh, 6.5rem);
-  }
-
-  /* Rooted on the dark band, head clear of the site header. */
+  /* Rooted on the section below, head clear of the site header. */
   .about-flower {
     grid-area: 1 / 2;
     position: static;
@@ -1192,112 +1128,383 @@ video.hero-shot {
   }
 }
 
-/* Short laptop screens: tighter values and captions, so the names stay off the
-   faces and the section still fits one screen. */
-@media (min-width: 900px) and (max-height: 760px) {
-  .about-values li {
-    gap: 0.6rem;
+/* What we hold to, as a game menu: the selected value lights up and its game
+   shows in the window beside it. On small screens each value keeps its own art. */
+.values {
+  --text: var(--cream);
+  --text-muted: #f3dfd6;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--deep);
+  color: var(--text);
+}
+
+.values-title {
+  width: var(--container);
+  margin: 0 auto;
+  padding-block: 3.5rem 1.75rem;
+  font-family: var(--font-display);
+  font-size: clamp(3.4rem, 16vw, 5rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+/* Bebas Neue has no letters for these; what stands in for it runs much wider. */
+:is(.values-title, .reach-title):is(:lang(ru), :lang(zh), :lang(ja), :lang(ko), :lang(th)) {
+  font-size: clamp(1.9rem, 9.4vw, 3.4rem);
+  letter-spacing: 0;
+}
+
+.values-list {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.value {
+  position: relative;
+}
+
+.value-art {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.value-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.value:nth-child(2) .value-art img {
+  object-position: 50% 25%;
+}
+
+.value:nth-child(3) .value-art img {
+  object-position: 50% 10%;
+}
+
+/* Lifted a little, to leave the game's HUD out of the frame. */
+@media (max-width: 899px) {
+  .value:first-child .value-art img {
+    height: 114%;
+    transform: translateY(-12%);
+  }
+}
+
+/* Dark footing for the text. */
+.value-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(60, 4, 7, 0.95) 30%, rgba(60, 4, 7, 0) 85%);
+}
+
+.value-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 4.5rem;
+  gap: 1.25rem;
+  align-items: center;
+  padding: 9rem 4vw 1.5rem;
+}
+
+.value-row .emblem {
+  order: 1;
+}
+
+.value-row p {
+  margin: 0;
+  line-height: 1.5;
+  color: var(--text-muted);
+  text-wrap: pretty;
+}
+
+.value-row strong {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-family: var(--font-display);
+  font-size: 2.1rem;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+/* Drawn in the text colour, so an emblem can sit on either ground. */
+.emblem {
+  --ground: var(--deep);
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+@media (min-width: 900px) {
+  /* The window leans like the portraits. --edge is its width along the bottom of
+     the screen, --side the left margin the title and the rows share. */
+  .values {
+    --slant: 18svh;
+    --edge: 47%;
+    --side: max(4vw, calc(50vw - 560px));
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 100svh;
+    padding-block: calc(var(--header-h) + 1rem) 1.5rem;
   }
 
-  .emblem {
-    width: 3.5rem;
+  /* The window's own ground: the lit bar runs behind it, so the bar always ends on
+     the slant, wherever its row falls. */
+  .values::before {
+    content: "";
+    position: absolute;
+    z-index: -2;
+    inset: 0 0 0 calc(100% - var(--edge));
+    background: var(--deep);
+    clip-path: polygon(var(--slant) 0, 100% 0, 100% 100%, 0 100%);
   }
 
-  .team-photo {
-    object-position: 50% 32%;
+  .values-title {
+    width: auto;
+    margin: 0;
+    padding: 0 var(--edge) min(1.75rem, 2.4svh) var(--side);
+    font-size: clamp(3.4rem, min(6.4vw, 11svh), 6.5rem);
   }
 
-  .team-caption {
-    bottom: 0.6rem;
+  :is(.values-title, .reach-title):is(:lang(ru), :lang(zh), :lang(ja), :lang(ko), :lang(th)) {
+    font-size: clamp(2.2rem, min(4vw, 7svh), 4.2rem);
   }
 
-  .team-name {
-    margin-bottom: 0.25rem;
-    font-size: 2rem;
+  .values-list {
+    gap: 0.25rem;
   }
 
-  .team-role {
-    font-size: 0.85rem;
-    line-height: 1.35;
-    min-height: 4.05em;
+  /* A transform here would trap the art inside the list instead of the section. */
+  .values .values-list.is-visible {
+    transform: none;
   }
+
+  .value {
+    position: static;
+  }
+
+  .value-art {
+    inset: 0 0 0 calc(100% - var(--edge));
+    clip-path: polygon(var(--slant) 0, 100% 0, 100% 100%, 0 100%);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s var(--ease);
+  }
+
+  .value-art img {
+    scale: 1.06;
+    transition: scale 0.9s var(--ease);
+  }
+
+  /* Keeps the letter's lines clear of the slant. */
+  .value:first-child .value-art img {
+    object-position: 41% 50%;
+  }
+
+  .value-art::after {
+    content: none;
+  }
+
+  .value.is-on .value-art {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .value.is-on .value-art img {
+    scale: 1;
+  }
+
+  .value-row {
+    --lean: 1.6rem;
+    position: relative;
+    grid-template-columns: minmax(0, 27rem) clamp(4rem, 11svh, 6.5rem);
+    justify-content: start;
+    gap: 1.75rem;
+    margin-right: calc(var(--edge) - var(--slant) * 0.25);
+    padding: clamp(0.8rem, 2.6svh, 1.6rem) 1.75rem clamp(0.8rem, 2.6svh, 1.6rem) var(--side);
+    transition: color 0.25s;
+  }
+
+  /* The bar opens and closes by its clip, not by scaling: a scale would flatten
+     the slant on the way. */
+  .value-row::before {
+    content: "";
+    position: absolute;
+    z-index: -3;
+    inset: 0 calc(var(--slant) * -1) 0 0;
+    background: var(--cream);
+    clip-path: polygon(100% 0, 100% 0, calc(100% - var(--lean)) 100%, calc(100% - var(--lean)) 100%);
+    transition: clip-path 0.4s var(--ease);
+  }
+
+  .value-row strong {
+    font-size: clamp(2.3rem, min(3.9vw, 7svh), 3.6rem);
+  }
+
+  .value-row p,
+  .value-row strong {
+    transition: color 0.25s;
+  }
+
+  .value.is-on .value-row {
+    color: #990f15;
+  }
+
+  .value.is-on .value-row::before {
+    clip-path: polygon(0 0, 100% 0, calc(100% - var(--lean)) 100%, calc(0% - var(--lean)) 100%);
+  }
+
+  .value.is-on .value-row strong {
+    color: #990f15;
+  }
+
+  .value.is-on .value-row p {
+    color: #4b1a1a;
+  }
+
+  .value.is-on .emblem {
+    --ground: var(--cream);
+  }
+}
+
+/* Wide screens have room to spare: the portraits step further from the text. */
+@media (min-width: 1600px) {
+  .team {
+    margin-left: 58%;
+  }
+}
+
+/* Contact: back to black, as the site opens, with the flower in full red. Each
+   column is one link. */
+.reach {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: calc(var(--header-h) + 2rem) 4vw 3.5rem;
+  background: var(--bg);
+  color: #f8efe6;
+}
+
+.reach-flower {
+  position: absolute;
+  z-index: -1;
+  top: 2rem;
+  right: -6.5rem;
+  height: 46rem;
+  aspect-ratio: 144 / 416;
+  background: var(--accent);
+  mask: url("assets/flor.webp") center / contain no-repeat;
+}
+
+.reach-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(3.4rem, 16vw, 5rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.contacts {
+  display: grid;
+  gap: 2rem;
+  margin: 3rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contact {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 19rem;
+}
+
+.contact-label {
+  margin: 0 0 0.45rem;
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  line-height: 1;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+
+.contact-hint {
+  margin: 0 0 0.6rem;
+  line-height: 1.5;
+  color: #c9bfb8;
+  text-wrap: pretty;
+}
+
+.contact-email {
+  margin-top: auto;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--accent-text);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.35em;
+  transition: color 0.2s;
+}
+
+.contact-email::after {
+  content: "";
+  position: absolute;
+  inset: -0.75rem;
+}
+
+.contact:hover :is(.contact-label, .contact-email),
+.contact:has(:focus-visible) :is(.contact-label, .contact-email) {
+  color: var(--accent-text);
 }
 
 /* On desktop the wheel moves one section at a time (main.js), so each one fills
    the screen; the last shares it with the footer. */
 @media (min-width: 900px) {
   .reach {
-    display: flex;
-    align-items: center;
-    padding: calc(var(--header-h) + 1.5rem) 0 2.5rem;
+    --side: max(4vw, calc(50vw - 560px));
+    display: grid;
+    align-content: center;
     min-height: calc(100svh - var(--footer-h));
+    padding: calc(var(--header-h) + 0.75rem) var(--side) 1rem;
+  }
+
+  .reach-flower {
+    top: var(--header-h);
+    right: min(calc(var(--side) - 5rem), calc(15vw - 16.5rem));
+    height: 118%;
+  }
+
+  .reach-title {
+    font-size: clamp(3.4rem, min(7.6vw, 13svh), 7.4rem);
+  }
+
+  .contacts {
+    grid-template-columns: repeat(3, minmax(0, 15.5rem));
+    gap: 2.5rem;
+    margin-top: clamp(1.25rem, 5.5svh, 4.5rem);
   }
 
   .site-footer {
     height: var(--footer-h);
   }
-}
-
-/* Reach — contact & press */
-.reach {
-  background: linear-gradient(180deg, var(--bg) 0%, var(--bg-elevated) 40%, var(--bg) 100%);
-  border-top: 1px solid var(--border);
-}
-
-.contact-cards {
-  display: grid;
-  gap: 1rem;
-}
-
-@media (min-width: 900px) {
-  .contact-cards {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-.contact-card {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  padding: 1.5rem;
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  transition: border-color 0.25s;
-}
-
-.contact-card:hover {
-  border-color: rgba(255, 255, 255, 0.14);
-}
-
-.contact-label {
-  display: block;
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--accent-text);
-  margin-bottom: 0.4rem;
-}
-
-.contact-hint {
-  font-size: 0.85rem;
-  color: var(--text-muted);
-  margin: 0 0 0.65rem;
-  line-height: 1.45;
-}
-
-.contact-email {
-  font-size: 0.95rem;
-  font-weight: 500;
-  color: var(--text);
-  word-break: break-all;
-  margin-top: auto;
-  transition: color 0.2s;
-}
-
-.contact-email:hover {
-  color: var(--accent-text);
 }
 
 /* Footer */
@@ -1349,6 +1556,9 @@ video.hero-shot {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
+  /* Room for a thumb, taken back by the margin so nothing moves. */
+  margin: -0.75rem -0.6rem;
+  padding: 0.75rem 0.6rem;
   font-size: 0.85rem;
   color: var(--text-muted);
   text-decoration: none;
@@ -1547,33 +1757,67 @@ video.hero-shot {
   }
 
   /* The silhouette grows from the root too, slowly, behind everything else. */
-  .about-flower {
+  .about-flower,
+  .reach-flower {
     opacity: 1;
     transform: none;
     transition: none;
   }
 
-  .about-flower:not(.is-visible) {
+  :is(.about-flower, .reach-flower):not(.is-visible) {
     opacity: 0;
   }
 
-  .about-flower.is-visible {
+  :is(.about-flower, .reach-flower).is-visible {
     animation: unveil 1.8s var(--ease) backwards;
   }
 
-  /* Each emblem acts out its value once: the lens closes in, the credits roll by
-     and the flower stays, the seal is stamped. */
-  .about-values.is-visible .lens-view {
+  /* The menu's rows arrive one after the other. */
+  .values-list {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .values-list:not(.is-visible) > * {
+    opacity: 0;
+  }
+
+  .values-list.is-visible .value-row {
+    animation: rise 0.8s var(--ease) backwards;
+  }
+
+  .values-list.is-visible .value:nth-child(2) .value-row {
+    animation-delay: 0.12s;
+  }
+
+  .values-list.is-visible .value:nth-child(3) .value-row {
+    animation-delay: 0.24s;
+  }
+
+  .values-list.is-visible .value-art img {
+    animation: unveil 1s var(--ease) backwards;
+  }
+
+  /* Each emblem acts out its value: the lens closes in, the credits roll by and
+     the flower stays, the seal is stamped. In the menu, that is on selection. */
+  .values-list.is-visible .lens-view {
     transform-origin: 50px 50px;
-    animation: lens-zoom 1.4s var(--ease) 0.3s backwards;
+    animation: lens-zoom 1.2s var(--ease) 0.1s backwards;
   }
 
-  .about-values.is-visible .credits-roll {
-    animation: credits-roll 2s ease-out 0.4s backwards;
+  .values-list.is-visible .credits-roll {
+    animation: credits-roll 1.6s ease-out backwards;
   }
 
-  .about-values.is-visible .emblem--seal {
-    animation: stamp 0.45s cubic-bezier(0.5, 0, 0.9, 0.5) 0.9s backwards;
+  .values-list.is-visible .emblem--seal {
+    animation: stamp 0.4s cubic-bezier(0.5, 0, 0.9, 0.5) backwards;
+  }
+
+  @media (min-width: 900px) {
+    .values-list.is-visible .value:not(.is-on) :is(.lens-view, .credits-roll, .emblem--seal) {
+      animation: none;
+    }
   }
 
   /* Portraits uncover from the bottom up, like the flower. */
@@ -1626,7 +1870,8 @@ video.hero-shot {
     transition: none;
   }
 
-  .team-member:hover .team-photo {
+  .team-member:hover .team-photo,
+  .value .value-art img {
     scale: none;
   }
 
@@ -1635,11 +1880,11 @@ video.hero-shot {
   }
 
   .lang-dropdown-menu {
-    animation: none;
+    transition: none;
   }
 
-  .lang-dropdown-btn:hover,
-  .lang-dropdown-option:hover {
-    transform: none;
+  .lang-dropdown-menu li,
+  .mobile-menu {
+    animation: none;
   }
 }
