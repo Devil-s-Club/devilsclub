@@ -942,233 +942,294 @@ video.hero-shot {
   color: var(--accent-text);
 }
 
-/* About */
-
-/* The page runs black end to end, so nothing reads as a new chapter. This one
-   section inverts. The tokens are redefined on the section rather than each rule
-   overridden, so everything inside follows, including the accent: #e85158 is
-   tuned for a dark backdrop and only reaches 3.5:1 on this one, while the deep
-   brand red clears AA here. */
+/* About: the brand red, once, at full strength. The motto leads, with the two
+   portraits beside it. */
 .about {
-  --bg: #f0ede8;
-  --bg-elevated: #e7e3dc;
-  --bg-card: #ffffff;
-  --text: #17171a;
-  --text-muted: #55524d;
-  --border: rgba(0, 0, 0, 0.14);
-  --accent-text: #8c0e14;
-  --accent-dim: rgba(153, 15, 21, 0.1);
+  --bg: #990f15;
+  --deep: #760a0f;
+  --text: #f8efe6;
+  --text-muted: #f3dfd6;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   background: var(--bg);
   color: var(--text);
 }
 
-/* One section: who we are and what we hold to side by side, the people below. */
-.about-grid {
-  display: grid;
-  gap: 2.5rem;
+/* The logo's thorned flower as a silhouette, one shade down. */
+.about-flower {
+  position: absolute;
+  z-index: -1;
+  top: 1.5rem;
+  right: -1rem;
+  height: 34rem;
+  aspect-ratio: 144 / 416;
+  background: var(--deep);
+  mask: url("assets/flor.webp") center / contain no-repeat;
 }
 
-@media (min-width: 800px) {
-  .about-grid {
-    grid-template-columns: 1.1fr 0.9fr;
-    gap: 4rem;
-  }
+.about-copy {
+  width: var(--container);
+  margin-inline: auto;
+  padding-block: 5rem 2.5rem;
 }
 
-.about-stat {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-}
-
-.about-facts {
-  display: flex;
-  gap: 2.5rem;
-  margin-top: 1.75rem;
-}
-
-.about-stat-num {
-  font-family: var(--font-display);
-  font-size: 2.25rem;
-  letter-spacing: 0.04em;
+.about-motto {
+  margin: 0;
+  font-family: var(--font-slogan);
+  font-size: clamp(3.1rem, 14vw, 5.5rem);
+  font-weight: 500;
   line-height: 1;
-  color: var(--accent-text);
-}
-
-.about-stat-label {
-  font-size: 0.85rem;
-  color: var(--text-muted);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
 }
 
 .about-copy p {
-  color: var(--text-muted);
-  margin: 0 0 1.25rem;
+  max-width: 30rem;
+  margin: 1.5rem 0 0;
+  text-wrap: pretty;
 }
 
-.about-values {
-  list-style: none;
-  padding: 0;
+/* The portraits stand like a character select: cut on one slant, with a strip of
+   the section's red between them. --slant is how far each cut leans. */
+.team {
+  --slant: 2.25rem;
+  display: flex;
   margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
-}
-
-.about-values li {
-  padding-left: 1rem;
-  border-left: 2px solid var(--accent);
-  color: var(--text-muted);
-  font-size: 0.95rem;
-}
-
-.about-values strong {
-  color: var(--text);
-  display: block;
-  margin-bottom: 0.15rem;
-}
-
-/* Team */
-/* The team sits on About's light backdrop: the red halo behind the avatars was
-   lit for black and turns muddy here. */
-.about .team-grid {
-  margin-top: clamp(3rem, 6vw, 4.5rem);
-}
-
-.about .team-avatar {
-  box-shadow: 0 0 0 1px var(--border), 0 6px 18px rgba(0, 0, 0, 0.12);
-}
-
-.team-grid {
-  display: grid;
-  gap: 1.25rem;
-  width: 100%;
-  max-width: var(--container);
-  margin-inline: auto;
-}
-
-@media (min-width: 560px) {
-  .team-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.35rem;
-  }
-}
-
-@media (min-width: 560px) and (max-width: 959px) {
-  .team-card:last-child:nth-child(odd) {
-    grid-column: 1 / -1;
-    width: min(100%, 20rem);
-    justify-self: center;
-  }
-}
-
-@media (min-width: 960px) {
-  /* The whole team on one row. */
-  .team-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-
-  .team-card {
-    padding: 1.5rem 1.1rem;
-  }
-}
-
-.team-card {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  height: 100%;
-  padding: 1.75rem 1.35rem;
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  text-align: center;
-}
-
-.team-avatar {
-  width: 7rem;
-  height: 7rem;
-  margin: 0 auto 1.25rem;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-  background:
-    radial-gradient(circle at 35% 30%, var(--accent-dim), transparent 65%),
-    var(--bg);
-  border: none;
-  /* No ring: the photo sits flush and a halo lights it from behind. */
-  box-shadow: 0 0 24px 3px var(--glow);
-  font-family: var(--font-display);
-  font-size: 1.75rem;
-  letter-spacing: 0.04em;
-  color: var(--accent-text);
-}
-
-.team-avatar--photo {
-  position: relative;
-  display: block;
   padding: 0;
-  background: var(--bg);
+  list-style: none;
 }
 
-.team-avatar--photo img {
+.team-member {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: clamp(21rem, 78vw, 40rem);
+  overflow: hidden;
+  clip-path: polygon(0 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%);
+}
+
+.team-member + .team-member {
+  margin-left: calc(0.5rem - var(--slant));
+  clip-path: polygon(var(--slant) 0, 100% 0, 100% 100%, 0 100%);
+}
+
+/* Dark footing for the names. */
+.team-member::after {
+  content: "";
+  position: absolute;
+  inset: 45% 0 -1px;
+  background: linear-gradient(to top, rgba(60, 4, 7, 0.95), rgba(60, 4, 7, 0));
+  pointer-events: none;
+}
+
+.team-photo {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  max-width: none;
   object-fit: cover;
-  object-position: 50% 50%;
+  object-position: 50% 12%;
+  filter: grayscale(1);
+  transition: filter 0.5s var(--ease), scale 0.7s var(--ease);
 }
 
-.team-alias {
-  display: block;
-  font-size: 0.85em;
-  letter-spacing: 0.06em;
-  color: var(--text-muted);
+/* The photos are in colour; black and white is the resting state. */
+@media (hover: hover) {
+  .team-member:hover .team-photo {
+    filter: grayscale(0);
+    scale: 1.04;
+  }
+}
+
+.team-caption {
+  position: absolute;
+  z-index: 1;
+  inset: auto calc(var(--slant) + 0.25rem) 1.25rem max(1rem, 4vw);
+}
+
+.team-member + .team-member .team-caption {
+  right: 0.5rem;
+  left: calc(var(--slant) * 0.45 + 0.5rem);
 }
 
 .team-name {
+  margin: 0 0 0.4rem;
   font-family: var(--font-display);
-  font-size: 1.5rem;
-  letter-spacing: 0.04em;
+  font-size: clamp(1.9rem, 3.2vw, 3rem);
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  line-height: 1;
   text-transform: uppercase;
-  margin: 0 0 0.35rem;
-  line-height: 1.1;
 }
 
+/* One role per line: the translations carry the line breaks. Three lines are
+   reserved so both names sit level. */
 .team-role {
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--accent-text);
+  min-height: 4.35em;
   margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  white-space: pre-line;
+}
+
+/* What we hold to: the darker ground the flower grows from. Each value has its
+   own emblem, all cut from that same flower. */
+.about-values {
+  display: grid;
+  gap: 2.25rem;
+  margin: 0;
+  padding: 2.75rem max(4vw, calc(50% - 560px)) 3.25rem;
+  background: var(--deep);
+  list-style: none;
+}
+
+.about-values li {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: center;
+}
+
+.about-values p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+  text-wrap: pretty;
+}
+
+.about-values strong {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.emblem {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+@media (min-width: 900px) {
+  /* The middle two columns are the site's container; the portraits run past it
+     to the edge of the screen. */
+  .about {
+    display: grid;
+    grid-template-columns: minmax(4vw, 1fr) repeat(2, minmax(0, 560px)) minmax(4vw, 1fr);
+    grid-template-rows: 1fr auto;
+    min-height: 100svh;
+  }
+
+  .about-copy {
+    grid-area: 1 / 2;
+    align-self: center;
+    width: auto;
+    margin: 0;
+    padding: calc(var(--header-h) + 1.5rem) 1.5rem 1.5rem 0;
+  }
+
+  .about-motto {
+    font-size: clamp(3.2rem, 5.7vw, 5.1rem);
+  }
+
+  .team {
+    --slant: clamp(4rem, 7.6vw, 7rem);
+    grid-area: 1 / 3 / 2 / 5;
+    margin-left: calc(var(--slant) * -0.5);
+  }
+
+  .team-member {
+    min-height: 0;
+  }
+
+  .team-member:first-child {
+    clip-path: polygon(var(--slant) 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%);
+  }
+
+  .team-member .team-caption,
+  .team-member + .team-member .team-caption {
+    left: calc(var(--slant) * 0.45);
+  }
+
+  .about-values {
+    grid-area: 2 / 1 / 3 / 5;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.5rem;
+    padding-block: clamp(1.25rem, 4svh, 2.75rem);
+  }
+
+  .about-values li {
+    grid-template-columns: minmax(0, 20rem);
+    justify-content: center;
+    align-content: start;
+    justify-items: center;
+    gap: 0.9rem;
+    text-align: center;
+  }
+
+  .about-values p {
+    text-wrap: balance;
+  }
+
+  .emblem {
+    width: clamp(4rem, 11svh, 6.5rem);
+  }
+
+  /* Rooted on the dark band, head clear of the site header. */
+  .about-flower {
+    grid-area: 1 / 2;
+    position: static;
+    align-self: end;
+    justify-self: end;
+    height: calc(100% - var(--header-h) - 1rem);
+  }
+}
+
+/* Short laptop screens: tighter values and captions, so the names stay off the
+   faces and the section still fits one screen. */
+@media (min-width: 900px) and (max-height: 760px) {
+  .about-values li {
+    gap: 0.6rem;
+  }
+
+  .emblem {
+    width: 3.5rem;
+  }
+
+  .team-photo {
+    object-position: 50% 32%;
+  }
+
+  .team-caption {
+    bottom: 0.6rem;
+  }
+
+  .team-name {
+    margin-bottom: 0.25rem;
+    font-size: 2rem;
+  }
+
+  .team-role {
+    font-size: 0.85rem;
+    line-height: 1.35;
+    min-height: 4.05em;
+  }
 }
 
 /* On desktop the wheel moves one section at a time (main.js), so each one fills
    the screen; the last shares it with the footer. */
 @media (min-width: 900px) {
-  .about,
   .reach {
     display: flex;
     align-items: center;
     padding: calc(var(--header-h) + 1.5rem) 0 2.5rem;
-  }
-
-  .about {
-    min-height: 100svh;
-  }
-
-  .about .section-header {
-    margin-bottom: 2rem;
-  }
-
-  .about .team-grid {
-    margin-top: 2.5rem;
-  }
-
-  .reach {
     min-height: calc(100svh - var(--footer-h));
   }
 
@@ -1345,6 +1406,215 @@ video.hero-shot {
   transform: translateY(0);
 }
 
+/* Everything below moves only for people who haven't asked for less motion.
+   These are animations, not transitions, so a hover on the same element never
+   inherits an entrance delay. */
+@property --grow {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+
+@property --wipe {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
+
+@keyframes logo-draw {
+  from {
+    --grow: -12%;
+    --wipe: -20%;
+  }
+  55% {
+    --grow: 100%;
+  }
+  30% {
+    --wipe: -20%;
+  }
+}
+
+@keyframes light-up {
+  from {
+    color: var(--text);
+  }
+}
+
+@keyframes unveil {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes lens-zoom {
+  from {
+    transform: scale(0.45);
+  }
+}
+
+@keyframes credits-roll {
+  from {
+    transform: translateY(80px);
+  }
+}
+
+@keyframes stamp {
+  from {
+    opacity: 0;
+    transform: scale(1.7) rotate(-14deg);
+  }
+}
+
+@keyframes settle {
+  from {
+    scale: 1.14;
+  }
+}
+
+@keyframes vase-rise {
+  from {
+    transform: translateY(16%);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Hero: the thorned flower grows from the root, the name follows it, and the
+     motto's last word lights up red. The logo is one image, so two masks split
+     it: the flower is the left 23.5%. */
+  .hero-content:not(.is-visible) {
+    opacity: 0;
+  }
+
+  .hero-logo {
+    mask:
+      linear-gradient(to top, #000 var(--grow), transparent calc(var(--grow) + 12%)) left / 23.5% 100% no-repeat,
+      linear-gradient(to right, #000 var(--wipe), transparent calc(var(--wipe) + 20%)) right / 76.5% 100% no-repeat;
+  }
+
+  .hero-content.is-visible .hero-logo {
+    animation: logo-draw 1.5s ease-out backwards;
+  }
+
+  .hero-content.is-visible .hero-slogan {
+    animation: rise 0.8s var(--ease) 0.9s backwards;
+  }
+
+  .hero-content.is-visible .slogan-accent {
+    animation: light-up 0.7s ease-out 1.6s backwards;
+  }
+
+  .hero-content.is-visible .hero-cta {
+    animation: rise 0.8s var(--ease) 1.1s backwards;
+  }
+
+  /* Children arrive one after the other instead of as a block. */
+  .reveal--stagger,
+  .reveal--team {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .reveal--stagger:not(.is-visible) > *,
+  .reveal--team:not(.is-visible) > * {
+    opacity: 0;
+  }
+
+  .reveal--stagger.is-visible > * {
+    animation: rise 0.8s var(--ease) backwards;
+  }
+
+  .reveal--stagger.is-visible > :nth-child(2) {
+    animation-delay: 0.12s;
+  }
+
+  .reveal--stagger.is-visible > :nth-child(3) {
+    animation-delay: 0.24s;
+  }
+
+  .reveal--stagger.is-visible > :nth-child(n + 4) {
+    animation-delay: 0.36s;
+  }
+
+  /* The silhouette grows from the root too, slowly, behind everything else. */
+  .about-flower {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .about-flower:not(.is-visible) {
+    opacity: 0;
+  }
+
+  .about-flower.is-visible {
+    animation: unveil 1.8s var(--ease) backwards;
+  }
+
+  /* Each emblem acts out its value once: the lens closes in, the credits roll by
+     and the flower stays, the seal is stamped. */
+  .about-values.is-visible .lens-view {
+    transform-origin: 50px 50px;
+    animation: lens-zoom 1.4s var(--ease) 0.3s backwards;
+  }
+
+  .about-values.is-visible .credits-roll {
+    animation: credits-roll 2s ease-out 0.4s backwards;
+  }
+
+  .about-values.is-visible .emblem--seal {
+    animation: stamp 0.45s cubic-bezier(0.5, 0, 0.9, 0.5) 0.9s backwards;
+  }
+
+  /* Portraits uncover from the bottom up, like the flower. */
+  .team.is-visible .team-photo {
+    animation: unveil 1s var(--ease) backwards;
+  }
+
+  .team.is-visible .team-caption {
+    animation: rise 0.7s var(--ease) 0.4s backwards;
+  }
+
+  .team.is-visible .team-member:nth-child(2) .team-photo {
+    animation-delay: 0.18s;
+  }
+
+  .team.is-visible .team-member:nth-child(2) .team-caption {
+    animation-delay: 0.58s;
+  }
+
+  /* Game art settles into place as its band scrolls in. The timeline is named on
+     the band because its overflow would otherwise make it the scroller. Browsers
+     without scroll timelines show the art still. */
+  @supports (animation-timeline: view()) {
+    .band {
+      view-timeline: --band;
+    }
+
+    .band-art {
+      animation: settle linear both;
+      animation-timeline: --band;
+      animation-range: entry 0% entry 100%;
+    }
+
+    .band-vase {
+      animation: vase-rise linear both;
+      animation-timeline: --band;
+      animation-range: entry 0% entry 100%;
+    }
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -1354,6 +1624,10 @@ video.hero-shot {
     opacity: 1;
     transform: none;
     transition: none;
+  }
+
+  .team-member:hover .team-photo {
+    scale: none;
   }
 
   .hero-scroll {

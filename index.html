@@ -21,7 +21,7 @@
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.2.3/css/flag-icons.min.css"
     />
-    <link rel="stylesheet" href="styles.css?v=12" />
+    <link rel="stylesheet" href="styles.css?v=23" />
   </head>
   <body id="top">
     <div class="grain" aria-hidden="true"></div>
@@ -133,7 +133,7 @@
             <div class="hero-shot" style="background-image: url('assets/hero/hero-entrelinhas-2.webp')"></div>
           </div>
         </div>
-        <div class="hero-content reveal">
+        <div class="hero-content">
           <h1 id="hero-title" class="hero-brand">
             <img src="assets/logo-hero.webp" alt="Devil's Club" class="hero-logo" width="659" height="416" decoding="async" />
           </h1>
@@ -166,7 +166,7 @@
             ></video>
           </div>
           <div class="container band-inner">
-            <div class="band-copy reveal">
+            <div class="band-copy reveal reveal--stagger">
               <h3 id="pebbleshore-title" class="band-title">
                 <img src="assets/jogos/pebbleshore-logo.webp" alt="Pebbleshore" class="band-logo" width="829" height="507" loading="lazy" decoding="async" />
               </h3>
@@ -219,7 +219,7 @@
             ></video>
           </div>
           <div class="container band-inner">
-            <div class="band-copy reveal">
+            <div class="band-copy reveal reveal--stagger">
               <h3 id="entrelinhas-title" class="band-title">
                 <img src="assets/faixas/entrelinhas-logo.webp" alt="Entrelinhas" class="band-logo" width="823" height="621" loading="lazy" decoding="async" />
               </h3>
@@ -255,7 +255,7 @@
             <img class="band-vase" src="assets/faixas/lily-vaso.webp" alt="" width="1055" height="1030" loading="lazy" decoding="async" />
           </div>
           <div class="container band-inner">
-            <div class="band-copy reveal">
+            <div class="band-copy reveal reveal--stagger">
               <h3 id="lily-title" class="band-title">
                 <img src="assets/faixas/lily-logo.webp" alt="My Eternal Lily" class="band-logo" width="1122" height="232" loading="lazy" decoding="async" />
               </h3>
@@ -285,115 +285,84 @@
         </article>
       </section>
 
-      <section class="section about" id="sobre" aria-labelledby="about-title">
-        <div class="container">
-          <header class="section-header reveal">
-            <span class="section-tag" data-i18n="about.tag">Quem somos</span>
-            <h2 id="about-title" class="section-title" data-i18n="about.title">O Devil's Club</h2>
-          </header>
+      <section class="about" id="sobre" aria-label="Quem somos" data-i18n-attr="aria-label:about.tag">
+        <div class="about-flower reveal" aria-hidden="true"></div>
 
-          <div class="about-grid">
-            <div class="about-copy reveal">
-              <p data-i18n-html="about.p1">
-                Devil's Club é um estúdio independente de jogos de São Paulo, Brasil. O nome vem do
-                apelido do fundador, Fabio Ferro: Devil, herança de <cite>Devil May Cry</cite>, da Capcom. Daí a piada que
-                virou lema: <em>the devil is in the <span class="slogan-accent">details</span></em>.
-              </p>
-              <div class="about-facts">
-                <div class="about-stat">
-                  <span class="about-stat-num">2024</span>
-                  <span class="about-stat-label" data-i18n="about.foundation">Fundação</span>
-                </div>
-              </div>
-            </div>
-            <ul class="about-values reveal">
-              <li data-i18n-html="about.val1">
-                <strong>Nos Detalhes</strong> Cada escolha tem um motivo, do tamanho de um pulo ao tempo de uma animação.
-              </li>
-              <li data-i18n-html="about.val2">
-                <strong>Jogos que Ficam</strong> Queremos ser lembrados depois dos créditos, não só jogados.
-              </li>
-              <li data-i18n-html="about.val3">
-                <strong>Selo de Qualidade</strong> Ser referência entre os estúdios do Brasil e uma marca em que jogadores e parceiros confiam.
-              </li>
-            </ul>
-          </div>
-
-          <div class="team-grid">
-          <article class="team-card reveal">
-            <div class="team-avatar team-avatar--photo">
-              <img
-                src="assets/equipe/fabio-ferro-avatar.jpg"
-                srcset="assets/equipe/fabio-ferro-avatar.jpg 256w, assets/equipe/fabio-ferro-avatar@2x.jpg 512w"
-                sizes="7rem"
-                alt="Fabio Ferro"
-                width="256"
-                height="256"
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-            <h3 class="team-name">Fabio Ferro <span class="team-alias">(Devil)</span></h3>
-            <p class="team-role" data-i18n="team.fabio.role">Fundador · Diretor criativo · Lead programmer</p>
-          </article>
-
-          <article class="team-card reveal">
-            <div class="team-avatar team-avatar--photo">
-              <img
-                src="assets/equipe/pablo-gutierrez-avatar.jpg"
-                srcset="assets/equipe/pablo-gutierrez-avatar.jpg 256w, assets/equipe/pablo-gutierrez-avatar@2x.jpg 512w"
-                sizes="7rem"
-                alt="Pablo Gutierrez"
-                width="256"
-                height="256"
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-            <h3 class="team-name">Pablo Gutierrez <span class="team-alias">(PG Ninja)</span></h3>
-            <p class="team-role" data-i18n="team.pablo.role">Diretor de arte</p>
-          </article>
-
-          <article class="team-card reveal">
-            <div class="team-avatar team-avatar--photo">
-              <img
-                src="assets/equipe/ani-kaori-avatar.jpg"
-                srcset="assets/equipe/ani-kaori-avatar.jpg 256w, assets/equipe/ani-kaori-avatar@2x.jpg 512w"
-                sizes="7rem"
-                alt="Ani Kaori"
-                width="256"
-                height="256"
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-            <h3 class="team-name">Ani Kaori</h3>
-            <p class="team-role" data-i18n="team.ani.role">Lead artist · Personagens</p>
-          </article>
-
-          <article class="team-card reveal">
-            <div class="team-avatar team-avatar--photo">
-              <img
-                src="assets/equipe/arthur-silva-avatar.jpg"
-                srcset="assets/equipe/arthur-silva-avatar.jpg 256w, assets/equipe/arthur-silva-avatar@2x.jpg 512w"
-                sizes="7rem"
-                alt="Arthur Silva"
-                width="256"
-                height="256"
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-            <h3 class="team-name">Arthur Silva</h3>
-            <p class="team-role" data-i18n="team.arthur.role">Programador</p>
-          </article>
-          </div>
+        <div class="about-copy reveal reveal--stagger">
+          <h2 class="about-motto" lang="en">The devil is in the details.</h2>
+          <p data-i18n-html="about.p1">
+            Devil's Club é um estúdio independente de jogos de São Paulo, Brasil. O nome vem do
+            apelido do fundador, Fabio Ferro: Devil, herança de <cite>Devil May Cry</cite>, da Capcom. Daí a piada que
+            virou lema.
+          </p>
         </div>
+
+        <ul class="team reveal reveal--team">
+          <li class="team-member">
+            <img class="team-photo" src="assets/equipe/fabio-ferro-retrato.webp?v=3" alt="Fabio Ferro" width="899" height="1559" loading="lazy" decoding="async" />
+            <div class="team-caption">
+              <h3 class="team-name">Fabio Ferro</h3>
+              <p class="team-role" data-i18n="team.fabio.role">Fundador
+Diretor criativo
+Lead programmer</p>
+            </div>
+          </li>
+          <li class="team-member">
+            <img class="team-photo" src="assets/equipe/ani-kaori-retrato.webp?v=3" alt="Ani Kaori" width="460" height="870" loading="lazy" decoding="async" />
+            <div class="team-caption">
+              <h3 class="team-name">Ani Kaori</h3>
+              <p class="team-role" data-i18n="team.ani.role">Lead artist
+Personagens</p>
+            </div>
+          </li>
+        </ul>
+
+        <ul class="about-values reveal reveal--stagger">
+          <li>
+            <svg class="emblem emblem--lens" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+              <defs><clipPath id="lens-glass"><circle cx="50" cy="50" r="42" /></clipPath></defs>
+              <g clip-path="url(#lens-glass)">
+                <image class="lens-view" href="assets/flor.webp" x="8" y="8" width="84" height="242.7" />
+              </g>
+              <circle cx="50" cy="50" r="44" fill="none" stroke="currentColor" stroke-width="4" />
+              <path d="M83 83l28 28" stroke="currentColor" stroke-width="9" stroke-linecap="round" />
+            </svg>
+            <p data-i18n-html="about.val1">
+              <strong>Nos Detalhes</strong> Cada escolha tem um motivo, do tamanho de um pulo ao tempo de uma animação.
+            </p>
+          </li>
+          <li>
+            <svg class="emblem emblem--credits" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+              <defs><clipPath id="credits-screen"><rect x="5" y="17" width="110" height="86" /></clipPath></defs>
+              <g clip-path="url(#credits-screen)">
+                <g class="credits-roll" stroke="currentColor" stroke-width="3.5" opacity="0.45"><path d="M22 30h20" /><path d="M78 30h14" /><path d="M28 42h14" /><path d="M78 42h22" /><path d="M20 54h22" /><path d="M78 54h16" /><path d="M26 66h16" /><path d="M78 66h24" /><path d="M22 78h20" /><path d="M78 78h12" /></g>
+                <image href="assets/flor.webp" x="46" y="24" width="28" height="80.9" />
+              </g>
+              <rect x="4" y="16" width="112" height="88" rx="3" fill="none" stroke="currentColor" stroke-width="4" />
+            </svg>
+            <p data-i18n-html="about.val2">
+              <strong>Jogos que Marcam</strong> Queremos ser lembrados depois dos créditos.
+            </p>
+          </li>
+          <li>
+            <svg class="emblem emblem--seal" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+              <defs>
+                <mask id="seal-flower" style="mask-type: alpha"><image href="assets/flor.webp" x="44" y="17" width="32" height="92.4" /></mask>
+              </defs>
+              <polygon fill="currentColor" points="117.0,60.0 109.7,65.6 115.6,72.7 107.2,76.5 111.4,84.7 102.3,86.6 104.6,95.5 95.4,95.4 95.5,104.6 86.6,102.3 84.7,111.4 76.5,107.2 72.7,115.6 65.6,109.7 60.0,117.0 54.4,109.7 47.3,115.6 43.5,107.2 35.3,111.4 33.4,102.3 24.5,104.6 24.6,95.4 15.4,95.5 17.7,86.6 8.6,84.7 12.8,76.5 4.4,72.7 10.3,65.6 3.0,60.0 10.3,54.4 4.4,47.3 12.8,43.5 8.6,35.3 17.7,33.4 15.4,24.5 24.6,24.6 24.5,15.4 33.4,17.7 35.3,8.6 43.5,12.8 47.3,4.4 54.4,10.3 60.0,3.0 65.6,10.3 72.7,4.4 76.5,12.8 84.7,8.6 86.6,17.7 95.5,15.4 95.4,24.6 104.6,24.5 102.3,33.4 111.4,35.3 107.2,43.5 115.6,47.3 109.7,54.4" />
+              <circle cx="60" cy="60" r="44" fill="none" stroke="var(--deep)" stroke-width="2" />
+              <rect width="120" height="98" fill="var(--deep)" mask="url(#seal-flower)" />
+            </svg>
+            <p data-i18n-html="about.val3">
+              <strong>Selo de Qualidade</strong> Ser referência entre os estúdios do Brasil e uma marca em que jogadores e parceiros confiam.
+            </p>
+          </li>
+        </ul>
       </section>
 
       <section class="section reach" id="contato" aria-labelledby="reach-title">
         <div class="container">
-          <header class="section-header reveal">
+          <header class="section-header reveal reveal--stagger">
             <span class="section-tag" data-i18n="reach.tag">Fale conosco</span>
             <h2 id="reach-title" class="section-title" data-i18n="reach.title">Contato & imprensa</h2>
             <p class="section-desc" data-i18n="reach.desc">
@@ -401,7 +370,7 @@
             </p>
           </header>
 
-          <div class="contact-cards reveal">
+          <div class="contact-cards reveal reveal--stagger">
             <article class="contact-card">
               <span class="contact-label" data-i18n="contact.general.label">Geral</span>
               <p class="contact-hint" data-i18n="contact.general.hint">Dúvidas, convites e assuntos diversos.</p>
@@ -471,8 +440,8 @@
       <div class="trailer-stage"></div>
     </dialog>
 
-    <script src="locales-extra.js?v=10"></script>
-    <script src="i18n.js?v=10"></script>
-    <script src="main.js?v=6"></script>
+    <script src="locales-extra.js?v=14"></script>
+    <script src="i18n.js?v=14"></script>
+    <script src="main.js?v=7"></script>
   </body>
 </html>

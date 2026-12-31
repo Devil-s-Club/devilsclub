@@ -13,6 +13,14 @@
 
   const heroLogo = document.querySelector(".hero-logo");
 
+  // The entrance draws the logo in, so it waits until there is a logo to draw.
+  const heroContent = document.querySelector(".hero-content");
+  if (heroContent) {
+    const enter = () => heroContent.classList.add("is-visible");
+    if (heroLogo) heroLogo.decode().then(enter, enter);
+    else enter();
+  }
+
   function onScroll() {
     if (!header) return;
     header.classList.toggle("is-scrolled", window.scrollY > 40);
