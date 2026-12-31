@@ -51,7 +51,7 @@ window.I18N = (function () {
       "game.mel.cta": "Jogar no itch.io",
       "game.ent.desc":
         "Brasil, 1972. Esconda os recados da resistência nas manchetes de lendas urbanas.",
-      "game.ent.jam": "Feito na game jam semestral do SENAC, com o tema Mitos Brasileiros.",
+      "game.ent.jam": "Vencedor da game jam do SENAC de 2026, com o tema Mitos Brasileiros. Exibido na Brasil Game Show 2026.",
       "game.ent.credits": "Com Daniela Marochitte Graciani, Bianca Alves e Ani Kaori.",
       "game.ent.cta": "Jogar no itch.io",
       "game.pbs.desc":
@@ -100,7 +100,7 @@ window.I18N = (function () {
       "game.mel.cta": "Play on itch.io",
       "game.ent.desc":
         "Brazil, 1972. Hide the resistance's messages in the headlines of urban legends.",
-      "game.ent.jam": "Made at SENAC's semestral game jam, on the theme Brazilian Myths.",
+      "game.ent.jam": "Winner of SENAC's 2026 game jam, on the theme Brazilian Myths. Shown at Brasil Game Show 2026.",
       "game.ent.credits": "With Daniela Marochitte Graciani, Bianca Alves and Ani Kaori.",
       "game.ent.cta": "Play on itch.io",
       "game.pbs.desc":
@@ -149,7 +149,7 @@ window.I18N = (function () {
       "game.mel.cta": "Jouer sur itch.io",
       "game.ent.desc":
         "Brésil, 1972. Cachez les messages de la résistance dans les gros titres de légendes urbaines.",
-      "game.ent.jam": "Réalisé lors de la game jam semestrielle du SENAC, sur le thème Mythes brésiliens.",
+      "game.ent.jam": "Vainqueur de la game jam 2026 du SENAC, sur le thème Mythes brésiliens. Présenté au Brasil Game Show 2026.",
       "game.ent.credits": "Avec Daniela Marochitte Graciani, Bianca Alves et Ani Kaori.",
       "game.ent.cta": "Jouer sur itch.io",
       "game.pbs.desc":
@@ -198,7 +198,7 @@ window.I18N = (function () {
       "game.mel.cta": "Jugar en itch.io",
       "game.ent.desc":
         "Brasil, 1972. Esconde los mensajes de la resistencia en los titulares de leyendas urbanas.",
-      "game.ent.jam": "Hecho en la game jam semestral del SENAC, con el tema Mitos Brasileños.",
+      "game.ent.jam": "Ganador de la game jam del SENAC de 2026, con el tema Mitos Brasileños. Expuesto en Brasil Game Show 2026.",
       "game.ent.credits": "Con Daniela Marochitte Graciani, Bianca Alves y Ani Kaori.",
       "game.ent.cta": "Jugar en itch.io",
       "game.pbs.desc":
@@ -247,7 +247,7 @@ window.I18N = (function () {
       "game.mel.cta": "在 itch.io 游玩",
       "game.ent.desc":
         "巴西，1972 年。把抵抗组织的密信藏进都市传说的新闻标题里。",
-      "game.ent.jam": "为 SENAC 学期游戏 jam 制作，主题为巴西神话。",
+      "game.ent.jam": "2026 年 SENAC 游戏 jam 冠军，主题为巴西神话。曾在 Brasil Game Show 2026 展出。",
       "game.ent.credits": "与 Daniela Marochitte Graciani、Bianca Alves 和 Ani Kaori 共同制作。",
       "game.ent.cta": "在 itch.io 游玩",
       "game.pbs.desc":
@@ -296,7 +296,7 @@ window.I18N = (function () {
       "game.mel.cta": "itch.io でプレイ",
       "game.ent.desc":
         "1972年、ブラジル。都市伝説の見出しに、レジスタンスの伝言を隠せ。",
-      "game.ent.jam": "SENAC の学期ゲームジャムで、「ブラジルの神話」をテーマに制作。",
+      "game.ent.jam": "2026年 SENACゲームジャム優勝。テーマは「ブラジルの神話」。Brasil Game Show 2026に出展。",
       "game.ent.credits": "Daniela Marochitte Graciani、Bianca Alves、Ani Kaori との共作。",
       "game.ent.cta": "itch.io でプレイ",
       "game.pbs.desc":
