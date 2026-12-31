@@ -1,6 +1,7 @@
 """
-Export the site logo from the official white-letter PNG (same look as the source art):
-logo.webp for the header and footer, logo-hero.webp for the top of the home page.
+Export the site logo from the official PNGs (same look as the source art): logo.webp for
+the header and footer, logo-hero.webp for the top of the home page, and logo-ink.webp, with
+black letters, for the header over the light section.
 """
 from __future__ import annotations
 
@@ -13,6 +14,7 @@ SRC_DIR = Path(r"C:\Stuff\Devil's Club\devils-club-logo")
 ASSETS = Path(__file__).resolve().parent.parent / "assets"
 
 LOGO_SRC = SRC_DIR / "Devil's Club Logo com Letras Brancas.png"
+LOGO_INK_SRC = SRC_DIR / "Logo_Transparente com letras pretas.png"
 
 # Header/footer logo at 2x its 3rem height; the hero gets the source's full size.
 LOGO_EXPORT_H = 96
@@ -45,9 +47,11 @@ def main() -> None:
     ASSETS.mkdir(parents=True, exist_ok=True)
 
     logo = trim_rgba(Image.open(LOGO_SRC).convert("RGBA"))
+    ink = trim_rgba(Image.open(LOGO_INK_SRC).convert("RGBA"))
     for name, out in (
         ("logo.webp", resize_to_height(logo, LOGO_EXPORT_H)),
         ("logo-hero.webp", logo),
+        ("logo-ink.webp", resize_to_height(ink, LOGO_EXPORT_H)),
     ):
         out.save(ASSETS / name, "WEBP", quality=92, method=6)
         print("Wrote", name, out.size)

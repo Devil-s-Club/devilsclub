@@ -21,16 +21,33 @@
     else enter();
   }
 
+  // The bar is clear, so each of its items is dark while it sits on the light section,
+  // and cream anywhere else, the portraits included.
+  const headerItems = document.querySelectorAll(
+    ".site-header :is(.logo, .nav a, .lang-dropdown, .menu-toggle)"
+  );
+  function isOverLight(item) {
+    const box = item.getBoundingClientRect();
+    if (!box.width) return false;
+    const behind = document
+      .elementsFromPoint(box.left + box.width / 2, box.top + box.height / 2)
+      .find((el) => el.closest("main"));
+    return Boolean(behind && behind.closest(".about") && !behind.closest(".team li"));
+  }
+
   function onScroll() {
     if (!header) return;
     const logoInView =
       heroLogo && heroLogo.getBoundingClientRect().bottom > header.offsetHeight;
     const menuOpen = mobileMenu && !mobileMenu.hidden;
     header.classList.toggle("is-hero", Boolean(logoInView) && !menuOpen);
+    const overLight = [...headerItems].map((item) => !menuOpen && isOverLight(item));
+    headerItems.forEach((item, i) => item.classList.toggle("on-light", overLight[i]));
   }
 
   window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("resize", onScroll);
+  window.addEventListener("load", onScroll);
   onScroll();
 
   function scrollToTop() {

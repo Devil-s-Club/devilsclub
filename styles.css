@@ -12,6 +12,7 @@
   --accent-text: #e85158;
   --deep: #760a0f;
   --cream: #f8efe6;
+  --ink: #1d0a0b;
   --font-display: "Bebas Neue", sans-serif;
   --font-slogan: "Noto Serif Display", Georgia, serif;
   --font-body: "DM Sans", system-ui, sans-serif;
@@ -66,8 +67,25 @@ a {
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-/* Header: no bar, just the page darkened behind it. The section being read is
-   marked with the same slanted cream bar that lights a value. */
+/* Header: clear glass, only the page blurred behind it. The section being read is
+   marked with the same slanted bar that lights a value. With no colour of its own
+   behind them, the items take theirs from what they are over: cream by default, and
+   main.js marks the ones over the light section. */
+.site-header,
+.mobile-menu {
+  --item: var(--cream);
+  --mark: var(--cream);
+  --on-mark: var(--accent);
+  --glow: 0 0 2px rgba(29, 10, 11, 0.6), 0 1px 6px rgba(29, 10, 11, 0.65);
+}
+
+.on-light:not(.is-open) {
+  --item: var(--ink);
+  --mark: var(--accent);
+  --on-mark: var(--cream);
+  --glow: none;
+}
+
 .site-header {
   position: fixed;
   top: 0;
@@ -86,8 +104,9 @@ a {
   content: "";
   position: absolute;
   z-index: -1;
-  inset: 0 0 -3rem;
-  background: linear-gradient(to bottom, rgba(8, 8, 10, 0.85), rgba(8, 8, 10, 0.45) 55%, transparent);
+  inset: 0;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
   pointer-events: none;
   transition: transform 0.5s var(--ease);
 }
@@ -98,11 +117,11 @@ a {
 
 /* The open menu is red, and so is the logo's flower: the bar goes solid. */
 .site-header:has(.menu-toggle[aria-expanded="true"])::before {
-  inset: 0;
   background: var(--bg);
 }
 
 .logo {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 0.6rem;
@@ -112,6 +131,23 @@ a {
   width: auto;
   height: 3rem;
   flex-shrink: 0;
+}
+
+.site-header .logo-img {
+  filter: drop-shadow(0 0 1px rgba(29, 10, 11, 0.55)) drop-shadow(0 1px 5px rgba(29, 10, 11, 0.6));
+  transition: opacity 0.3s;
+}
+
+/* The official black-letter logo, exactly over the white-letter one. */
+.site-header .logo-img--ink {
+  position: absolute;
+  inset: 0 auto auto 0;
+  filter: none;
+}
+
+.logo:not(.on-light) .logo-img--ink,
+.logo.on-light .logo-img:not(.logo-img--ink) {
+  opacity: 0;
 }
 
 .header-actions {
@@ -153,7 +189,8 @@ a {
   letter-spacing: 0.05em;
   line-height: 1;
   text-transform: uppercase;
-  color: var(--cream);
+  color: var(--item);
+  text-shadow: var(--glow);
   transition: color 0.25s;
 }
 
@@ -162,13 +199,14 @@ a {
   position: absolute;
   z-index: -1;
   inset: 0;
-  background: var(--cream);
+  background: var(--mark);
   clip-path: polygon(var(--lean) 0, var(--lean) 0, 0 100%, 0 100%);
   transition: clip-path 0.45s var(--ease);
 }
 
 .nav a:is(:hover, :focus-visible, [aria-current]) {
-  color: var(--accent);
+  color: var(--on-mark);
+  text-shadow: none;
   outline: none;
 }
 
@@ -187,12 +225,13 @@ a {
   padding: 0.65rem 0.95rem;
   border: 0;
   background: none;
-  color: var(--cream);
+  color: var(--item);
   cursor: pointer;
   font-family: var(--font-display);
   font-size: 1.3rem;
   letter-spacing: 0.05em;
   line-height: 1;
+  text-shadow: var(--glow);
   transition: color 0.3s var(--ease);
 }
 
@@ -201,14 +240,15 @@ a {
   position: absolute;
   z-index: -1;
   inset: 0;
-  border: 2px solid var(--cream);
-  background: linear-gradient(var(--cream), var(--cream)) left / 0 100% no-repeat border-box;
+  border: 2px solid var(--item);
+  background: linear-gradient(var(--mark), var(--mark)) left / 0 100% no-repeat border-box;
   transform: skewX(-12deg);
   transition: background-size 0.4s var(--ease);
 }
 
 .lang-dropdown-btn:is(:active, :focus-visible) {
-  color: var(--accent);
+  color: var(--on-mark);
+  text-shadow: none;
 }
 
 .lang-dropdown-btn:is(:active, :focus-visible)::before {
@@ -217,7 +257,8 @@ a {
 
 @media (hover: hover) {
   .lang-dropdown-btn:hover {
-    color: var(--accent);
+    color: var(--on-mark);
+    text-shadow: none;
   }
 
   .lang-dropdown-btn:hover::before {
@@ -226,7 +267,7 @@ a {
 }
 
 .lang-dropdown-btn:focus-visible {
-  outline: 2px solid var(--cream);
+  outline: 2px solid var(--item);
   outline-offset: 5px;
 }
 
@@ -405,14 +446,14 @@ a {
   position: absolute;
   z-index: -1;
   inset: 0.25rem 0;
-  background: var(--cream);
+  background: var(--mark);
   clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
 }
 
 .menu-toggle span {
   display: block;
   height: 3px;
-  background: var(--accent);
+  background: var(--on-mark);
   transition: transform 0.3s var(--ease), width 0.3s;
 }
 
@@ -1011,61 +1052,87 @@ a {
   color: var(--accent-text);
 }
 
-/* About: the brand red, once, at full strength. The motto leads, with the two
-   portraits beside it. */
+/* About: the one light section, so the logo's red flower stands out. The motto
+   leads, with the two portraits beside it. */
 .about {
-  --bg: #990f15;
-  --text: var(--cream);
-  --text-muted: #f3dfd6;
+  --bg: var(--cream);
+  --text: var(--ink);
+  --motto: clamp(2.7rem, 12.5vw, 5.5rem);
+  display: grid;
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background: var(--bg);
+  background: radial-gradient(120% 90% at 38% 30%, #fffaf3, var(--bg) 45%, #ead9cb);
   color: var(--text);
 }
 
-/* The logo's thorned flower as a silhouette, one shade down. */
+/* The logo's thorned flower, a touch out of focus and casting a shadow, so the copy
+   and the portraits float in front of it. The copy keeps to its left, so no line
+   runs over it. The shape is painted inside, or the mask would cut the shadow. */
 .about-flower {
-  position: absolute;
-  z-index: -1;
-  top: 1.5rem;
-  right: -1rem;
-  height: 34rem;
+  grid-area: 1 / 1;
+  align-self: end;
+  justify-self: end;
+  height: 32rem;
+  margin: 4.75rem -1rem -2.5rem 0;
   aspect-ratio: 144 / 416;
-  background: var(--deep);
+  filter: blur(2px) drop-shadow(-0.7rem 1rem 0.8rem rgba(60, 4, 7, 0.38));
+}
+
+.about-flower::before {
+  content: "";
+  display: block;
+  height: 100%;
+  background: var(--accent);
   mask: url("assets/flor.webp") center / contain no-repeat;
 }
 
 .about-copy {
+  grid-area: 1 / 1;
+  position: relative;
+  z-index: 1;
   width: var(--container);
   margin-inline: auto;
-  padding-block: 5rem 2.5rem;
+  padding-block: 5.5rem 2.5rem;
 }
 
 .about-motto {
+  max-width: 4.4em;
   margin: 0;
   font-family: var(--font-slogan);
-  font-size: clamp(3.1rem, 14vw, 5.5rem);
+  font-size: var(--motto);
   font-weight: 500;
   line-height: 1;
   letter-spacing: -0.02em;
   text-wrap: balance;
+  /* A filter, since a text-shadow would paint over the word that turns red. */
+  filter: drop-shadow(-0.04em 0.07em 0.06em rgba(60, 4, 7, 0.22));
+}
+
+.motto-accent {
+  display: block;
+  width: fit-content;
+  color: var(--accent);
 }
 
 .about-copy p {
-  max-width: 30rem;
+  max-width: min(30rem, 100% - 8.4rem);
   margin: 1.5rem 0 0;
   text-wrap: pretty;
 }
 
 /* The portraits stand like a character select: cut on one slant, with a strip of
-   the section's red between them. --slant is how far each cut leans. */
+   the section's cream between them. --slant is how far each cut leans. */
 .team {
   --slant: 2.25rem;
   display: flex;
   margin: 0;
   padding: 0;
   list-style: none;
+  position: relative;
+  z-index: 1;
+  filter: drop-shadow(-0.3rem -0.1rem 0.35rem rgba(40, 2, 4, 0.45))
+    drop-shadow(-1.6rem -0.3rem 1.6rem rgba(40, 2, 4, 0.5));
 }
 
 .team-member {
@@ -1098,14 +1165,11 @@ a {
   height: 100%;
   object-fit: cover;
   object-position: 50% 12%;
-  filter: grayscale(1);
-  transition: filter 0.5s var(--ease), scale 0.7s var(--ease);
+  transition: scale 0.7s var(--ease);
 }
 
-/* The photos are in colour; black and white is the resting state. */
 @media (hover: hover) {
   .team-member:hover .team-photo {
-    filter: grayscale(0);
     scale: 1.04;
   }
 }
@@ -1114,6 +1178,7 @@ a {
   position: absolute;
   z-index: 1;
   inset: auto calc(var(--slant) + 0.25rem) 1.25rem max(1rem, 4vw);
+  color: var(--cream);
 }
 
 .team-member + .team-member .team-caption {
@@ -1145,7 +1210,9 @@ a {
   /* The middle two columns are the site's container; the portraits run past it
      to the edge of the screen. */
   .about {
-    display: grid;
+    --motto: clamp(2.9rem, 4.9vw, 5.1rem);
+    /* Where the portraits begin: past the copy and the flower. */
+    --edge: max(54%, 50% - 560px + var(--motto) * 6.1 + 3rem + 27svh);
     grid-template-columns: minmax(4vw, 1fr) repeat(2, minmax(0, 560px)) minmax(4vw, 1fr);
     min-height: 100svh;
   }
@@ -1159,13 +1226,23 @@ a {
   }
 
   .about-motto {
-    font-size: clamp(3.2rem, 5.7vw, 5.1rem);
+    max-width: none;
+    filter: drop-shadow(-0.05em 0.08em 0.06em rgba(60, 4, 7, 0.32));
+  }
+
+  .motto-accent {
+    display: inline;
+  }
+
+  /* As wide as the motto's longest line. */
+  .about-copy p {
+    max-width: min(30rem, var(--motto) * 6.1);
   }
 
   .team {
     --slant: min(18svh, 10vw);
     grid-area: 1 / 1 / 2 / 5;
-    margin-left: 54%;
+    margin-left: var(--edge);
   }
 
   .team-member {
@@ -1186,13 +1263,15 @@ a {
     white-space: nowrap;
   }
 
-  /* Rooted on the section below, head clear of the site header. */
+  /* Rooted on the section below, head clear of the site header, with its lower
+     thorns tucked behind the first portrait. */
   .about-flower {
-    grid-area: 1 / 2;
-    position: static;
-    align-self: end;
-    justify-self: end;
-    height: calc(100% - var(--header-h) - 1rem);
+    grid-area: 1 / 1 / 2 / 5;
+    justify-self: start;
+    height: calc(100% - var(--header-h));
+    margin: 0 0 -0.75rem var(--edge);
+    translate: calc(-50% - 9svh) 0;
+    filter: blur(3px) drop-shadow(-1.4rem 1.8rem 1.4rem rgba(60, 4, 7, 0.38));
   }
 }
 
@@ -1686,6 +1765,12 @@ a {
   initial-value: 100%;
 }
 
+@keyframes turn-red {
+  from {
+    background-position: 100% 0;
+  }
+}
+
 @keyframes rise {
   from {
     opacity: 0;
@@ -1703,6 +1788,15 @@ a {
   }
   30% {
     --wipe: -20%;
+  }
+}
+
+@keyframes float {
+  from {
+    transform: translateY(6px);
+  }
+  to {
+    transform: translateY(-10px);
   }
 }
 
@@ -1747,8 +1841,8 @@ a {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  /* Hero: the thorned flower grows from the root, the name follows it, and the
-     motto's last word lights up red. The logo is one image, so two masks split
+  /* Hero: the thorned flower grows from the root, the name follows it.
+     The logo is one image, so two masks split
      it: the flower is the left 23.5%. */
   .hero-content:not(.is-visible) {
     opacity: 0;
@@ -1797,6 +1891,21 @@ a {
     animation-delay: 0.36s;
   }
 
+  /* The motto's last word is written like the rest, then turns red on the slant. */
+  .motto-accent {
+    background: linear-gradient(102deg, var(--accent) 50%, var(--ink) 50.5%) 0 0 / 240% 100%;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .about-copy:not(.is-visible) .motto-accent {
+    background-position: 100% 0;
+  }
+
+  .about-copy.is-visible .motto-accent {
+    animation: turn-red 1.1s var(--ease) 0.9s backwards;
+  }
+
   /* The silhouette grows from the root too, slowly, behind everything else. */
   .about-flower,
   .reach-flower {
@@ -1809,8 +1918,13 @@ a {
     opacity: 0;
   }
 
-  :is(.about-flower, .reach-flower).is-visible {
+  .about-flower.is-visible::before,
+  .reach-flower.is-visible {
     animation: unveil 1.8s var(--ease) backwards;
+  }
+
+  .about-flower {
+    animation: float 6s ease-in-out infinite alternate;
   }
 
   /* The menu's rows arrive one after the other. */
