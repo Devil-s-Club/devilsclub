@@ -8,11 +8,8 @@
   --text: #edeae5;
   --text-muted: #8a8884;
   --accent: #990f15;
-  --accent-hover: #b8141c;
   /* Accent red fails WCAG AA as text (2.3:1); this one clears it on bg and cards. */
   --accent-text: #e85158;
-  --accent-dim: rgba(153, 15, 21, 0.18);
-  --glow: rgba(153, 15, 21, 0.38);
   --deep: #760a0f;
   --cream: #f8efe6;
   --font-display: "Bebas Neue", sans-serif;
@@ -183,6 +180,7 @@ a {
    side, behind the button that opened it. */
 .lang-dropdown-btn {
   position: relative;
+  isolation: isolate;
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
@@ -195,19 +193,36 @@ a {
   font-size: 1.3rem;
   letter-spacing: 0.05em;
   line-height: 1;
+  transition: color 0.3s var(--ease);
 }
 
 .lang-dropdown-btn::before {
   content: "";
   position: absolute;
+  z-index: -1;
   inset: 0;
-  border: 2px solid currentColor;
-  transform: skewX(-11deg);
-  transition: background 0.25s;
+  border: 2px solid var(--cream);
+  background: linear-gradient(var(--cream), var(--cream)) left / 0 100% no-repeat border-box;
+  transform: skewX(-12deg);
+  transition: background-size 0.4s var(--ease);
 }
 
-.lang-dropdown-btn:is(:hover, :focus-visible)::before {
-  background: rgba(248, 239, 230, 0.18);
+.lang-dropdown-btn:is(:active, :focus-visible) {
+  color: var(--accent);
+}
+
+.lang-dropdown-btn:is(:active, :focus-visible)::before {
+  background-size: 100% 100%;
+}
+
+@media (hover: hover) {
+  .lang-dropdown-btn:hover {
+    color: var(--accent);
+  }
+
+  .lang-dropdown-btn:hover::before {
+    background-size: 100% 100%;
+  }
 }
 
 .lang-dropdown-btn:focus-visible {
@@ -499,47 +514,71 @@ a {
   }
 }
 
-/* Buttons */
+/* Buttons: one slanted shape for all of them, filled with cream under the pointer.
+   Outlined by default, solid red for the main action of a game. */
 .btn {
+  --btn-fill: transparent;
+  --btn-line: var(--cream);
+  position: relative;
+  isolation: isolate;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  padding: 0.85rem 1.5rem;
-  font-family: var(--font-body);
-  font-size: 0.9rem;
-  font-weight: 600;
-  border-radius: 4px;
-  border: none;
+  padding: 0.85rem 1.15rem 0.7rem;
+  border: 0;
+  background: none;
+  color: var(--cream);
   cursor: pointer;
-  transition: transform 0.2s var(--ease), background 0.2s, color 0.2s, border-color 0.2s,
-    box-shadow 0.2s;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  line-height: 1.1;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: color 0.3s var(--ease);
 }
 
-.btn:active {
-  transform: scale(0.98);
+/* Bebas has none of these alphabets, and the fallback runs wider. */
+:is(:lang(ru), :lang(zh), :lang(ja), :lang(ko), :lang(th)) > body .band-actions .btn {
+  font-size: 1.1rem;
+  line-height: 1.3;
+}
+
+.btn::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border: 2px solid var(--btn-line);
+  background: linear-gradient(var(--cream), var(--cream)) left / 0 100% no-repeat border-box var(--btn-fill);
+  transform: skewX(-12deg);
+  transition: background-size 0.4s var(--ease), border-color 0.3s;
 }
 
 .btn-primary {
-  background: var(--accent);
-  color: #fff;
+  --btn-fill: var(--accent);
+  --btn-line: var(--accent);
 }
 
-.btn-primary:hover {
-  background: var(--accent-hover);
+.btn:is(:active, :focus-visible) {
+  --btn-line: var(--cream);
+  color: var(--accent);
 }
 
-/* Second action beside a red one, e.g. the press kit next to itch.io. "Press kit" is an
-   industry term, kept in English in every locale. */
-.btn-ghost {
-  background: transparent;
-  color: var(--text);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text) 35%, transparent);
+.btn:is(:active, :focus-visible)::before {
+  background-size: 100% 100%;
 }
 
-.btn-ghost:hover {
-  background: var(--accent-dim);
-  box-shadow: inset 0 0 0 1px var(--accent-text);
+@media (hover: hover) {
+  .btn:hover {
+    --btn-line: var(--cream);
+    color: var(--accent);
+  }
+
+  .btn:hover::before {
+    background-size: 100% 100%;
+  }
 }
 
 .btn-icon {
@@ -551,93 +590,106 @@ a {
 /* Hero */
 .hero {
   position: relative;
-  min-height: 100vh;
-  min-height: 100dvh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: var(--header-h) clamp(1.25rem, 4vw, 2.5rem) 5rem;
-}
-
-.hero-bg {
-  position: absolute;
-  inset: 0;
+  min-height: max(100svh, 25rem);
   overflow: hidden;
+  isolation: isolate;
 }
 
-.hero-glow {
+.hero-shots,
+.hero-shot,
+.hero-frame {
   position: absolute;
-  border-radius: 50%;
-  filter: blur(100px);
-  opacity: 0.5;
+  inset: 0;
 }
 
-.hero-glow--1 {
-  width: 60vw;
-  height: 60vw;
-  max-width: 600px;
-  max-height: 600px;
-  top: -10%;
-  right: -15%;
-  background: var(--glow);
-}
-
-.hero-glow--2 {
-  width: 40vw;
-  height: 40vw;
-  max-width: 400px;
-  bottom: 10%;
-  left: -10%;
-  background: rgba(80, 20, 30, 0.4);
-}
-
-/* Game stills behind the headline, as texture rather than as content.
-   The opacity is not a taste call: measured against the band where the copy
-   sits, anything above ~0.11 drops the lead paragraph under WCAG AA on the
-   brightest of these four. Stills whose centre is white sit this out entirely,
-   because no workable opacity saves them. */
 .hero-shots {
-  position: absolute;
-  inset: 0;
-  mask-image: radial-gradient(ellipse 80% 70% at 50% 45%, black 30%, transparent 78%);
+  z-index: -1;
 }
 
+/* The games take turns, each cutting over the last on the site's slant: the shot
+   itself is the red that sweeps in first, and its frame follows a beat later. */
 .hero-shot {
-  position: absolute;
-  inset: 0;
-  background-position: center;
-  background-size: cover;
-  background-repeat: no-repeat;
-  opacity: 0;
-  filter: grayscale(0.35) contrast(1.05);
-  transition: opacity 1.6s var(--ease);
+  z-index: 0;
+  visibility: hidden;
+  background: var(--accent);
+}
+
+.hero-shot.is-last {
+  visibility: visible;
 }
 
 .hero-shot.is-on {
-  opacity: 0.1;
+  visibility: visible;
+  z-index: 1;
 }
 
-/* Game videos take a turn like a still. The Entrelinhas cut on disk leaves out its
-   white strobe, which would wash the logo out even at this opacity; the Pebbleshore
-   cuts keep only gameplay, without the trailer's text cards. */
-video.hero-shot {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.hero-frame {
+  background: var(--bg);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  /* No cycling: the first still stays put. */
-  .hero-shot {
-    transition: none;
+.is-cutting .hero-shot.is-on,
+.is-cutting .hero-shot.is-on .hero-frame {
+  animation: hero-cut 0.62s cubic-bezier(0.7, 0, 0.2, 1) both;
+}
+
+.is-cutting .hero-shot.is-on .hero-frame {
+  animation-delay: 0.13s;
+}
+
+@keyframes hero-cut {
+  from {
+    clip-path: polygon(-18svh 0, 0 0, -18svh 100%, -18svh 100%);
+  }
+  to {
+    clip-path: polygon(-18svh 0, calc(100% + 18svh) 0, 100% 100%, -18svh 100%);
   }
 }
 
-.hero-content {
-  position: relative;
+/* The picture stops short of the bottom, so the action plays above the logo. */
+.hero-frame :is(video, img) {
+  position: absolute;
+  inset: 0 0 auto;
   width: 100%;
-  max-width: var(--container);
-  text-align: center;
+  height: calc(100% - 10rem);
+  object-fit: cover;
+}
+
+.hero-frame img {
+  object-position: 53% 50%;
+}
+
+/* Darkens under the header and behind the logo. */
+.hero-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(8, 8, 10, 0.6), transparent 8rem),
+    linear-gradient(to top, var(--bg) 10rem, rgba(8, 8, 10, 0.72) 17rem, transparent 26rem);
+}
+
+/* Which game is playing: a cream tab off the screen's edge, level with the button. */
+.hero-game {
+  position: absolute;
+  z-index: 1;
+  right: 0;
+  bottom: 2.7rem;
+  margin: 0;
+  padding: 0.5rem max(1rem, 4vw) 0.4rem 1.25rem;
+  background: var(--cream);
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  line-height: 1.1;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  clip-path: polygon(0.7rem 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.hero-content {
+  --logo: 16.5rem;
+  position: absolute;
+  left: max(1.25rem, 4vw);
+  bottom: 2.25rem;
 }
 
 .hero-brand {
@@ -646,48 +698,62 @@ video.hero-shot {
 
 .hero-logo {
   display: block;
-  width: clamp(13rem, 34vw, 24rem);
+  width: var(--logo);
   height: auto;
-  margin: 0 auto;
 }
 
-/* Sized off the logo so the pair keeps one proportion at every width. */
-.hero-slogan {
-  font-family: var(--font-slogan);
-  font-weight: 500;
-  font-size: max(1.05rem, calc(clamp(13rem, 34vw, 24rem) * 0.075));
-  line-height: 1.2;
-  color: var(--text);
-  margin: 1.5rem 0 0;
-}
-
+/* The left margin is the slant's overhang, so its foot lines up with the logo. */
 .hero-cta {
-  margin-top: 2.25rem;
+  margin: 1.75rem 0 0 0.3rem;
 }
 
-.hero-scroll {
+/* The red that crosses it whenever the games change (main.js runs it). */
+.hero-cta::after {
+  content: "";
   position: absolute;
-  bottom: 2rem;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: 0.7rem;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-  animation: bounce 2s ease-in-out infinite;
+  z-index: -2;
+  inset: 0;
+  background: var(--accent);
+  transform: skewX(-12deg);
+  clip-path: inset(0 100% 0 0);
 }
 
-@keyframes bounce {
-  0%,
-  100% {
-    transform: translateX(-50%) translateY(0);
+@media (min-width: 900px) {
+  /* The copy moves to the left, and the picture leaves it room there. */
+  .hero-frame :is(video, img) {
+    inset: 0 0 0 auto;
+    width: 86%;
+    height: 100%;
   }
-  50% {
-    transform: translateX(-50%) translateY(6px);
+
+  .hero-frame::after {
+    background: linear-gradient(rgba(8, 8, 10, 0.6), transparent 8rem),
+      linear-gradient(to right, var(--bg) 14%, transparent 34%),
+      linear-gradient(72deg, var(--bg) 20%, rgba(8, 8, 10, 0.72) 36%, transparent 56%);
+  }
+
+  .hero-content {
+    --logo: clamp(20rem, 32vw, 36rem);
+    left: max(4vw, calc(50vw - 640px));
+    top: 50%;
+    bottom: auto;
+    translate: 0 -50%;
+  }
+
+  /* As wide as the logo, a base for it to stand on: the foot of the slant starts
+     under the flower and its top ends under the S. */
+  .hero-cta {
+    display: flex;
+    width: calc(var(--logo) * 0.985 - 0.7rem);
+    margin-left: calc(var(--logo) * 0.0076 + 0.35rem);
+    padding-inline: 0;
+    font-size: 1.6rem;
+  }
+
+  .hero-game {
+    bottom: 2.5rem;
+    padding-left: 1.75rem;
+    font-size: 1.5rem;
   }
 }
 
@@ -819,6 +885,8 @@ video.hero-shot {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
+  /* The slant's overhang, so the first foot lines up with the copy. */
+  padding-left: 0.3rem;
   margin-top: 1.75rem;
 }
 
@@ -860,7 +928,7 @@ video.hero-shot {
 
   /* The copy column is narrow here: tighter buttons keep all three on one row. */
   .band-actions .btn {
-    padding-inline: clamp(1rem, 1.8vw, 1.5rem);
+    padding-inline: clamp(1rem, 1.6vw, 1.4rem);
   }
 
   .band-media::after {
@@ -1591,19 +1659,6 @@ video.hero-shot {
   margin: 0;
 }
 
-.footer-slogan {
-  font-family: var(--font-slogan);
-  font-weight: 500;
-  font-size: 1rem;
-  color: var(--text);
-  margin: 0;
-}
-
-/* The slogan's one red word, in hero and footer alike. */
-.slogan-accent {
-  color: var(--accent-text);
-}
-
 /* Reveal animations */
 .reveal {
   opacity: 0;
@@ -1648,12 +1703,6 @@ video.hero-shot {
   }
   30% {
     --wipe: -20%;
-  }
-}
-
-@keyframes light-up {
-  from {
-    color: var(--text);
   }
 }
 
@@ -1713,14 +1762,6 @@ video.hero-shot {
 
   .hero-content.is-visible .hero-logo {
     animation: logo-draw 1.5s ease-out backwards;
-  }
-
-  .hero-content.is-visible .hero-slogan {
-    animation: rise 0.8s var(--ease) 0.9s backwards;
-  }
-
-  .hero-content.is-visible .slogan-accent {
-    animation: light-up 0.7s ease-out 1.6s backwards;
   }
 
   .hero-content.is-visible .hero-cta {
@@ -1875,9 +1916,6 @@ video.hero-shot {
     scale: none;
   }
 
-  .hero-scroll {
-    animation: none;
-  }
 
   .lang-dropdown-menu {
     transition: none;

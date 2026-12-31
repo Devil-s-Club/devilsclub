@@ -106,46 +106,68 @@
     .querySelectorAll(".games, .about, .values, .reach")
     .forEach((section) => sectionObserver.observe(section));
 
-  // Hero shots cycle slowly. Anyone who asked the system for less motion keeps
-  // the first one still (a video shows its poster), so the page never animates
-  // behind the text they are reading. A video shot plays once from the start and
-  // hands over when it ends; later videos only download when their turn comes.
-  const shots = document.querySelectorAll(".hero-shot");
-  if (shots.length > 1 && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    const STILL_MS = 4000;
+  // The games take turns in the hero: a video plays through and hands over to the
+  // next, a still holds for a while. Each one only downloads while the one before
+  // it plays, and everything stops while the hero is off screen, so it never
+  // decodes alongside a band video. With reduced motion the first poster stays.
+  const heroShots = document.querySelector(".hero-shots");
+  if (heroShots && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const STILL_MS = 4200;
+    const shots = [...heroShots.querySelectorAll(".hero-shot")];
+    const cta = document.querySelector(".hero-cta");
+    const videoOf = (shot) => shot.querySelector("video");
     let current = 0;
     let timer;
 
-    const play = (shot) => {
-      if (shot instanceof HTMLVideoElement) {
-        shot.currentTime = 0;
-        shot.onended = () => {
-          clearTimeout(timer);
-          advance();
-        };
-        // Safety net if playback is blocked or stalls: never hold the slot forever.
-        timer = setTimeout(advance, 40000);
-        shot.play().catch(() => {
-          clearTimeout(timer);
-          timer = setTimeout(advance, shot === shots[0] ? STILL_MS : 0);
-        });
-      } else {
+    const run = () => {
+      clearTimeout(timer);
+      const video = videoOf(shots[current]);
+      const next = shots[(current + 1) % shots.length].querySelector("video, img");
+      if (next instanceof HTMLVideoElement) next.preload = "auto";
+      else next.decode().catch(() => {});
+      if (!video) {
         timer = setTimeout(advance, STILL_MS);
+        return;
       }
+      video.onended = advance;
+      video.play().catch((error) => {
+        // Autoplay refused: its poster takes the turn. Our own pause also lands here.
+        if (error.name !== "AbortError") timer = setTimeout(advance, STILL_MS);
+      });
     };
 
     const advance = () => {
-      const prev = shots[current];
-      prev.classList.remove("is-on");
-      if (prev instanceof HTMLVideoElement) prev.pause();
-
+      const last = shots[current];
       current = (current + 1) % shots.length;
-      const shot = shots[current];
-      shot.classList.add("is-on");
-      play(shot);
+      shots.forEach((shot) => shot.classList.remove("is-last"));
+      last.classList.replace("is-on", "is-last");
+      heroShots.classList.add("is-cutting");
+      const video = videoOf(shots[current]);
+      if (video) video.currentTime = 0;
+      shots[current].classList.add("is-on");
+      // The cut's red runs through the button too.
+      if (cta) {
+        cta.animate(
+          [
+            { clipPath: "inset(0 100% 0 0)", easing: "cubic-bezier(0.7, 0, 0.2, 1)" },
+            { clipPath: "inset(0 0 0 0)", offset: 0.5, easing: "cubic-bezier(0.7, 0, 0.2, 1)" },
+            { clipPath: "inset(0 0 0 100%)" },
+          ],
+          { duration: 1100, pseudoElement: "::after" }
+        );
+      }
+      run();
     };
 
-    play(shots[0]);
+    new IntersectionObserver(([{ isIntersecting }]) => {
+      if (isIntersecting) {
+        run();
+        return;
+      }
+      clearTimeout(timer);
+      const video = videoOf(shots[current]);
+      if (video) video.pause();
+    }, { rootMargin: "-8% 0px" }).observe(heroShots);
   }
 
   // Band videos download and play only while on screen. With reduced motion the
