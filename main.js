@@ -34,7 +34,7 @@
     const behind = document
       .elementsFromPoint(box.left + box.width / 2, top + box.height / 2)
       .find((el) => el.closest("main"));
-    return Boolean(behind && behind.closest(".about") && !behind.closest(".team li"));
+    return Boolean(behind && behind.closest(".about, .events") && !behind.closest(".team li, .events-photo"));
   }
 
   function onScroll() {
@@ -118,7 +118,7 @@
   // The menu marks the section crossing the middle of the screen. The values are
   // part of who we are, so they keep that link lit.
   const menuLinks = document.querySelectorAll(".nav a, .mobile-menu a");
-  const linkFor = { games: "#jogos", about: "#sobre", values: "#sobre", reach: "#contato" };
+  const linkFor = { games: "#jogos", about: "#sobre", values: "#sobre", events: "#eventos", reach: "#contato" };
   const inView = new Set();
   const sectionObserver = new IntersectionObserver(
     (entries) => {
@@ -136,7 +136,7 @@
     { rootMargin: "-50% 0px -50% 0px" }
   );
   document
-    .querySelectorAll(".games, .about, .values, .reach")
+    .querySelectorAll(".games, .about, .values, .events, .reach")
     .forEach((section) => sectionObserver.observe(section));
 
   // The games take turns in the hero: a video plays through and hands over to the
@@ -269,7 +269,7 @@
   // and scrollbar stay native, and so does everything under reduced motion.
   if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const sections = document.querySelectorAll(".hero, .band, .about, .values, .reach");
+    const sections = document.querySelectorAll(".hero, .band, .about, .values, .events, .reach");
     let moving = false;
     let moveTimer;
     let lastTime = 0;
