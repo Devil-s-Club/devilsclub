@@ -115,6 +115,19 @@ a {
   transform: translateY(-100%);
 }
 
+/* On phones and tablets the bar leaves while the page goes down and is back as soon as
+   it goes up (main.js). It stays for an open menu or language list, and for the
+   keyboard. */
+@media (max-width: 767px), (hover: none) {
+  .site-header {
+    transition: transform 0.35s var(--ease);
+  }
+
+  .site-header.is-away:not(:has([aria-expanded="true"], :focus-visible)) {
+    transform: translateY(-100%);
+  }
+}
+
 /* The open menu is red, and so is the logo's flower: the bar goes solid. */
 .site-header:has(.menu-toggle[aria-expanded="true"])::before {
   background: var(--bg);
@@ -2252,5 +2265,9 @@ a {
   .lang-dropdown-menu li,
   .mobile-menu {
     animation: none;
+  }
+
+  .site-header {
+    transition: none;
   }
 }

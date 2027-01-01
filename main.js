@@ -29,8 +29,10 @@
   function isOverLight(item) {
     const box = item.getBoundingClientRect();
     if (!box.width) return false;
+    // Where the item sits with the bar in place, even while the bar is away.
+    const top = box.top - header.getBoundingClientRect().top;
     const behind = document
-      .elementsFromPoint(box.left + box.width / 2, box.top + box.height / 2)
+      .elementsFromPoint(box.left + box.width / 2, top + box.height / 2)
       .find((el) => el.closest("main"));
     return Boolean(behind && behind.closest(".about") && !behind.closest(".team li"));
   }
@@ -45,6 +47,20 @@
     headerItems.forEach((item, i) => item.classList.toggle("on-light", overLight[i]));
   }
 
+  // Which way the page is going, for the bar that hides on touch screens (styles.css).
+  // Small wobbles of the finger don't count, nor does the bounce past either end.
+  const MIN_TRAVEL = 8;
+  let turnedAt = window.scrollY;
+  function onTravel() {
+    if (!header) return;
+    const end = document.documentElement.scrollHeight - window.innerHeight;
+    const y = Math.max(0, Math.min(window.scrollY, end));
+    if (y > header.offsetHeight && Math.abs(y - turnedAt) < MIN_TRAVEL) return;
+    header.classList.toggle("is-away", y > header.offsetHeight && y > turnedAt);
+    turnedAt = y;
+  }
+
+  window.addEventListener("scroll", onTravel, { passive: true });
   window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("resize", onScroll);
   window.addEventListener("load", onScroll);
