@@ -1096,28 +1096,38 @@ a {
   padding-block: 5.5rem 2.5rem;
 }
 
+/* The saying in the site's title font, and only the detail in the serif: two lines of
+   the same width. */
 .about-motto {
-  max-width: 4.4em;
   margin: 0;
-  font-family: var(--font-slogan);
-  font-size: var(--motto);
-  font-weight: 500;
+  font-family: var(--font-display);
+  font-size: calc(var(--motto) * 0.7);
+  font-weight: 400;
   line-height: 1;
-  letter-spacing: -0.02em;
-  text-wrap: balance;
+  text-transform: uppercase;
+  white-space: nowrap;
   /* A filter, since a text-shadow would paint over the word that turns red. */
-  filter: drop-shadow(-0.04em 0.07em 0.06em rgba(60, 4, 7, 0.22));
+  filter: drop-shadow(-2px 4px 3px rgba(60, 4, 7, 0.24));
 }
 
 .motto-accent {
   display: block;
+  position: relative;
   width: fit-content;
+  margin-left: -0.03em;
+  font-family: var(--font-slogan);
+  font-size: calc(var(--motto) * 1.22);
+  font-weight: 500;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  text-transform: none;
   color: var(--accent);
 }
 
 .about-copy p {
-  max-width: min(30rem, 100% - 8.4rem);
-  margin: 1.5rem 0 0;
+  max-width: min(30rem, 100% - 9rem);
+  margin: 2rem 0 0;
+  font-size: 1.0625rem;
   text-wrap: pretty;
 }
 
@@ -1226,17 +1236,19 @@ a {
   }
 
   .about-motto {
-    max-width: none;
-    filter: drop-shadow(-0.05em 0.08em 0.06em rgba(60, 4, 7, 0.32));
+    font-size: var(--motto);
+    filter: drop-shadow(-4px 6px 4px rgba(60, 4, 7, 0.3));
   }
 
   .motto-accent {
-    display: inline;
+    font-size: calc(var(--motto) * 1.75);
   }
 
   /* As wide as the motto's longest line. */
   .about-copy p {
     max-width: min(30rem, var(--motto) * 6.1);
+    margin-top: 1.5rem;
+    font-size: 1.1875rem;
   }
 
   .team {
@@ -1300,7 +1312,7 @@ a {
 }
 
 /* Bebas Neue has no letters for these; what stands in for it runs much wider. */
-:is(.values-title, .reach-title):is(:lang(ru), :lang(zh), :lang(ja), :lang(ko), :lang(th)) {
+.values-title:is(:lang(ru), :lang(zh), :lang(ja), :lang(ko), :lang(th)) {
   font-size: clamp(1.9rem, 9.4vw, 3.4rem);
   letter-spacing: 0;
 }
@@ -1323,6 +1335,8 @@ a {
   inset: 0;
   overflow: hidden;
   isolation: isolate;
+  /* Each picture lies over the one before, like cards. */
+  box-shadow: 0 -0.2rem 0.5rem rgba(20, 1, 2, 0.5), 0 0 1.75rem rgba(20, 1, 2, 0.65);
 }
 
 .value-art img {
@@ -1409,14 +1423,17 @@ a {
   }
 
   /* The window's own ground: the lit bar runs behind it, so the bar always ends on
-     the slant, wherever its row falls. */
+     the slant, wherever its row falls. The shape is painted, not clipped, so it can
+     cast the pictures' shadow over the rows, like the portraits do. */
   .values::before {
     content: "";
     position: absolute;
     z-index: -2;
     inset: 0 0 0 calc(100% - var(--edge));
-    background: var(--deep);
-    clip-path: polygon(var(--slant) 0, 100% 0, 100% 100%, 0 100%);
+    background: linear-gradient(to bottom right, transparent 50%, var(--deep) 50.2%) 0 0 / var(--slant) 100% no-repeat,
+      linear-gradient(var(--deep), var(--deep)) 100% 0 / calc(100% - var(--slant) + 1px) 100% no-repeat;
+    filter: drop-shadow(-0.3rem -0.1rem 0.35rem rgba(20, 1, 2, 0.5))
+      drop-shadow(-1.6rem -0.3rem 1.6rem rgba(20, 1, 2, 0.6));
   }
 
   .values-title {
@@ -1426,7 +1443,7 @@ a {
     font-size: clamp(3.4rem, min(6.4vw, 11svh), 6.5rem);
   }
 
-  :is(.values-title, .reach-title):is(:lang(ru), :lang(zh), :lang(ja), :lang(ko), :lang(th)) {
+  .values-title:is(:lang(ru), :lang(zh), :lang(ja), :lang(ko), :lang(th)) {
     font-size: clamp(2.2rem, min(4vw, 7svh), 4.2rem);
   }
 
@@ -1446,6 +1463,7 @@ a {
   .value-art {
     inset: 0 0 0 calc(100% - var(--edge));
     clip-path: polygon(var(--slant) 0, 100% 0, 100% 100%, 0 100%);
+    box-shadow: none;
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.5s var(--ease);
@@ -1534,59 +1552,141 @@ a {
   }
 }
 
-/* Contact: back to black, as the site opens, with the flower in full red. Each
-   column is one link. */
+/* Contact: a black business card over a cloth printed with the flower. --card-w sizes the card and what is
+   printed on it. */
 .reach {
+  --card-w: min(92vw, 27rem);
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  padding: calc(var(--header-h) + 2rem) 4vw 3.5rem;
+  display: grid;
+  place-content: center;
+  padding: calc(var(--header-h) + 3rem) 0 6.5rem;
   background: var(--bg);
-  color: #f8efe6;
+  color: var(--cream);
 }
 
-.reach-flower {
+/* The print slides up by one flower and starts over. It is out of focus, as what is
+   behind the card; the blur sits on the layer that moves, so it is only drawn once. */
+.reach-pattern {
+  --tile-w: 7.5rem;
+  --tile-h: 21.7rem;
   position: absolute;
   z-index: -1;
-  top: 2rem;
-  right: -6.5rem;
-  height: 46rem;
+  inset: -14vw -14rem calc(-14vw - var(--tile-h));
+  rotate: 14deg;
+  filter: blur(3.5px);
+}
+
+.reach-pattern::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #8d0d13;
+  mask: url("assets/flor.webp") 0 0 / var(--tile-w) var(--tile-h);
+}
+
+/* Darker towards the edges, so the light stays on the card. */
+.reach::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: radial-gradient(80% 85%, rgba(8, 8, 10, 0.05), var(--bg));
+}
+
+.card-stage {
+  perspective: 2400px;
+}
+
+.card {
+  display: grid;
+  width: var(--card-w);
+  transform-style: preserve-3d;
+  transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transition: transform 0.35s ease-out;
+}
+
+/* Both sides share one cell, so the front is as tall as the contacts need. The edge
+   lines are the paper's thickness. */
+.card-front,
+.card-back {
+  grid-area: 1 / 1;
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.4rem;
+  background: linear-gradient(125deg, #2a1f20, #150f10 50%, #0c0909);
+  box-shadow: inset 0 0 0 1px rgba(255, 225, 215, 0.16), inset 0 1px 0 rgba(255, 235, 225, 0.3), 0 2px 0 #3a2c2d,
+    0 2rem 3.5rem rgba(0, 0, 0, 0.85);
+  backface-visibility: hidden;
+}
+
+.card-front {
+  display: grid;
+  place-items: center;
+  transform: rotateY(180deg);
+  pointer-events: none;
+}
+
+.card-front img {
+  width: 62%;
+  height: auto;
+}
+
+.card-back {
+  isolation: isolate;
+  padding: 1.75rem 1.5rem 1.5rem;
+}
+
+/* The narrower the card, the further the flower runs off its edge: the addresses
+   beside it can't shrink. */
+.card-flower {
+  position: absolute;
+  z-index: -1;
+  top: 1rem;
+  right: min(-5.25rem, var(--card-w) * 0.9 - 25.5rem);
+  height: 104%;
   aspect-ratio: 144 / 416;
   background: var(--accent);
   mask: url("assets/flor.webp") center / contain no-repeat;
 }
 
 .reach-title {
+  max-width: calc(var(--card-w) * 0.56);
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(3.4rem, 16vw, 5rem);
+  font-size: calc(var(--card-w) * 0.15);
   font-weight: 400;
-  line-height: 1;
-  letter-spacing: 0.03em;
+  line-height: 0.95;
+  letter-spacing: 0.02em;
   text-transform: uppercase;
   text-wrap: balance;
 }
 
+.reach-title:is(:lang(ru), :lang(zh), :lang(ja), :lang(ko), :lang(th)) {
+  font-size: calc(var(--card-w) * 0.09);
+  line-height: 1.1;
+  letter-spacing: 0;
+}
+
 .contacts {
   display: grid;
-  gap: 2rem;
-  margin: 3rem 0 0;
+  gap: 1.5rem;
+  margin: 1.75rem 0 0;
   padding: 0;
   list-style: none;
 }
 
+/* Each contact is one link. */
 .contact {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  max-width: 19rem;
+  max-width: 15.5rem;
 }
 
 .contact-label {
-  margin: 0 0 0.45rem;
+  margin: 0 0 0.3rem;
   font-family: var(--font-display);
-  font-size: 2rem;
+  font-size: 1.6rem;
   font-weight: 400;
   letter-spacing: 0.03em;
   line-height: 1;
@@ -1595,26 +1695,26 @@ a {
 }
 
 .contact-hint {
-  margin: 0 0 0.6rem;
-  line-height: 1.5;
+  margin: 0 0 0.35rem;
+  font-size: 0.9375rem;
+  line-height: 1.4;
   color: #c9bfb8;
   text-wrap: pretty;
 }
 
 .contact-email {
-  margin-top: auto;
   font-weight: 600;
   text-decoration: underline;
   text-decoration-color: var(--accent-text);
   text-decoration-thickness: 1px;
-  text-underline-offset: 0.35em;
+  text-underline-offset: 0.3em;
   transition: color 0.2s;
 }
 
 .contact-email::after {
   content: "";
   position: absolute;
-  inset: -0.75rem;
+  inset: -0.6rem;
 }
 
 .contact:hover :is(.contact-label, .contact-email),
@@ -1622,31 +1722,77 @@ a {
   color: var(--accent-text);
 }
 
+.card-place {
+  margin: 1.75rem 0 0;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: #c9bfb8;
+}
+
 /* On desktop the wheel moves one section at a time (main.js), so each one fills
-   the screen; the last shares it with the footer. */
+   the screen; the last shares it with the footer. The card lies flat there, in the
+   proportions of a real one, as large as the screen lets it. */
 @media (min-width: 900px) {
   .reach {
-    --side: max(4vw, calc(50vw - 560px));
-    display: grid;
-    align-content: center;
+    --card-w: clamp(40rem, (100svh - var(--header-h) - var(--footer-h) - 3.5rem) * 1.75, min(66rem, 84vw));
     min-height: calc(100svh - var(--footer-h));
-    padding: calc(var(--header-h) + 0.75rem) var(--side) 1rem;
+    padding: calc(var(--header-h) + 0.75rem) 0 1.5rem;
   }
 
-  .reach-flower {
-    top: var(--header-h);
-    right: min(calc(var(--side) - 5rem), calc(15vw - 16.5rem));
-    height: 118%;
+  .card-front img {
+    width: 46%;
+  }
+
+  .card-back {
+    display: grid;
+    grid-template: auto 1fr / 41% minmax(0, 1fr);
+    column-gap: 6%;
+    min-height: calc(var(--card-w) / 1.75);
+    padding: calc(var(--card-w) * 0.055) calc(var(--card-w) * 0.14) calc(var(--card-w) * 0.055) calc(var(--card-w) * 0.065);
+  }
+
+  .card-flower {
+    top: 7%;
+    right: calc(var(--card-w) * -0.11);
+    height: 112%;
   }
 
   .reach-title {
-    font-size: clamp(3.4rem, min(7.6vw, 13svh), 7.4rem);
+    max-width: none;
+    font-size: calc(var(--card-w) * 0.082);
+  }
+
+  .reach-title:is(:lang(ru), :lang(zh), :lang(ja), :lang(ko), :lang(th)) {
+    font-size: calc(var(--card-w) * 0.058);
   }
 
   .contacts {
-    grid-template-columns: repeat(3, minmax(0, 15.5rem));
-    gap: 2.5rem;
-    margin-top: clamp(1.25rem, 5.5svh, 4.5rem);
+    grid-area: 1 / 2 / 3 / 3;
+    align-content: space-between;
+    gap: 1rem;
+    margin: 0;
+  }
+
+  .contact {
+    max-width: none;
+  }
+
+  .contact-label {
+    font-size: clamp(1.5rem, var(--card-w) * 0.036, 2.3rem);
+  }
+
+  .contact-hint {
+    font-size: clamp(0.9375rem, var(--card-w) * 0.0175, 1.125rem);
+  }
+
+  .contact-email {
+    font-size: clamp(1rem, var(--card-w) * 0.0195, 1.25rem);
+  }
+
+  .card-place {
+    align-self: end;
+    margin: 0;
+    font-size: clamp(0.8125rem, var(--card-w) * 0.0155, 1rem);
   }
 
   .site-footer {
@@ -1800,6 +1946,31 @@ a {
   }
 }
 
+@keyframes print-slide {
+  to {
+    transform: translateY(calc(var(--tile-h) * -1));
+  }
+}
+
+@keyframes deal {
+  0% {
+    transform: translate3d(35vw, 70vh, 0) rotateZ(38deg) rotateY(180deg);
+    animation-timing-function: cubic-bezier(0.16, 0.9, 0.3, 1);
+  }
+  40%,
+  54% {
+    transform: translate3d(0, 0, 0) rotateZ(-3deg) rotateY(180deg);
+    animation-timing-function: cubic-bezier(0.6, 0, 0.2, 1);
+  }
+  78% {
+    transform: translate3d(0, 0, 0) rotateZ(-1deg) rotateY(60deg) scale(0.92);
+    animation-timing-function: cubic-bezier(0.2, 0.6, 0.3, 1);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) rotateZ(0deg) rotateY(0deg);
+  }
+}
+
 @keyframes unveil {
   from {
     clip-path: inset(100% 0 0 0);
@@ -1891,35 +2062,50 @@ a {
     animation-delay: 0.36s;
   }
 
-  /* The motto's last word is written like the rest, then turns red on the slant. */
+  /* The motto's last word runs through other fonts (main.js), lands on its own in ink
+     and then fills with red on the slant. */
   .motto-accent {
     background: linear-gradient(102deg, var(--accent) 50%, var(--ink) 50.5%) 0 0 / 240% 100%;
     background-clip: text;
     -webkit-text-fill-color: transparent;
   }
 
-  .about-copy:not(.is-visible) .motto-accent {
+  .motto-accent:not(.is-set) {
     background-position: 100% 0;
   }
 
-  .about-copy.is-visible .motto-accent {
-    animation: turn-red 1.1s var(--ease) 0.9s backwards;
+  .motto-accent.is-set {
+    animation: turn-red 1.1s var(--ease) 0.15s backwards;
+  }
+
+  .motto-accent.is-spinning {
+    background: none;
+  }
+
+  /* Lies over the word on the same baseline, so nothing moves while it spins. */
+  .motto-reel {
+    position: absolute;
+    inset: 0;
+    -webkit-text-fill-color: var(--ink);
+  }
+
+  .motto-reel span {
+    letter-spacing: 0;
+    line-height: 0;
   }
 
   /* The silhouette grows from the root too, slowly, behind everything else. */
-  .about-flower,
-  .reach-flower {
+  .about-flower {
     opacity: 1;
     transform: none;
     transition: none;
   }
 
-  :is(.about-flower, .reach-flower):not(.is-visible) {
+  .about-flower:not(.is-visible) {
     opacity: 0;
   }
 
-  .about-flower.is-visible::before,
-  .reach-flower.is-visible {
+  .about-flower.is-visible::before {
     animation: unveil 1.8s var(--ease) backwards;
   }
 
@@ -1927,7 +2113,28 @@ a {
     animation: float 6s ease-in-out infinite alternate;
   }
 
-  /* The menu's rows arrive one after the other. */
+  .reach-pattern {
+    animation: print-slide 24s linear infinite;
+  }
+
+  /* The card is dealt onto the table logo up, then turned over. */
+  .card-stage {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .card-stage:not(.is-visible) {
+    opacity: 0;
+  }
+
+  .card-stage.is-visible .card {
+    animation: deal 2.2s backwards;
+  }
+
+  /* The menu's rows arrive one after the other. What moves is each row's content, never
+     the row: that would lift its lit bar from behind the pictures to over them. The
+     seal moves by its parts, since being stamped is its own animation. */
   .values-list {
     opacity: 1;
     transform: none;
@@ -1938,15 +2145,17 @@ a {
     opacity: 0;
   }
 
-  .values-list.is-visible .value-row {
+  .values-list.is-visible .value-row > :not(.emblem--seal),
+  .values-list.is-visible .emblem--seal > * {
     animation: rise 0.8s var(--ease) backwards;
   }
 
-  .values-list.is-visible .value:nth-child(2) .value-row {
+  .values-list.is-visible .value:nth-child(2) .value-row > * {
     animation-delay: 0.12s;
   }
 
-  .values-list.is-visible .value:nth-child(3) .value-row {
+  .values-list.is-visible .value:nth-child(3) .value-row > :not(.emblem--seal),
+  .values-list.is-visible .value:nth-child(3) .emblem--seal > * {
     animation-delay: 0.24s;
   }
 
@@ -1970,6 +2179,11 @@ a {
   }
 
   @media (min-width: 900px) {
+    /* The lit bar opens once the menu shows up. */
+    .values-list:not(.is-visible) .value-row::before {
+      clip-path: polygon(0 0, 0 0, calc(0% - var(--lean)) 100%, calc(0% - var(--lean)) 100%);
+    }
+
     .values-list.is-visible .value:not(.is-on) :is(.lens-view, .credits-roll, .emblem--seal) {
       animation: none;
     }

@@ -319,22 +319,133 @@
     );
   }
 
+  // The contact card leans towards the mouse, as if held in the hand.
+  const card = document.querySelector(".card");
+  if (
+    card &&
+    window.matchMedia("(hover: hover) and (pointer: fine)").matches &&
+    !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  ) {
+    const MAX_TILT = 7;
+    const reach = card.closest(".reach");
+    const lean = (x, y) => {
+      card.style.setProperty("--tilt-x", `${(-y * MAX_TILT).toFixed(2)}deg`);
+      card.style.setProperty("--tilt-y", `${(x * MAX_TILT).toFixed(2)}deg`);
+    };
+    reach.addEventListener("pointermove", (event) => {
+      const box = reach.getBoundingClientRect();
+      lean(
+        ((event.clientX - box.left) / box.width) * 2 - 1,
+        ((event.clientY - box.top) / box.height) * 2 - 1
+      );
+    });
+    reach.addEventListener("pointerleave", () => lean(0, 0));
+  }
+
   const revealEls = document.querySelectorAll(".reveal");
   if (revealEls.length && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.08 }
-    );
-    revealEls.forEach((el) => observer.observe(el));
+    const revealAt = (threshold) =>
+      new IntersectionObserver(
+        (entries, observer) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { rootMargin: "0px 0px -8% 0px", threshold }
+      );
+    const onEntry = revealAt(0.08);
+    // The contact card turns over once, so it waits until there is enough of it to see.
+    const onHalf = revealAt(0.4);
+    revealEls.forEach((el) => (el.matches(".card-stage") ? onHalf : onEntry).observe(el));
   } else {
     revealEls.forEach((el) => el.classList.add("is-visible"));
   }
 
+  // "details." flips through other fonts, a genre each and two of them from our games,
+  // before it lands on its own and fills with red. Only its letters are downloaded.
+  const accent = document.querySelector(".motto-accent");
+  if (accent && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const word = accent.textContent;
+    const families = [
+      "Press Start 2P",
+      "Creepster",
+      "Bebas Neue",
+      "Pacifico",
+      "UnifrakturCook",
+      "Bungee",
+      "Permanent Marker",
+      "Luckiest Guy", // Pebbleshore
+      "Cutive", // Entrelinhas
+    ];
+    const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+    const loadFonts = async () => {
+      const sheet = document.createElement("link");
+      sheet.rel = "stylesheet";
+      sheet.href =
+        "https://fonts.googleapis.com/css2?" +
+        families
+          .map((name) => `family=${name.replace(/ /g, "+")}${name === "UnifrakturCook" ? ":wght@700" : ""}`)
+          .join("&") +
+        `&text=${encodeURIComponent(word)}&display=block`;
+      await new Promise((resolve) => {
+        sheet.onload = sheet.onerror = resolve;
+        document.head.append(sheet);
+      });
+      const found = await Promise.all(
+        families.map((name) => document.fonts.load(`700 1em "${name}"`, word).catch(() => []))
+      );
+      return families.filter((_, i) => found[i].length);
+    };
+
+    const spin = async (names) => {
+      // Each font is sized to the word's final width, within the height of its line.
+      const pen = document.createElement("canvas").getContext("2d");
+      const width = accent.offsetWidth / parseFloat(getComputedStyle(accent).fontSize);
+      const sizes = names.map((name) => {
+        pen.font = `100px "${name}"`;
+        const box = pen.measureText(word);
+        return Math.min((width * 100) / box.width, 74 / box.actualBoundingBoxAscent);
+      });
+      const reel = document.createElement("span");
+      const face = document.createElement("span");
+      reel.className = "motto-reel";
+      reel.setAttribute("aria-hidden", "true");
+      face.textContent = word;
+      reel.append(face);
+      accent.append(reel);
+      accent.classList.add("is-spinning");
+      const flips = 14;
+      for (let i = 0; i < flips; i++) {
+        // Counted back from the end, so the last font is always the last of the list.
+        const n = (((i - flips) % names.length) + names.length) % names.length;
+        face.style.fontFamily = `"${names[n]}"`;
+        face.style.fontSize = `${sizes[n]}em`;
+        await wait(60 + 110 * (i / flips) ** 3);
+      }
+      reel.remove();
+      accent.classList.remove("is-spinning");
+    };
+
+    const fonts = new Promise((resolve) => {
+      if (document.readyState === "complete") resolve();
+      else window.addEventListener("load", resolve, { once: true });
+    }).then(loadFonts);
+
+    const accentObserver = new IntersectionObserver(
+      async ([{ isIntersecting }]) => {
+        if (!isIntersecting) return;
+        accentObserver.disconnect();
+        const names = await Promise.race([fonts, wait(2500).then(() => [])]);
+        await wait(250);
+        if (names.length > 3) await spin(names);
+        accent.classList.add("is-set");
+      },
+      { threshold: 1 }
+    );
+    accentObserver.observe(accent);
+  }
 })();

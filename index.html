@@ -28,7 +28,7 @@
       href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Serif+Display:wght@500&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=77" />
+    <link rel="stylesheet" href="styles.css?v=89" />
   </head>
   <body id="top">
     <div class="grain" aria-hidden="true"></div>
@@ -391,25 +391,37 @@ Personagens</p>
       </section>
 
       <section class="reach" id="contato" aria-labelledby="reach-title">
-        <div class="reach-flower reveal" aria-hidden="true"></div>
-        <h2 id="reach-title" class="reach-title reveal" data-i18n="reach.title">Contato & imprensa</h2>
-        <ul class="contacts reveal reveal--stagger">
-          <li class="contact">
-            <h3 class="contact-label" data-i18n="contact.general.label">Geral</h3>
-            <p class="contact-hint" data-i18n="contact.general.hint">Dúvidas, convites e assuntos diversos.</p>
-            <a href="mailto:contact@devilsclub.com.br" class="contact-email">contact@devilsclub.com.br</a>
-          </li>
-          <li class="contact">
-            <h3 class="contact-label" data-i18n="contact.biz.label">Parcerias & negócios</h3>
-            <p class="contact-hint" data-i18n="contact.biz.hint">Publishers, investidores e colaborações B2B.</p>
-            <a href="mailto:biz@devilsclub.com.br" class="contact-email">biz@devilsclub.com.br</a>
-          </li>
-          <li class="contact">
-            <h3 class="contact-label" data-i18n="press.title">Imprensa</h3>
-            <p class="contact-hint" data-i18n="contact.press.hint">Jornalistas, criadores de conteúdo e curadores de lojas.</p>
-            <a href="mailto:press@devilsclub.com.br" class="contact-email">press@devilsclub.com.br</a>
-          </li>
-        </ul>
+        <div class="reach-pattern" aria-hidden="true"></div>
+        <!-- A business card: it lands showing the logo, then turns over to the contacts. -->
+        <div class="card-stage reveal">
+          <div class="card">
+            <div class="card-front" aria-hidden="true">
+              <img src="assets/logo-hero.webp" alt="" width="659" height="416" loading="lazy" decoding="async" />
+            </div>
+            <div class="card-back">
+              <div class="card-flower" aria-hidden="true"></div>
+              <h2 id="reach-title" class="reach-title" data-i18n="reach.title">Contato & imprensa</h2>
+              <ul class="contacts">
+                <li class="contact">
+                  <h3 class="contact-label" data-i18n="contact.general.label">Geral</h3>
+                  <p class="contact-hint" data-i18n="contact.general.hint">Dúvidas, convites e assuntos diversos.</p>
+                  <a href="mailto:contact@devilsclub.com.br" class="contact-email">contact@devilsclub.com.br</a>
+                </li>
+                <li class="contact">
+                  <h3 class="contact-label" data-i18n="contact.biz.label">Parcerias & negócios</h3>
+                  <p class="contact-hint" data-i18n="contact.biz.hint">Publishers, investidores e colaborações B2B.</p>
+                  <a href="mailto:biz@devilsclub.com.br" class="contact-email">biz@devilsclub.com.br</a>
+                </li>
+                <li class="contact">
+                  <h3 class="contact-label" data-i18n="press.title">Imprensa</h3>
+                  <p class="contact-hint" data-i18n="contact.press.hint">Jornalistas, criadores de conteúdo e curadores de lojas.</p>
+                  <a href="mailto:press@devilsclub.com.br" class="contact-email">press@devilsclub.com.br</a>
+                </li>
+              </ul>
+              <p class="card-place">Devil's Club<br /><span data-i18n="footer.location">São Paulo, Brasil</span></p>
+            </div>
+          </div>
+        </div>
       </section>
     </main>
 
@@ -463,6 +475,6 @@ Personagens</p>
 
     <script src="locales-extra.js?v=24"></script>
     <script src="i18n.js?v=27"></script>
-    <script src="main.js?v=16"></script>
+    <script src="main.js?v=21"></script>
   </body>
 </html>
